@@ -339,4 +339,282 @@
             const classVal = document.getElementById('attClass').value;
             const group = document.getElementById('attStreamGroup');
             if (classVal === '11' || classVal === '12') {
-                group
+                group.classList.remove('hidden');
+            } else {
+                group.classList.add('hidden');
+            }
+        }
+
+        // === DUAL-FETCH, FLEXIBLE MATCHING & MULTI-ID TRACKING ===
+        async function fetchStudents() {
+            if (!isAuthorized) return;
+
+            const date = document.getElementById('attDate').value;
+            const cls = document.getElementById('attClass').value;
+            const sec = document.getElementById('attSection').value;
+            const stm = (cls === '11' || cls === '12') ? document.getElementById('attStream').value : 'All';
+
+            if (!date || !cls) return alert("Please select Date and Class first.");
+
+            const workspace = document.getElementById('attendanceWorkspace');
+            const container = document.getElementById('studentsListContainer');
+            
+            workspace.classList.remove('hidden');
+            container.innerHTML = '<div class="no-data"><i class="fa-solid fa-spinner fa-spin"></i> Fetching student database...</div>';
+
+            try {
+                const [usersSnap, studentsSnap] = await Promise.all([
+                    db.collection('users').get().catch(() => ({ docs: [] })),
+                    db.collection('students').get().catch(() => ({ docs: [] }))
+                ]);
+
+                let studentMap = new Map();
+                const targetClsNum = cls.replace(/\D/g, '');
+
+                const processDoc = (doc) => {
+                    const data = doc.data();
+                    const role = String(data.role || data.user_role || 'student').toLowerCase();
+                    if (role === 'teacher' || role === 'admin') return;
+
+                    const sClass = String(data.studentClass || data.class || data.className || '').toLowerCase().trim();
+                    const sClassNum = sClass.replace(/\D/g, '');
+                    const sSec = String(data.section || data.sec || '').toUpperCase().trim();
+                    const sStm = String(data.stream || data.subject || 'General').trim();
+
+                    const cMatch = (sClass === cls.toLowerCase()) || (targetClsNum !== '' && sClassNum === targetClsNum);
+                    if (cMatch && sSec === sec.toUpperCase()) {
+                        if (cls === '11' || cls === '12') {
+                            if (stm !== 'All' && sStm.toUpperCase() !== stm.toUpperCase() && sStm.toUpperCase() !== 'GENERAL') return;
+                        }
+
+                        const uniqueKey = String(data.email || data.phone || doc.id).toLowerCase().trim();
+                        const keysToTrack = new Set([doc.id, uniqueKey]);
+                        if (data.email) keysToTrack.add(String(data.email).toLowerCase().trim());
+                        if (data.uid) keysToTrack.add(String(data.uid).trim());
+
+                        if (studentMap.has(uniqueKey)) {
+                            const existing = studentMap.get(uniqueKey);
+                            keysToTrack.forEach(k => existing.allKeys.add(k));
+                            studentMap.set(uniqueKey, { ...existing, ...data, allKeys: existing.allKeys });
+                        } else {
+                            studentMap.set(uniqueKey, { id: doc.id, docEmail: uniqueKey, allKeys: keysToTrack, ...data });
+                        }
+                    }
+                };
+
+                if (usersSnap.forEach) usersSnap.forEach(processDoc);
+                if (studentsSnap.forEach) studentsSnap.forEach(processDoc);
+
+                currentStudents = Array.from(studentMap.values());
+
+                // Check existing attendance record (even if holiday declared)
+                const attId = `${date}_${cls}_${sec}_${stm}`;
+                const attSnap = await db.collection('attendance').doc(attId).get();
+                
+                let savedData = {};
+                isLocked = false;
+                attendanceRecordId = attId;
+
+                if (attSnap.exists) {
+                    savedData = attSnap.data().records || {};
+                    isLocked = attSnap.data().locked || false;
+                    
+                    if (attSnap.data().isHoliday) {
+                        document.getElementById('btnSubmitAtt').classList.remove('hidden');
+                        document.getElementById('bulkActionsPanel').classList.remove('hidden');
+                        container.innerHTML = `<div class="no-data" style="color:var(--secondary); border-color:var(--secondary);"><i class="fa-solid fa-umbrella-beach" style="font-size:20px; display:block; margin-bottom:10px;"></i>Holiday Declared for this Date.</div>`;
+                        applyLockUI(true);
+                        return;
+                    }
+                }
+
+                if (currentStudents.length === 0) {
+                    container.innerHTML = '<div class="no-data">No students found for this Class & Section.</div>';
+                    document.getElementById('btnSubmitAtt').classList.add('hidden');
+                    document.getElementById('bulkActionsPanel').classList.add('hidden');
+                    return;
+                }
+
+                currentStudents.sort((a, b) => (parseInt(a.rollNo || a.roll) || 999) - (parseInt(b.rollNo || b.roll) || 999));
+
+                container.innerHTML = '';
+                document.getElementById('btnSubmitAtt').classList.remove('hidden');
+                document.getElementById('bulkActionsPanel').classList.remove('hidden');
+
+                currentStudents.forEach((student, idx) => {
+                    const safeName = escapeHTML(student.username || student.fullName || student.name || 'Unnamed');
+                    const safeRoll = escapeHTML(student.rollNo || student.roll || 'N/A');
+                    
+                    let status = '';
+                    for (const key of student.allKeys) {
+                        if (savedData[key]) {
+                            status = savedData[key];
+                            break;
+                        }
+                    }
+                    
+                    const pCheck = status === 'P' ? 'checked' : '';
+                    const aCheck = status === 'A' ? 'checked' : '';
+                    const lCheck = status === 'L' ? 'checked' : '';
+
+                    container.innerHTML += `
+                        <div class="student-row fade-in" id="row_${idx}">
+                            <div class="student-info">
+                                <div class="student-name"><i class="fa-solid fa-user-graduate" style="color:var(--primary);"></i> ${safeName}</div>
+                                <div><span class="student-roll">Roll: ${safeRoll}</span></div>
+                            </div>
+                            <div class="att-options" id="opt_${idx}">
+                                <input type="radio" name="att_${idx}" id="p_${idx}" value="P" class="att-radio" ${pCheck} onchange="clearRowError(${idx})">
+                                <label for="p_${idx}" class="att-label">P</label>
+                                
+                                <input type="radio" name="att_${idx}" id="a_${idx}" value="A" class="att-radio" ${aCheck} onchange="clearRowError(${idx})">
+                                <label for="a_${idx}" class="att-label">A</label>
+                                
+                                <input type="radio" name="att_${idx}" id="l_${idx}" value="L" class="att-radio" ${lCheck} onchange="clearRowError(${idx})">
+                                <label for="l_${idx}" class="att-label">L</label>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                applyLockUI(isLocked);
+
+            } catch (e) {
+                container.innerHTML = '<div class="no-data">Failed to load database. Check permissions or connection.</div>';
+            }
+        }
+
+        function clearRowError(idx) {
+            const row = document.getElementById(`row_${idx}`);
+            if (row) row.style.borderColor = "";
+        }
+
+        function applyLockUI(locked) {
+            const badge = document.getElementById('lockStatusBadge');
+            const submitBtn = document.getElementById('btnSubmitAtt');
+            const bulkBtns = document.querySelectorAll('.btn-bulk');
+            const container = document.getElementById('studentsListContainer');
+
+            if (locked) {
+                badge.classList.remove('hidden');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `<i class="fa-solid fa-lock"></i> Attendance Locked`;
+                bulkBtns.forEach(b => b.disabled = true);
+                container.classList.add('locked-overlay');
+                document.querySelectorAll('.att-radio').forEach(r => r.disabled = true);
+            } else {
+                badge.classList.add('hidden');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Save & Lock Attendance`;
+                bulkBtns.forEach(b => b.disabled = false);
+                container.classList.remove('locked-overlay');
+                document.querySelectorAll('.att-radio').forEach(r => r.disabled = false);
+            }
+        }
+
+        function markAll(status) {
+            if (!isAuthorized || isLocked) return;
+            currentStudents.forEach((_, idx) => {
+                const radio = document.getElementById(`${status.toLowerCase()}_${idx}`);
+                if (radio) radio.checked = true;
+                clearRowError(idx);
+            });
+        }
+
+        async function declareHoliday() {
+            if (!isAuthorized || isLocked || !attendanceRecordId) return;
+            if (!confirm("Declare Holiday for this class? This will lock the attendance for this date.")) return;
+
+            const dateVal = document.getElementById('attDate').value;
+            const cls = document.getElementById('attClass').value;
+            const sec = document.getElementById('attSection').value;
+            const stm = (cls === '11' || cls === '12') ? document.getElementById('attStream').value : 'All';
+
+            const btn = document.getElementById('btnSubmitAtt');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Locking...`;
+
+            try {
+                await db.collection('attendance').doc(attendanceRecordId).set({
+                    date: dateVal,
+                    class: cls,
+                    section: sec,
+                    stream: stm,
+                    records: {},
+                    isHoliday: true,
+                    locked: true,
+                    teacher: verifiedTeacherName,
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                alert("Holiday Declared & Locked Successfully.");
+                fetchStudents();
+            } catch (e) {
+                alert("Failed to declare holiday. Check permissions.");
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Save & Lock Attendance`;
+            }
+        }
+
+        // === MULTI-ID ATTENDANCE SAVING (UID + Email + DocID Sync) ===
+        async function submitAttendance() {
+            if (!isAuthorized || isLocked || !attendanceRecordId) return;
+
+            let records = {};
+            let missing = false;
+
+            currentStudents.forEach((student, idx) => {
+                const selected = document.querySelector(`input[name="att_${idx}"]:checked`);
+                const row = document.getElementById(`row_${idx}`);
+                if (selected) {
+                    if (row) row.style.borderColor = "";
+                    student.allKeys.forEach(k => {
+                        if (k) records[k] = selected.value;
+                    });
+                } else {
+                    missing = true;
+                    if (row) row.style.borderColor = "var(--absent)";
+                }
+            });
+
+            if (missing) {
+                alert("Please mark attendance for ALL students before saving. Some are left blank.");
+                return;
+            }
+
+            if (!confirm("Are you sure? Saving will LOCK the attendance for this date. You cannot edit it later.")) return;
+
+            const btn = document.getElementById('btnSubmitAtt');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Saving & Locking...`;
+
+            try {
+                const dateVal = document.getElementById('attDate').value;
+                const cls = document.getElementById('attClass').value;
+                const sec = document.getElementById('attSection').value;
+                const stm = (cls === '11' || cls === '12') ? document.getElementById('attStream').value : 'All';
+
+                await db.collection('attendance').doc(attendanceRecordId).set({
+                    date: dateVal,
+                    class: cls,
+                    section: sec,
+                    stream: stm,
+                    records: records,
+                    isHoliday: false,
+                    locked: true,
+                    teacher: verifiedTeacherName,
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                alert("Attendance Saved and Locked Successfully!");
+                isLocked = true;
+                applyLockUI(true);
+
+            } catch (e) {
+                alert("Failed to save attendance. Check permissions or connection.");
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Save & Lock Attendance`;
+            }
+        }
+    </script>
+</body>
+</html>
