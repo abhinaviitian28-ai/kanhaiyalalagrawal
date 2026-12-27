@@ -3,216 +3,743 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="no-referrer">
-    <title>Academic Standing & Ranks - SS KanhaiyaLal Agrawal</title>
-    <!-- Hide page until Firebase server verifies Admin/Teacher + Block iframe clickjacking -->
+    <title>Academic Standing Hub — SS KanhaiyaLal Agrawal</title>
+
+    <!-- Instant Theme Apply (No Flash) + Hide Until Firebase Auth Verifies + Clickjacking Block -->
     <script>
-        document.documentElement.style.display = 'none';
-        if (window.top !== window.self) {
-            window.top.location = window.self.location;
-        }
+        (function () {
+            var saved = localStorage.getItem('sskl_theme');
+            if (saved === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+            document.documentElement.style.display = 'none';
+            if (window.top !== window.self) {
+                window.top.location = window.self.location;
+            }
+        })();
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
+        /* === WARM PAPER LIGHT THEME (DEFAULT — EYE-FRIENDLY, ZERO LAG) === */
         :root {
-            --bg: #070d19;
-            --card: #162133;
-            --primary: #38bdf8;
-            --secondary: #eab308;
-            --text: #f8fafc;
-            --subtext: #94a3b8;
-            --border: rgba(255, 255, 255, 0.08);
-            --danger: #ef4444;
-            --purple: #a855f7;
+            --bg: #f3efe6;
+            --dot: rgba(110, 98, 82, 0.22);
+            --surface: #fbf9f4;
+            --surface-hover: #ffffff;
+            --surface-muted: #efeae0;
+            --input-bg: #f8f5ee;
+            --border: #dfd8ca;
+            --border-strong: #cbc2b0;
+            --text-main: #231f1b;
+            --text-muted: #61594f;
+            --text-subtle: #847b6f;
+            --accent: #274c77;
+            --accent-hover: #1e3b5c;
+            --accent-soft: #e6eef7;
+
+            --gold-bg: #f8efdc;
+            --gold-fg: #9a5b13;
+            --gold-border: #e6cc98;
+
+            --purple-bg: #f1ebf9;
+            --purple-fg: #6b3fa0;
+
+            --danger: #b91c1c;
+            --danger-bg: #fce8e8;
+            --danger-border: #f3bdbd;
+        }
+
+        /* === MATTE DARK THEME === */
+        [data-theme="dark"] {
+            --bg: #121210;
+            --dot: rgba(255, 255, 255, 0.075);
+            --surface: #1b1a17;
+            --surface-hover: #22211d;
+            --surface-muted: #262420;
+            --input-bg: #161513;
+            --border: #2d2b26;
+            --border-strong: #403d36;
+            --text-main: #f1eee8;
+            --text-muted: #a69f95;
+            --text-subtle: #7a746b;
+            --accent: #7aa7dc;
+            --accent-hover: #90b8e6;
+            --accent-soft: rgba(122, 167, 220, 0.14);
+
+            --gold-bg: rgba(251, 191, 36, 0.14);
+            --gold-fg: #fcd34d;
+            --gold-border: rgba(251, 191, 36, 0.32);
+
+            --purple-bg: rgba(192, 132, 252, 0.14);
+            --purple-fg: #d8b4fe;
+
+            --danger: #fca5a5;
+            --danger-bg: rgba(248, 113, 113, 0.14);
+            --danger-border: rgba(248, 113, 113, 0.32);
         }
 
         * {
-            margin: 0; padding: 0; box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             -webkit-tap-highlight-color: transparent;
-            user-select: none; -webkit-user-drag: none;
-            scrollbar-width: none; -ms-overflow-style: none;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-main);
+            min-height: 100dvh;
+            line-height: 1.5;
+            padding: 26px 20px 48px;
+            -webkit-font-smoothing: antialiased;
+            overscroll-behavior-y: none;
+            user-select: none;
+            transition: background-color 0.18s ease, color 0.18s ease;
         }
 
         input, textarea, select { user-select: auto; }
-        ::-webkit-scrollbar { display: none; width: 0; background: transparent; }
 
-        body {
-            background-color: var(--bg); color: var(--text);
-            min-height: 100vh; display: flex; justify-content: center;
-            padding: 15px; position: relative; overflow-x: hidden;
-            overscroll-behavior-y: none;
-        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
 
-        body::before {
-            content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at 50% 0%, #1e293b 0%, #070d19 80%);
-            z-index: -1;
+        /* === TOP-RIGHT CORNER THEME TOGGLE === */
+        .theme-toggle {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 900;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
         }
+        .theme-toggle:hover {
+            background: var(--surface-hover);
+            border-color: var(--accent);
+        }
+        .theme-toggle:active { transform: scale(0.93); }
 
         .container {
-            width: 100%; max-width: 950px; display: flex;
-            flex-direction: column; gap: 18px; padding-bottom: 40px;
-            animation: pageFade 0.3s ease-out;
+            width: 100%;
+            max-width: 920px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
         }
-
-        @keyframes pageFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
         .hidden { display: none !important; }
-        .animated-btn { transition: all 0.2s ease; cursor: pointer; will-change: transform; }
-        .animated-btn:hover { transform: translateY(-2px); }
-        .animated-btn:active { transform: scale(0.97); }
 
-        .top-bar {
-            display: flex; justify-content: space-between; align-items: center;
-            background: var(--card); padding: 14px 20px;
-            border-radius: 14px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-            border: 1px solid var(--border); flex-wrap: wrap; gap: 12px;
+        /* === HEADER === */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
         }
 
-        .brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: var(--text); }
-        .brand i { background: rgba(56, 189, 248, 0.1); padding: 9px; border-radius: 10px; color: var(--primary); font-size: 16px; border: 1px solid rgba(56, 189, 248, 0.2); }
-
-        .btn-dashboard {
-            background: rgba(56, 189, 248, 0.12); color: var(--primary); border: 1px solid rgba(56, 189, 248, 0.3);
-            text-decoration: none; padding: 8px 14px; border-radius: 9px; font-size: 12.5px; font-weight: 600;
-            display: flex; align-items: center; gap: 6px; transition: 0.2s;
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
         }
-        .btn-dashboard:hover { background: rgba(56, 189, 248, 0.25); color: #fff; }
 
-        .nav-header { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; }
-        .btn-back { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: 0.2s; }
-        .btn-back:hover { background: rgba(255,255,255,0.1); color: #fff; border-color: var(--primary); }
-        .page-title { font-size: 16px; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 500;
+            width: fit-content;
+            transition: color 0.15s ease;
+        }
+        .back-link:hover { color: var(--accent); }
 
+        .page-header h1 {
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+        }
+
+        .scope-chip {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* === SUB-VIEW NAV BAR === */
+        .nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-back {
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            color: var(--text-main);
+            padding: 7px 13px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-back:hover {
+            background: var(--surface-hover);
+            border-color: var(--accent);
+        }
+
+        .sub-view-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* === SECTION CARDS === */
         .section-card {
-            background: var(--card); border: 1px solid var(--border);
-            border-radius: 14px; padding: 22px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 20px;
         }
 
-        .section-title { font-size: 14px; font-weight: 600; color: var(--primary); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .section-title {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .section-title-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-title-left i { color: var(--accent); }
 
-        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin-bottom: 14px; }
-        .form-field { display: flex; flex-direction: column; gap: 6px; }
-        .form-field label { font-size: 11.5px; font-weight: 600; color: var(--subtext); text-transform: uppercase; letter-spacing: 0.5px; }
-        
-        .input-box { width: 100%; background: #0f172a; border: 1px solid rgba(255, 255, 255, 0.12); color: #ffffff; padding: 12px 14px; border-radius: 10px; font-size: 13px; outline: none; transition: 0.2s; color-scheme: dark; }
-        .input-box:focus { border-color: var(--primary); box-shadow: 0 0 10px rgba(56, 189, 248, 0.15); }
-        textarea.input-box { resize: vertical; min-height: 80px; }
+        /* === FORMS & INPUTS === */
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .form-row.two-col { grid-template-columns: repeat(2, 1fr); }
 
-        .btn-primary { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff; border: 1px solid rgba(56, 189, 248, 0.35); padding: 14px; border-radius: 10px; font-size: 13.5px; font-weight: 600; cursor: pointer; width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 5px; transition: 0.2s; box-shadow: 0 4px 10px rgba(2, 132, 199, 0.2); }
-        .btn-primary:hover { transform: translateY(-2px); background: #0369a1; }
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+        .form-field:last-child { margin-bottom: 0; }
+        .form-field label {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
 
-        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 10px; }
-        .menu-card { background: rgba(30, 41, 59, 0.65); border: 1px solid var(--border); border-radius: 12px; padding: 20px; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 16px; position: relative; overflow: hidden; }
-        .menu-card::before { content: ''; position: absolute; top:0; left:0; width:4px; height:100%; background: var(--primary); opacity: 0.8; }
-        .menu-card:hover { border-color: var(--primary); background: #1e293b; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
-        
-        .menu-icon { width: 50px; height: 50px; background: rgba(56, 189, 248, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 20px; border: 1px solid rgba(56, 189, 248, 0.2); flex-shrink: 0;}
-        .menu-text { flex-grow: 1; }
-        .menu-text h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
-        .menu-text p { font-size: 12px; color: var(--subtext); line-height: 1.4; }
-        .menu-arrow { font-size: 16px; color: #64748b; transition: 0.3s; }
-        .menu-card:hover .menu-arrow { color: var(--primary); transform: translateX(5px); }
+        .input-box {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.15s ease;
+            color-scheme: dark;
+        }
+        html:not([data-theme="dark"]) .input-box { color-scheme: light; }
+        .input-box:focus { border-color: var(--accent); }
+        textarea.input-box { resize: vertical; min-height: 78px; line-height: 1.5; }
 
-        .search-box { position: relative; width: 100%; margin-bottom: 18px; }
-        .search-box i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--subtext); }
-        .search-input { width: 100%; background: #0f172a; border: 1px solid var(--border); color: #fff; padding: 12px 14px 12px 40px; border-radius: 10px; font-size: 13.5px; outline: none; transition: 0.2s; }
-        .search-input:focus { border-color: var(--primary); }
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 9px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.15s ease;
+        }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+        [data-theme="dark"] .btn-primary { color: #121210; }
 
-        .list-container { display: flex; flex-direction: column; gap: 14px; }
-        .result-card { background: rgba(30, 41, 59, 0.65); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 15px; transition: all 0.2s ease; }
-        .result-card:hover { border-color: var(--primary); background: #1e293b; }
-        
-        .result-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;}
-        .result-left { display: flex; align-items: center; gap: 14px; }
-        .result-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.2); color: var(--primary); display: flex; justify-content: center; align-items: center; font-size: 16px; flex-shrink:0;}
-        .result-meta h3 { font-size: 15px; font-weight: 600; color: var(--text); }
-        .result-meta p { font-size: 12px; color: var(--subtext); margin-top: 2px; }
+        .btn-gold {
+            background: var(--gold-fg);
+            color: #ffffff;
+        }
+        .btn-gold:hover { opacity: 0.92; }
 
-        .badge-pill { background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); color: var(--primary); padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
-        .badge-pill.gold { background: rgba(234, 179, 8, 0.1); border-color: rgba(234, 179, 8, 0.3); color: var(--secondary); }
+        /* === WORKSPACE MENU CARDS === */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
 
-        .integrated-form { background: #0f172a; border-radius: 12px; padding: 18px; border: 1px solid rgba(255,255,255,0.05); margin-top: 5px; animation: pageFade 0.2s ease-out;}
-        
-        .confidential-box { background: rgba(234, 179, 8, 0.05); border: 1px dashed rgba(234, 179, 8, 0.3); padding: 16px; border-radius: 10px; margin-top: 14px; }
-        .confidential-box h4 { font-size: 12px; color: var(--secondary); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .menu-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+        }
+        .menu-card:hover {
+            background: var(--surface-hover);
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
+        }
 
-        .file-box { border: 1px dashed var(--primary); background: rgba(56, 189, 248, 0.05); padding: 14px; border-radius: 8px; text-align: center; position: relative; cursor: pointer; transition: 0.2s; }
-        .file-box:hover { background: rgba(56, 189, 248, 0.1); }
-        .file-box input[type="file"] { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-        .file-msg { color: var(--primary); font-size: 12px; font-weight: 600; }
+        .menu-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
 
-        .leaderboard-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px;}
-        .leaderboard-item { display: flex; justify-content: space-between; align-items: center; background: rgba(30, 41, 59, 0.65); padding: 12px 16px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.05); }
-        .leader-left { display: flex; align-items: center; gap: 14px; }
-        .rank-num { width: 32px; height: 32px; border-radius: 8px; display: flex; justify-content: center; align-items: center; font-size: 13px; font-weight: 700; background: #0f172a; border: 1px solid rgba(255, 255, 255, 0.1); color: var(--subtext); }
-        .rank-num.r1 { background: rgba(234, 179, 8, 0.15); border-color: var(--secondary); color: var(--secondary); }
-        .rank-num.r2 { background: rgba(203, 213, 225, 0.15); border-color: rgba(203, 213, 225, 0.3); color: #e2e8f0; }
-        .rank-num.r3 { background: rgba(249, 115, 22, 0.15); border-color: rgba(249, 115, 22, 0.3); color: #fb923c; }
-        .leader-name { font-size: 14px; font-weight: 600; color: var(--text); }
-        .leader-score { font-size: 13px; font-weight: 600; color: var(--primary); background: rgba(56, 189, 248, 0.1); padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(56, 189, 248, 0.2); }
+        .menu-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .menu-icon.gold { background: var(--gold-bg); color: var(--gold-fg); }
+        .menu-icon.purple { background: var(--purple-bg); color: var(--purple-fg); }
 
-        .btn-see-more { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: var(--text); padding: 10px 24px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: 0.2s; margin-top: 15px; }
-        .btn-see-more:hover { background: rgba(56, 189, 248, 0.1); color: var(--primary); border-color: var(--primary); }
+        .menu-text h3 {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 3px;
+        }
+        .menu-text p {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+        .menu-foot {
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+        }
 
-        .no-data { color: var(--subtext); font-size: 13px; text-align: center; padding: 24px; width: 100%; border: 1px dashed rgba(255,255,255,0.1); border-radius: 10px; background: rgba(30, 41, 59, 0.4); }
+        /* === SEARCH BOX === */
+        .search-box {
+            position: relative;
+            width: 100%;
+            margin-bottom: 14px;
+        }
+        .search-box i {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 13px;
+            color: var(--text-subtle);
+            pointer-events: none;
+        }
+        .search-input {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 14px 10px 38px;
+            border-radius: 9px;
+            font-size: 13px;
+            outline: none;
+        }
+        .search-input::placeholder { color: var(--text-subtle); }
+        .search-input:focus { border-color: var(--accent); }
 
-        .btn-action-sm { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #cbd5e1; padding: 6px 12px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px; }
-        .btn-action-sm.edit:hover { background: rgba(56, 189, 248, 0.15); color: var(--primary); border-color: var(--primary); }
-        .btn-action-sm.delete { color: var(--danger); border-color: rgba(239, 68, 68, 0.3); background: rgba(239, 68, 68, 0.1); }
-        .btn-action-sm.delete:hover { background: var(--danger); color: #fff; border-color: var(--danger); }
+        /* === LIST CARDS & INTEGRATED FORMS === */
+        .students-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
 
-        @media (max-width: 500px) {
-            .result-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+        .result-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        .result-card:hover {
+            background: var(--surface-hover);
+            border-color: var(--border-strong);
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .result-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            flex: 1;
+        }
+        .result-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+        .result-meta { min-width: 0; }
+        .result-meta h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .result-meta p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 1px;
+        }
+
+        .badge-pill {
+            background: var(--accent-soft);
+            color: var(--accent);
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .badge-pill.gold {
+            background: var(--gold-bg);
+            border: 1px solid var(--gold-border);
+            color: var(--gold-fg);
+        }
+        .badge-pill.purple {
+            background: var(--purple-bg);
+            color: var(--purple-fg);
+        }
+
+        .integrated-form {
+            background: var(--surface);
+            border-radius: 10px;
+            padding: 16px;
+            border: 1px solid var(--border-strong);
+            margin-top: 8px;
+        }
+
+        .confidential-box {
+            background: var(--bg);
+            border: 1px dashed var(--gold-border);
+            padding: 14px;
+            border-radius: 9px;
+            margin-top: 12px;
+            margin-bottom: 12px;
+        }
+        .confidential-box h4 {
+            font-size: 12px;
+            color: var(--gold-fg);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        .file-box {
+            border: 1px dashed var(--border-strong);
+            background: var(--bg);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            position: relative;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+        .file-box:hover { border-color: var(--accent); }
+        .file-box input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .file-msg {
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            word-break: break-word;
+        }
+
+        /* === LEADERBOARD === */
+        .leaderboard-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg);
+            padding: 10px 14px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+        }
+        .leader-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+        .rank-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 700;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+        .rank-num.r1 { background: var(--gold-bg); border-color: var(--gold-border); color: var(--gold-fg); }
+        .rank-num.r2 { background: var(--surface-muted); color: var(--text-main); }
+        .rank-num.r3 { background: var(--surface-muted); color: var(--gold-fg); }
+        .leader-name {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .leader-score {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--surface);
+            padding: 3px 9px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .load-more-wrap { text-align: center; margin-top: 14px; }
+        .btn-see-more {
+            background: var(--bg);
+            border: 1px solid var(--border-strong);
+            color: var(--text-main);
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .btn-see-more:hover { background: var(--surface-hover); }
+
+        .no-data {
+            color: var(--text-muted);
+            font-size: 13px;
+            text-align: center;
+            padding: 24px 14px;
+            width: 100%;
+            border: 1px dashed var(--border);
+            border-radius: 10px;
+            background: var(--bg);
+        }
+
+        .btn-action-sm {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-action-sm.delete {
+            color: var(--danger);
+            border-color: var(--danger-border);
+            background: var(--danger-bg);
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 1000px) {
+            body { padding-top: 56px; }
+        }
+
+        @media (max-width: 780px) {
+            .menu-grid { grid-template-columns: 1fr; }
             .form-row { grid-template-columns: 1fr; }
+            .form-row.two-col { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 54px 12px 36px;
+                background-size: 18px 18px;
+            }
+            .page-header h1 { font-size: 18.5px; }
+            .section-card { padding: 15px; }
+            .result-header { flex-direction: column; align-items: flex-start; gap: 8px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="container fade-in">
-        
-        <div class="top-bar">
-            <div class="brand">
-                <i class="fa-solid fa-award"></i>
-                <span>Academic Standing Hub</span>
-            </div>
-            <a href="teacher_dashboard.html" class="btn-dashboard animated-btn">
-                <i class="fa-solid fa-house"></i> Dashboard
-            </a>
-        </div>
+    <!-- Small Top-Right Corner Moon / Sun Button -->
+    <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" title="Switch light or dark theme" aria-label="Toggle theme">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+    </button>
 
-        <div id="viewFilterMenu" class="fade-in">
+    <div class="container">
+
+        <!-- Header -->
+        <header class="page-header">
+            <div class="header-left">
+                <a href="teacher_dashboard.html" class="back-link">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+                </a>
+                <h1>Academic Standing Hub</h1>
+            </div>
+            <span class="scope-chip" id="activeScopeChip">
+                <i class="fa-solid fa-layer-group"></i> Select Class Below
+            </span>
+        </header>
+
+        <!-- ================= FILTER & WORKSPACE MENU ================= -->
+        <div id="viewFilterMenu">
             <div class="section-card">
-                <div class="section-title"><i class="fa-solid fa-filter"></i> Setup Classroom Environment</div>
+                <div class="section-title">
+                    <span class="section-title-left"><i class="fa-solid fa-filter"></i> Classroom Scope</span>
+                </div>
                 <div class="form-row">
                     <div class="form-field">
-                        <label>Target Class</label>
+                        <label for="flClass">Target Class</label>
                         <select id="flClass" class="input-box" onchange="toggleStreamLogic()">
                             <option value="All">All Classes (Global)</option>
                             <option value="Nursery">Nursery</option>
                             <option value="LKG">LKG</option>
                             <option value="UKG">UKG</option>
-                            <option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option>
-                            <option value="4">4th</option><option value="5">5th</option><option value="6">6th</option>
-                            <option value="7">7th</option><option value="8">8th</option><option value="9">9th</option>
-                            <option value="10">10th</option><option value="11">11th</option><option value="12">12th</option>
+                            <option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option>
+                            <option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option>
+                            <option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option>
+                            <option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option>
                         </select>
                     </div>
                     <div class="form-field">
-                        <label>Section</label>
+                        <label for="flSection">Section</label>
                         <select id="flSection" class="input-box">
                             <option value="All" selected>All Sections</option>
-                            <option value="A">Sec A</option><option value="B">Sec B</option>
-                            <option value="C">Sec C</option><option value="D">Sec D</option>
+                            <option value="A">Section A</option><option value="B">Section B</option>
+                            <option value="C">Section C</option><option value="D">Section D</option>
                         </select>
                     </div>
                     <div class="form-field hidden" id="flStreamGroup">
-                        <label>Stream</label>
+                        <label for="flStream">Stream</label>
                         <select id="flStream" class="input-box">
                             <option value="All">All Streams</option>
                             <option value="PCM">PCM</option><option value="PCB">PCB</option>
@@ -220,117 +747,141 @@
                         </select>
                     </div>
                 </div>
-                <button class="btn-primary animated-btn" onclick="loadClassData()"><i class="fa-solid fa-bolt"></i> Initialize Workspace</button>
+                <button class="btn-primary" id="btnInitWorkspace" onclick="loadClassData()">
+                    <i class="fa-solid fa-bolt"></i> Load Classroom
+                </button>
             </div>
 
-            <div id="workspaceMenu" class="hidden fade-in" style="margin-top:20px;">
-                
-                <div class="section-card" style="margin-bottom:20px;">
-                    <div class="section-title" style="color:var(--secondary);"><i class="fa-solid fa-trophy"></i> Live Top 5 Leaderboard</div>
+            <div id="workspaceMenu" class="hidden" style="margin-top:16px;">
+
+                <div class="section-card" style="margin-bottom:16px;">
+                    <div class="section-title">
+                        <span class="section-title-left"><i class="fa-solid fa-trophy"></i> Class Top 5 Leaderboard</span>
+                    </div>
                     <div class="leaderboard-list" id="leaderboardContainer">
-                        <div class="no-data"><i class="fa-solid fa-spinner fa-spin"></i> Loading ranks...</div>
+                        <div class="no-data">Loading ranks...</div>
                     </div>
                 </div>
 
                 <div class="menu-grid">
                     <div class="menu-card" onclick="switchView('viewMarks')">
-                        <div class="menu-icon"><i class="fa-solid fa-user-pen"></i></div>
-                        <div class="menu-text">
-                            <h3>Evaluate Students</h3>
-                            <p>Update exam scores, ranks, standing, report cards & send confidential remarks.</p>
+                        <div class="menu-top">
+                            <div class="menu-icon"><i class="fa-solid fa-user-pen"></i></div>
+                            <div class="menu-text">
+                                <h3>Evaluate Students</h3>
+                                <p>Set scores, Top 5 ranks, standing, report card PDF & private remarks.</p>
+                            </div>
                         </div>
-                        <i class="fa-solid fa-arrow-right menu-arrow"></i>
+                        <div class="menu-foot">
+                            <span>Open evaluator</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
                     </div>
 
                     <div class="menu-card" onclick="switchView('viewClassNotice')">
-                        <div class="menu-icon" style="color:var(--secondary); background:rgba(234, 179, 8, 0.1); border-color:rgba(234, 179, 8, 0.2);">
-                            <i class="fa-solid fa-bullhorn"></i>
+                        <div class="menu-top">
+                            <div class="menu-icon gold"><i class="fa-solid fa-bullhorn"></i></div>
+                            <div class="menu-text">
+                                <h3>Class Announcement</h3>
+                                <p>Post a general remark or notice for this class.</p>
+                            </div>
                         </div>
-                        <div class="menu-text">
-                            <h3>Broadcast Notice</h3>
-                            <p>Send a general announcement or feedback to the entire classroom.</p>
+                        <div class="menu-foot">
+                            <span>Post notice</span>
+                            <i class="fa-solid fa-arrow-right"></i>
                         </div>
-                        <i class="fa-solid fa-arrow-right menu-arrow"></i>
                     </div>
 
                     <div class="menu-card" onclick="switchView('viewManageFeedbacks')">
-                        <div class="menu-icon" style="color:var(--purple); background:rgba(168, 85, 247, 0.1); border-color:rgba(168, 85, 247, 0.2);">
-                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        <div class="menu-top">
+                            <div class="menu-icon purple"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                            <div class="menu-text">
+                                <h3>Manage Remarks</h3>
+                                <p>Search, edit, or delete previously sent class and personal remarks.</p>
+                            </div>
                         </div>
-                        <div class="menu-text">
-                            <h3>Manage Past Records</h3>
-                            <p>Search, edit or delete previously sent general and personal notices.</p>
+                        <div class="menu-foot">
+                            <span>Manage records</span>
+                            <i class="fa-solid fa-arrow-right"></i>
                         </div>
-                        <i class="fa-solid fa-arrow-right menu-arrow"></i>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div id="viewMarks" class="hidden fade-in">
+        <!-- ================= EVALUATE STUDENTS VIEW ================= -->
+        <div id="viewMarks" class="hidden">
             <div class="nav-header">
-                <button class="btn-back" onclick="switchView('viewFilterMenu')"><i class="fa-solid fa-arrow-left"></i> Back</button>
-                <div class="page-title">Evaluate Students</div>
+                <div class="nav-left">
+                    <button class="btn-back" onclick="switchView('viewFilterMenu')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                    <span class="sub-view-title">Evaluate Students</span>
+                </div>
             </div>
 
             <div class="section-card">
                 <div class="search-box">
                     <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="studentSearch" class="search-input" placeholder="Search Student ID, Name or Roll No..." onkeyup="handleStudentSearch()">
+                    <input type="text" id="studentSearch" class="search-input" placeholder="Search by name, roll no, email or phone..." oninput="handleStudentSearch()">
                 </div>
 
                 <div class="students-list" id="studentsListContainer">
-                    <div class="no-data"><i class="fa-solid fa-spinner fa-spin"></i> Fetching records...</div>
+                    <div class="no-data">Loading students...</div>
                 </div>
 
-                <div style="text-align: center;">
-                    <button id="seeMoreBtn" class="btn-see-more animated-btn" onclick="loadMoreStudents()" style="display:none;">
-                        <i class="fa-solid fa-chevron-down"></i> Load More Students
+                <div class="load-more-wrap">
+                    <button id="seeMoreBtn" class="btn-see-more hidden" onclick="loadMoreStudents()">
+                        <i class="fa-solid fa-chevron-down"></i> Load more
                     </button>
                 </div>
             </div>
         </div>
 
-        <div id="viewClassNotice" class="hidden fade-in">
+        <!-- ================= CLASS NOTICE VIEW ================= -->
+        <div id="viewClassNotice" class="hidden">
             <div class="nav-header">
-                <button class="btn-back" onclick="switchView('viewFilterMenu')"><i class="fa-solid fa-arrow-left"></i> Back</button>
-                <div class="page-title" style="color:var(--secondary);">Class Announcements</div>
+                <div class="nav-left">
+                    <button class="btn-back" onclick="switchView('viewFilterMenu')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                    <span class="sub-view-title">Class Announcement</span>
+                </div>
             </div>
 
             <div class="section-card">
                 <div class="form-field">
-                    <label style="color:var(--secondary);">Notice Title</label>
-                    <input type="text" id="rmTitle" class="input-box" placeholder="e.g. Excellent performance in Half Yearly!">
+                    <label for="rmTitle">Title</label>
+                    <input type="text" id="rmTitle" class="input-box" placeholder="e.g. Half Yearly Exam Appreciation">
                 </div>
-                <div class="form-field" style="margin-top:10px;">
-                    <label style="color:var(--secondary);">Message</label>
-                    <textarea id="rmMessage" class="input-box" placeholder="Write feedback for this specific class..."></textarea>
+                <div class="form-field">
+                    <label for="rmMessage">Message</label>
+                    <textarea id="rmMessage" class="input-box" placeholder="Write announcement or remark for this class..."></textarea>
                 </div>
-                <button class="btn-primary animated-btn" style="background:linear-gradient(135deg, #eab308 0%, #ca8a04 100%); color:#000; border-color:#ca8a04;" onclick="postClassRemark()">
-                    <i class="fa-solid fa-paper-plane"></i> Broadcast to Class
+                <button class="btn-primary btn-gold" id="btnPostClassRemark" onclick="postClassRemark()">
+                    <i class="fa-solid fa-paper-plane"></i> Post to Class
                 </button>
             </div>
         </div>
 
-        <div id="viewManageFeedbacks" class="hidden fade-in">
+        <!-- ================= MANAGE PAST REMARKS VIEW ================= -->
+        <div id="viewManageFeedbacks" class="hidden">
             <div class="nav-header">
-                <button class="btn-back" onclick="switchView('viewFilterMenu')"><i class="fa-solid fa-arrow-left"></i> Back</button>
-                <div class="page-title" style="color:var(--purple);">Manage Past Messages</div>
+                <div class="nav-left">
+                    <button class="btn-back" onclick="switchView('viewFilterMenu')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                    <span class="sub-view-title">Manage Remarks & Notices</span>
+                </div>
             </div>
 
             <div class="section-card">
                 <div class="search-box">
-                    <i class="fa-solid fa-magnifying-glass" style="color:var(--purple);"></i>
-                    <input type="text" id="fbSearch" class="search-input" placeholder="Search notices by title, name, email or phone..." onkeyup="handleFbSearch()" style="border-color:rgba(168, 85, 247, 0.2);">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="fbSearch" class="search-input" placeholder="Search remarks by title, message, or student..." oninput="handleFbSearch()">
                 </div>
 
                 <div class="students-list" id="feedbacksListContainer">
-                    <div class="no-data"><i class="fa-solid fa-spinner fa-spin"></i> Loading past records...</div>
+                    <div class="no-data">Loading remarks...</div>
                 </div>
 
-                <div style="text-align: center;">
-                    <button id="seeMoreFbBtn" class="btn-see-more animated-btn" style="color:var(--purple); border-color:rgba(168, 85, 247, 0.3); background:rgba(168, 85, 247, 0.1); display:none;" onclick="loadMoreFb()">
-                        <i class="fa-solid fa-chevron-down"></i> Load More Notices
+                <div class="load-more-wrap">
+                    <button id="seeMoreFbBtn" class="btn-see-more hidden" onclick="loadMoreFb()">
+                        <i class="fa-solid fa-chevron-down"></i> Load more
                     </button>
                 </div>
             </div>
@@ -338,16 +889,36 @@
 
     </div>
 
-    <!-- Firebase SDKs (Auth included for strict rules) -->
+    <!-- Firebase SDKs (Auth included for strict Firestore Rules) -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
     <script>
+        // ================= THEME TOGGLE =================
+        function syncThemeIcon() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const icon = document.getElementById('themeIcon');
+            if (icon) icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('sskl_theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('sskl_theme', 'dark');
+            }
+            syncThemeIcon();
+        }
+        syncThemeIcon();
+
         // ================= ANTI-INSPECT & SHORTCUT PROTECTION =================
         (function enableAntiInspect() {
             document.addEventListener('contextmenu', e => e.preventDefault());
-            document.addEventListener('keydown', function(e) {
+            document.addEventListener('keydown', function (e) {
                 const key = (e.key || '').toUpperCase();
                 if (
                     e.keyCode === 123 || key === 'F12' ||
@@ -363,11 +934,11 @@
         })();
 
         // Back-button cache bypass blocker
-        window.addEventListener('pageshow', function(event) {
+        window.addEventListener('pageshow', function (event) {
             if (event.persisted) window.location.reload();
         });
 
-        // ================= XSS & URL SANITIZERS =================
+        // ================= SANITIZERS & HELPERS =================
         function escapeHTML(str) {
             return String(str ?? '')
                 .replace(/&/g, '&amp;')
@@ -378,12 +949,41 @@
         }
 
         function isSafeReportUrl(url) {
-            if (!url) return true;
-            const trimmed = url.trim();
-            return /^https?:\/\//i.test(trimmed) || /^data:application\/pdf;base64,/i.test(trimmed);
+            if (!url) return false;
+            const trimmed = String(url).trim();
+            return /^https?:\/\//i.test(trimmed) ||
+                   /^data:(application\/pdf|image\/(png|jpeg|jpg|webp));base64,/i.test(trimmed);
         }
 
-        // ================= FIREBASE INIT & STRICT AUTH GUARD =================
+        function normalizeClassValue(raw) {
+            const val = String(raw || '').trim();
+            if (!val) return '';
+            const lower = val.toLowerCase();
+            if (lower === 'all' || lower === 'all classes') return 'All';
+            if (lower.includes('nursery')) return 'Nursery';
+            if (lower.includes('lkg')) return 'LKG';
+            if (lower.includes('ukg')) return 'UKG';
+            const match = lower.match(/\b(1[0-2]|[1-9])\b/) || lower.match(/(\d+)/);
+            return match ? match[1] : val;
+        }
+
+        function showToast(msg, isError = false) {
+            const old = document.getElementById('app-toast');
+            if (old) old.remove();
+            const el = document.createElement('div');
+            el.id = 'app-toast';
+            el.textContent = msg;
+            const bg = isError ? '#b91c1c' : '#274c77';
+            el.style.cssText = `position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:${bg}; color:#fbf9f4; padding:10px 18px; border-radius:8px; font-size:13px; font-weight:500; z-index:9999; box-shadow:0 8px 20px rgba(0,0,0,0.3); max-width:92%; text-align:center;`;
+            document.body.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => el.remove(), 250);
+            }, 2600);
+        }
+
+        // ================= FIREBASE INIT & STRICT STAFF AUTH GUARD =================
         const firebaseConfig = {
             apiKey: "AIzaSyA1mrLB5XX6KgDTHyEDEoOhujQWcXHsbn4",
             authDomain: "ss-kanhaiyalal-agrawal.firebaseapp.com",
@@ -392,24 +992,25 @@
             messagingSenderId: "776171239833",
             appId: "1:776171239833:web:39eea44420db97384b3b08"
         };
+
         if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
         const auth = firebase.auth();
         const db = firebase.firestore();
 
         let isAuthorized = false;
-        let verifiedTeacherName = 'Faculty Member';
+        let verifiedStaffName = 'Faculty Member';
 
         let currentStudents = [];
         let displayedStudents = [];
-        let searchQuery = "";
-        let visibleCount = 5;
+        let searchQuery = '';
+        let visibleCount = 6;
         let studentFiles = {};
-        let selectedClassObj = { cls: '', sec: '', stm: '' };
+        let selectedClassObj = { cls: 'All', sec: 'All', stm: 'All' };
 
         let allClassFeedbacks = [];
         let displayedFeedbacks = [];
-        let fbSearchQuery = "";
-        let fbVisibleCount = 5;
+        let fbSearchQuery = '';
+        let fbVisibleCount = 6;
         let unsubscribeFeedbacks = null;
 
         auth.onAuthStateChanged(async (user) => {
@@ -427,38 +1028,37 @@
                     window.location.replace('index.html');
                     return;
                 }
-                const data = doc.data();
+                const data = doc.data() || {};
                 const role = String(data.role || '').toLowerCase();
 
                 if (role === 'admin' || role === 'teacher') {
                     isAuthorized = true;
-                    verifiedTeacherName = data.username || data.name || 'Faculty Member';
+                    verifiedStaffName = data.username || data.name || 'Faculty Member';
                     document.documentElement.style.display = 'block';
                     restoreSavedWorkspace();
                 } else {
-                    window.location.replace('database.html');
+                    window.location.replace('achievements.html');
                 }
             } catch (err) {
                 window.location.replace('index.html');
             }
         });
 
-        // ================= SESSION PERSISTENCE =================
         function restoreSavedWorkspace() {
-            try {
-                let savedObj = sessionStorage.getItem('ta_selectedClassObj');
-                let savedView = sessionStorage.getItem('ta_currentView');
-                
-                if (savedObj) {
-                    selectedClassObj = JSON.parse(savedObj);
-                    document.getElementById('flClass').value = selectedClassObj.cls || 'All';
-                    document.getElementById('flSection').value = selectedClassObj.sec || 'All';
-                    document.getElementById('flStream').value = selectedClassObj.stm || 'All';
-                    toggleStreamLogic();
-                    loadClassData(true, savedView);
-                }
-            } catch (e) {
-                sessionStorage.removeItem('ta_selectedClassObj');
+            const savedObj = sessionStorage.getItem('ta_selectedClassObj');
+            const savedView = sessionStorage.getItem('ta_currentView');
+            if (savedObj) {
+                try {
+                    const parsed = JSON.parse(savedObj);
+                    if (parsed && parsed.cls) {
+                        selectedClassObj = parsed;
+                        document.getElementById('flClass').value = parsed.cls;
+                        document.getElementById('flSection').value = parsed.sec || 'All';
+                        document.getElementById('flStream').value = parsed.stm || 'All';
+                        toggleStreamLogic();
+                        loadClassData(true, savedView);
+                    }
+                } catch (e) {}
             }
         }
 
@@ -468,20 +1068,25 @@
         }
 
         function switchView(viewId) {
-            const allowedViews = ['viewFilterMenu', 'viewMarks', 'viewClassNotice', 'viewManageFeedbacks'];
-            if (!allowedViews.includes(viewId)) viewId = 'viewFilterMenu';
+            document.getElementById('viewFilterMenu').classList.add('hidden');
+            document.getElementById('viewMarks').classList.add('hidden');
+            document.getElementById('viewClassNotice').classList.add('hidden');
+            document.getElementById('viewManageFeedbacks').classList.add('hidden');
 
-            allowedViews.forEach(id => document.getElementById(id).classList.add('hidden'));
             document.getElementById(viewId).classList.remove('hidden');
-            window.scrollTo(0, 0);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
             saveState(viewId);
         }
 
         function toggleStreamLogic() {
             const cls = document.getElementById('flClass').value;
             const group = document.getElementById('flStreamGroup');
-            if (cls === '11' || cls === '12') group.classList.remove('hidden');
-            else group.classList.add('hidden');
+            if (cls === '11' || cls === '12') {
+                group.classList.remove('hidden');
+            } else {
+                group.classList.add('hidden');
+                document.getElementById('flStream').value = 'All';
+            }
         }
 
         function toggleInlineForm(id) {
@@ -489,30 +1094,40 @@
             if (el) el.classList.toggle('hidden');
         }
 
-        // ================= DUAL-FETCH & DEDUPLICATION =================
+        function updateScopeChip(cls, sec, stm) {
+            const chip = document.getElementById('activeScopeChip');
+            const clsLabel = cls === 'All' ? 'All Classes' : `Class ${cls}`;
+            const secLabel = sec && sec !== 'All' ? ` · Sec ${sec}` : '';
+            const stmLabel = (cls === '11' || cls === '12') && stm && stm !== 'All' ? ` · ${stm}` : '';
+            chip.innerHTML = `<i class="fa-solid fa-layer-group"></i> ${escapeHTML(clsLabel + secLabel + stmLabel)}`;
+        }
+
+        // ================= DUAL-FETCH & DEDUPLICATION WITH REAL DOC IDs =================
         async function loadClassData(isAuto = false, viewToRestore = null) {
             if (!isAuthorized) return;
             const cls = document.getElementById('flClass').value;
             const sec = document.getElementById('flSection').value;
             const stm = (cls === '11' || cls === '12') ? document.getElementById('flStream').value : 'All';
 
-            if (!cls) return alert("Please select a Class.");
-
             selectedClassObj = { cls, sec, stm };
+            updateScopeChip(cls, sec, stm);
             saveState(viewToRestore || 'viewFilterMenu');
 
-            if (!isAuto) document.getElementById('workspaceMenu').classList.remove('hidden');
+            document.getElementById('workspaceMenu').classList.remove('hidden');
 
             await fetchStudents(cls, sec, stm);
             listenClassFeedbacks();
-            
-            if (viewToRestore) switchView(viewToRestore);
-            else document.getElementById('workspaceMenu').classList.remove('hidden');
+
+            if (viewToRestore && viewToRestore !== 'viewFilterMenu') {
+                switchView(viewToRestore);
+            }
         }
 
         async function fetchStudents(cls, sec, stm) {
             const container = document.getElementById('studentsListContainer');
-            document.getElementById('leaderboardContainer').innerHTML = '<div class="no-data"><i class="fa-solid fa-spinner fa-spin"></i> Loading ranks...</div>';
+            const leaderCont = document.getElementById('leaderboardContainer');
+            container.innerHTML = '<div class="no-data"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading students...</div>';
+            leaderCont.innerHTML = '<div class="no-data">Loading ranks...</div>';
 
             try {
                 const [usersSnap, studentsSnap] = await Promise.all([
@@ -520,100 +1135,128 @@
                     db.collection('students').get().catch(() => ({ docs: [] }))
                 ]);
 
-                let studentMap = new Map();
-                const targetClsNum = cls.replace(/\D/g, '');
+                const studentMap = new Map();
 
-                const processDoc = (doc) => {
-                    const data = doc.data();
+                const mergeNonEmpty = (base, incoming) => {
+                    const out = { ...base };
+                    for (const [k, v] of Object.entries(incoming)) {
+                        if (v !== undefined && v !== null && String(v).trim() !== '') {
+                            out[k] = v;
+                        }
+                    }
+                    return out;
+                };
+
+                const processDoc = (doc, source) => {
+                    const data = doc.data() || {};
                     const role = String(data.role || data.user_role || 'student').toLowerCase();
                     if (role === 'teacher' || role === 'admin') return;
 
-                    const sClass = String(data.studentClass || data.class || data.className || '').toLowerCase().trim();
-                    const sClassNum = sClass.replace(/\D/g, '');
+                    const sClassNorm = normalizeClassValue(data.studentClass || data.class || data.className || '');
                     const sSec = String(data.section || data.sec || '').toUpperCase().trim();
                     const sStm = String(data.stream || data.subject || data.curriculum || 'General').toUpperCase().trim();
 
-                    let cMatch = false;
-                    if (cls === 'All' || !cls) { cMatch = true; }
-                    else if (sClass.includes(cls.toLowerCase()) || (targetClsNum !== '' && sClassNum === targetClsNum)) { cMatch = true; }
+                    const cMatch = (cls === 'All') || (sClassNorm.toLowerCase() === String(cls).toLowerCase());
+                    const secMatch = (sec === 'All') || (sSec === String(sec).toUpperCase());
 
-                    let secMatch = (sec === 'All' || !sec || sSec === sec);
                     let stmMatch = true;
-
                     if (cls === '11' || cls === '12') {
-                        if (stm !== 'All' && sStm !== stm.toUpperCase() && sStm !== 'GENERAL') stmMatch = false;
+                        if (stm !== 'All' && sStm !== stm.toUpperCase() && sStm !== 'GENERAL' && sStm !== 'ALL') {
+                            stmMatch = false;
+                        }
                     }
 
                     if (cMatch && secMatch && stmMatch) {
-                        const uniqueKey = String(data.email || data.phone || doc.id).toLowerCase().trim();
+                        const emailClean = String(data.email || '').toLowerCase().trim();
+                        const uniqueKey = emailClean || String(data.uid || doc.id).toLowerCase().trim();
+
                         if (studentMap.has(uniqueKey)) {
-                            studentMap.set(uniqueKey, { ...studentMap.get(uniqueKey), ...data });
+                            const existing = studentMap.get(uniqueKey);
+                            const merged = mergeNonEmpty(existing, data);
+                            merged.userDocIds = existing.userDocIds;
+                            merged.studentDocIds = existing.studentDocIds;
+                            if (source === 'users') merged.userDocIds.add(doc.id);
+                            if (source === 'students') merged.studentDocIds.add(doc.id);
+                            if (emailClean) merged.cleanEmail = emailClean;
+                            studentMap.set(uniqueKey, merged);
                         } else {
-                            studentMap.set(uniqueKey, { id: doc.id, docEmail: uniqueKey, ...data });
+                            const userDocIds = new Set();
+                            const studentDocIds = new Set();
+                            if (source === 'users') userDocIds.add(doc.id);
+                            if (source === 'students') studentDocIds.add(doc.id);
+
+                            studentMap.set(uniqueKey, {
+                                ...data,
+                                id: doc.id,
+                                cleanEmail: emailClean,
+                                userDocIds,
+                                studentDocIds
+                            });
                         }
                     }
                 };
 
-                if (usersSnap.forEach) usersSnap.forEach(processDoc);
-                if (studentsSnap.forEach) studentsSnap.forEach(processDoc);
+                if (usersSnap.forEach) usersSnap.forEach(doc => processDoc(doc, 'users'));
+                if (studentsSnap.forEach) studentsSnap.forEach(doc => processDoc(doc, 'students'));
 
                 currentStudents = Array.from(studentMap.values());
 
                 if (currentStudents.length === 0) {
-                    container.innerHTML = '<div class="no-data"><i class="fa-solid fa-ghost" style="font-size:24px; color:var(--primary); margin-bottom:10px;"></i><br>No students found for this class.</div>';
-                    document.getElementById('leaderboardContainer').innerHTML = '<div class="no-data">No data.</div>';
-                    document.getElementById('seeMoreBtn').style.display = 'none';
+                    container.innerHTML = '<div class="no-data">No students found for this classroom filter.</div>';
+                    leaderCont.innerHTML = '<div class="no-data">No students in this filter.</div>';
+                    document.getElementById('seeMoreBtn').classList.add('hidden');
                     return;
                 }
 
-                currentStudents.sort((a, b) => (parseInt(a.rollNo || a.roll) || 999) - (parseInt(b.rollNo || b.roll) || 999));
-                
-                visibleCount = 5;
-                searchQuery = "";
-                if (document.getElementById('studentSearch')) document.getElementById('studentSearch').value = "";
-                
+                currentStudents.sort((a, b) => (parseInt(a.rollNo || a.roll, 10) || 9999) - (parseInt(b.rollNo || b.roll, 10) || 9999));
+
+                visibleCount = 6;
+                searchQuery = '';
+                document.getElementById('studentSearch').value = '';
+
                 applyPaginationAndRender();
                 renderLeaderboard();
-
             } catch (e) {
-                container.innerHTML = '<div class="no-data">Database Error. Check connection.</div>';
+                container.innerHTML = '<div class="no-data">Could not load students. Check permissions or connection.</div>';
+                leaderCont.innerHTML = '<div class="no-data">Could not load leaderboard.</div>';
             }
         }
 
-        // ================= SAFE SEARCH & XSS-FREE RENDERING =================
+        // ================= STUDENT SEARCH & EVALUATION RENDER =================
         function handleStudentSearch() {
             searchQuery = document.getElementById('studentSearch').value.toLowerCase().trim();
-            visibleCount = 5;
+            visibleCount = 6;
             applyPaginationAndRender();
         }
 
         function loadMoreStudents() {
-            visibleCount += 5;
+            visibleCount += 6;
             applyPaginationAndRender();
         }
 
         function getFormatStanding(standing) {
-            if (!standing) return 'ACTIVE';
-            return String(standing).replace(/_/g, ' ').toUpperCase();
+            if (!standing) return 'Active';
+            return String(standing).replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
         }
 
         function applyPaginationAndRender() {
             const container = document.getElementById('studentsListContainer');
+            const seeMoreBtn = document.getElementById('seeMoreBtn');
             container.innerHTML = '';
 
-            let filtered = currentStudents.filter(item => {
-                let textArray = [
+            const filtered = currentStudents.filter(item => {
+                const hay = [
                     item.name, item.username, item.fullName,
                     item.email, item.id, item.studentId,
                     item.phone, item.phoneNumber,
                     item.rollNo, item.roll
-                ].map(val => String(val || '').toLowerCase());
-                return textArray.join(' ').includes(searchQuery);
+                ].map(val => String(val || '').toLowerCase()).join(' ');
+                return hay.includes(searchQuery);
             });
 
             if (filtered.length === 0) {
                 container.innerHTML = '<div class="no-data">No student matches your search.</div>';
-                document.getElementById('seeMoreBtn').style.display = 'none';
+                seeMoreBtn.classList.add('hidden');
                 return;
             }
 
@@ -623,334 +1266,323 @@
                 const rawName = student.username || student.fullName || student.name || 'Unnamed';
                 const safeName = escapeHTML(rawName);
                 const safeRoll = escapeHTML(student.rollNo || student.roll || 'N/A');
-                const safeScore = escapeHTML(student.score || 'N/A');
+                const safeScore = escapeHTML(student.score || student.marks || 'N/A');
                 const safeExam = escapeHTML(student.examType || '');
-                const safeScoreVal = escapeHTML(student.score || '');
-                const safeRankVal = escapeHTML(student.rank || '');
-                const safeLinkVal = escapeHTML(student.reportCardUrl || '');
-                
-                let rankHTML = '';
-                if (student.rank && ['1', '2', '3', '4', '5'].includes(String(student.rank))) {
-                    rankHTML = `<div class="badge-pill gold"><i class="fa-solid fa-trophy"></i> Rank #${escapeHTML(student.rank)}</div>`;
-                } else {
-                    rankHTML = `<div class="badge-pill">${escapeHTML(getFormatStanding(student.standing))}</div>`;
-                }
+                const safeRank = escapeHTML(student.rank || '');
+                const safeLink = escapeHTML(isSafeReportUrl(student.reportCardUrl) && /^https?:\/\//i.test(student.reportCardUrl) ? student.reportCardUrl : '');
 
-                const isDist = student.standing === 'distinction' ? 'selected' : '';
-                const isFirst = student.standing === 'first_division' ? 'selected' : '';
-                const isSecond = student.standing === 'second_division' ? 'selected' : '';
-                const isThird = student.standing === 'third_division' ? 'selected' : '';
-                const isAvg = student.standing === 'average' ? 'selected' : '';
-                const isBelowAvg = student.standing === 'below_average' ? 'selected' : '';
-                const isFail = student.standing === 'fail' ? 'selected' : '';
+                const rNum = parseInt(student.rank, 10);
+                const rankBadge = (!isNaN(rNum) && rNum >= 1 && rNum <= 5)
+                    ? `<span class="badge-pill gold"><i class="fa-solid fa-trophy"></i> Rank #${rNum}</span>`
+                    : `<span class="badge-pill">${escapeHTML(getFormatStanding(student.standing))}</span>`;
 
-                container.innerHTML += `
-                    <div style="margin-bottom:8px;">
-                        <div class="result-card animated-btn" onclick="toggleInlineForm('form_${idx}')">
-                            <div class="result-header">
-                                <div class="result-left">
-                                    <div class="result-icon"><i class="fa-solid fa-user-pen"></i></div>
-                                    <div class="result-meta">
-                                        <h3>${safeName}</h3>
-                                        <p>Roll No: ${safeRoll} • Score: ${safeScore}</p>
-                                    </div>
-                                </div>
-                                <div class="result-right">
-                                    ${rankHTML}
+                const standOpts = ['distinction', 'first_division', 'second_division', 'third_division', 'average', 'below_average', 'fail'];
+                const selectHtml = standOpts.map(opt => {
+                    const sel = student.standing === opt ? 'selected' : '';
+                    return `<option value="${opt}" ${sel}>${escapeHTML(getFormatStanding(opt))}</option>`;
+                }).join('');
+
+                const cardWrap = document.createElement('div');
+                cardWrap.innerHTML = `
+                    <div class="result-card" onclick="toggleInlineForm('form_${idx}')">
+                        <div class="result-header">
+                            <div class="result-left">
+                                <div class="result-icon"><i class="fa-solid fa-user-pen"></i></div>
+                                <div class="result-meta">
+                                    <h3>${safeName}</h3>
+                                    <p>Roll ${safeRoll} · Score: ${safeScore}</p>
                                 </div>
                             </div>
-                        </div>
-
-                        <div id="form_${idx}" class="integrated-form hidden">
-                            <div class="form-row">
-                                <div class="form-field">
-                                    <label>Exam Title</label>
-                                    <input type="text" id="exName_${idx}" class="input-box" value="${safeExam}" placeholder="e.g. Term 1">
-                                </div>
-                                <div class="form-field">
-                                    <label>Score / Marks</label>
-                                    <input type="text" id="exScore_${idx}" class="input-box" value="${safeScoreVal}" placeholder="e.g. 450/500">
-                                </div>
-                            </div>
-                            <div class="form-row">
-                                <div class="form-field">
-                                    <label>Class Rank (1-50)</label>
-                                    <input type="number" id="exRank_${idx}" class="input-box" value="${safeRankVal}" placeholder="Rank Number">
-                                </div>
-                                <div class="form-field">
-                                    <label>Standing Status</label>
-                                    <select id="exStanding_${idx}" class="input-box">
-                                        <option value="" disabled ${!student.standing ? 'selected' : ''}>Select Standing...</option>
-                                        <option value="distinction" ${isDist}>Distinction</option>
-                                        <option value="first_division" ${isFirst}>First Division</option>
-                                        <option value="second_division" ${isSecond}>Second Division</option>
-                                        <option value="third_division" ${isThird}>Third Division</option>
-                                        <option value="average" ${isAvg}>Average</option>
-                                        <option value="below_average" ${isBelowAvg}>Below Average</option>
-                                        <option value="fail" ${isFail}>Fail</option>
-                                    </select>
-                                </div>
-                            </div>
-                            
-                            <div class="form-field">
-                                <label>Report Card PDF (Link or File)</label>
-                                <input type="url" id="exLink_${idx}" class="input-box" placeholder="Paste Drive Link..." style="margin-bottom:6px;" value="${safeLinkVal}">
-                                <div class="file-box">
-                                    <input type="file" accept="application/pdf" onchange="handleStudentFile(event, ${idx})">
-                                    <div class="file-msg" id="fileMsg_${idx}"><i class="fa-solid fa-paperclip"></i> Or attach PDF (Max 700KB)</div>
-                                </div>
-                            </div>
-
-                            <div class="confidential-box">
-                                <h4><i class="fa-solid fa-user-secret"></i> Send Confidential Remark to ${safeName}</h4>
-                                <div class="form-field">
-                                    <input type="text" id="remTitle_${idx}" class="input-box" placeholder="Remark Title (e.g. Needs focus in Math)" style="margin-bottom:6px; border-color:rgba(234, 179, 8, 0.3);">
-                                    <textarea id="remMsg_${idx}" class="input-box" placeholder="Write private feedback for ${safeName}..." style="border-color:rgba(234, 179, 8, 0.3);"></textarea>
-                                </div>
-                            </div>
-
-                            <button class="btn-primary animated-btn" id="btnSave_${idx}" onclick="saveAllStudentData(${idx})">
-                                <i class="fa-solid fa-cloud-arrow-up"></i> Save & Sync All Data
-                            </button>
+                            <div class="result-right">${rankBadge}</div>
                         </div>
                     </div>
+
+                    <div id="form_${idx}" class="integrated-form hidden">
+                        <div class="form-row two-col">
+                            <div class="form-field">
+                                <label>Exam Title</label>
+                                <input type="text" id="exName_${idx}" class="input-box" value="${safeExam}" placeholder="e.g. Term 1 Exam">
+                            </div>
+                            <div class="form-field">
+                                <label>Score / Marks</label>
+                                <input type="text" id="exScore_${idx}" class="input-box" value="${safeScore === 'N/A' ? '' : safeScore}" placeholder="e.g. 450/500 or 90%">
+                            </div>
+                        </div>
+                        <div class="form-row two-col">
+                            <div class="form-field">
+                                <label>Class Rank (1–50)</label>
+                                <input type="number" id="exRank_${idx}" class="input-box" value="${safeRank}" min="1" max="50" placeholder="1 to 5 for Leaderboard">
+                            </div>
+                            <div class="form-field">
+                                <label>Standing</label>
+                                <select id="exStanding_${idx}" class="input-box">
+                                    <option value="" ${!student.standing ? 'selected' : ''}>Select standing...</option>
+                                    ${selectHtml}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label>Report Card PDF (Drive Link or PDF up to 700 KB)</label>
+                            <input type="url" id="exLink_${idx}" class="input-box" placeholder="Paste Google Drive link..." value="${safeLink}">
+                            <div class="file-box">
+                                <input type="file" accept="application/pdf" onchange="handleStudentFile(event, ${idx})">
+                                <div class="file-msg" id="fileMsg_${idx}"><i class="fa-solid fa-paperclip"></i> Or attach PDF (Max 700 KB)</div>
+                            </div>
+                        </div>
+
+                        <div class="confidential-box">
+                            <h4><i class="fa-solid fa-lock"></i> Personal Remark for ${safeName}</h4>
+                            <div class="form-field">
+                                <input type="text" id="remTitle_${idx}" class="input-box" placeholder="Remark heading (e.g. Mathematics)">
+                            </div>
+                            <div class="form-field">
+                                <textarea id="remMsg_${idx}" class="input-box" placeholder="Write private feedback for ${safeName}..."></textarea>
+                            </div>
+                        </div>
+
+                        <button class="btn-primary" id="btnSave_${idx}" onclick="saveStudentByIndex(${idx})">
+                            <i class="fa-solid fa-check"></i> Save & Sync
+                        </button>
+                    </div>
                 `;
+                container.appendChild(cardWrap);
             });
 
-            const btn = document.getElementById('seeMoreBtn');
             if (filtered.length > visibleCount) {
-                btn.style.display = 'inline-flex';
-                btn.innerHTML = `<i class="fa-solid fa-chevron-down"></i> Load More (${filtered.length - visibleCount})`;
+                seeMoreBtn.classList.remove('hidden');
+                seeMoreBtn.innerHTML = `<i class="fa-solid fa-chevron-down"></i> Load more (${filtered.length - visibleCount} remaining)`;
             } else {
-                btn.style.display = 'none';
+                seeMoreBtn.classList.add('hidden');
             }
         }
 
-        // === STRICT PDF TYPE & 700KB LIMIT ===
         function handleStudentFile(event, idx) {
-            const student = displayedStudents[idx];
-            if (!student) return;
             const file = event.target.files[0];
             const msg = document.getElementById(`fileMsg_${idx}`);
+            const linkInput = document.getElementById(`exLink_${idx}`);
             if (!file) return;
 
             if (file.type !== 'application/pdf') {
-                alert("Only PDF files are allowed.");
+                showToast('Only PDF files are allowed for report cards.', true);
                 event.target.value = '';
                 return;
             }
-            
+
             if (file.size > 700 * 1024) {
-                alert("File exceeds 700KB. Firestore database cannot save PDFs larger than this directly. Please use a Drive link.");
+                showToast('PDF exceeds 700 KB. Use a Google Drive link instead.', true);
                 event.target.value = '';
                 return;
             }
-            
+
             const reader = new FileReader();
             reader.onload = e => {
-                studentFiles[student.id] = e.target.result;
-                msg.innerHTML = `<i class="fa-solid fa-check" style="color:var(--primary);"></i> PDF Attached`;
-                document.getElementById(`exLink_${idx}`).value = "";
+                studentFiles[idx] = e.target.result;
+                if (linkInput) linkInput.value = '';
+                const kb = Math.round(file.size / 1024);
+                msg.innerHTML = `<i class="fa-solid fa-check"></i> ${escapeHTML(file.name)} (${kb} KB)`;
             };
             reader.readAsDataURL(file);
         }
 
-        // === DUAL-WRITE SYNC (SAFE INDEX LOOKUP) ===
-        async function saveAllStudentData(idx) {
+        // ================= SAFE DUAL-WRITE SYNC (REAL DOC IDs) =================
+        async function saveStudentByIndex(idx) {
             if (!isAuthorized) return;
             const student = displayedStudents[idx];
             if (!student) return;
 
-            const studentId = student.id;
-            const email = String(student.docEmail || student.email || student.id);
-            const name = student.username || student.fullName || student.name || 'Unnamed';
-
             const exName = document.getElementById(`exName_${idx}`).value.trim() || 'Examination Report';
             const score = document.getElementById(`exScore_${idx}`).value.trim();
-            const rank = parseInt(document.getElementById(`exRank_${idx}`).value) || null;
+            const rankRaw = parseInt(document.getElementById(`exRank_${idx}`).value, 10);
+            const rank = (!isNaN(rankRaw) && rankRaw >= 1 && rankRaw <= 50) ? rankRaw : null;
             const standing = document.getElementById(`exStanding_${idx}`).value;
             const link = document.getElementById(`exLink_${idx}`).value.trim();
-            const reportCard = studentFiles[studentId] || link || "";
+            const reportCard = studentFiles[idx] || link || '';
 
             if (reportCard && !isSafeReportUrl(reportCard)) {
-                return alert("Invalid Report Card link! Only http://, https:// or PDF files are allowed.");
+                showToast('Invalid report card link or file.', true);
+                return;
             }
 
             const remTitle = document.getElementById(`remTitle_${idx}`).value.trim();
             const remMsg = document.getElementById(`remMsg_${idx}`).value.trim();
+            const studentName = student.username || student.fullName || student.name || 'Student';
+            const targetKey = (student.cleanEmail || student.email || student.uid || student.id || '').toLowerCase().trim();
 
             const btn = document.getElementById(`btnSave_${idx}`);
-            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Syncing...`;
             btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Saving...`;
 
             try {
-                let updateData = {
-                    examType: exName || "Examination Report",
-                    score: score || "Pending",
+                const updateData = {
+                    examType: exName,
+                    score: score || 'Pending',
                     standing: standing,
                     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                 };
                 if (rank !== null) updateData.rank = rank;
-                if (reportCard !== "") updateData.reportCardUrl = reportCard;
+                if (reportCard !== '') updateData.reportCardUrl = reportCard;
 
-                let promises = [];
-                promises.push(db.collection('students').doc(studentId).set(updateData, { merge: true }).catch(() => {}));
-                promises.push(db.collection('users').doc(studentId).set(updateData, { merge: true }).catch(() => {}));
-                
-                if (email && email.includes('@')) {
-                    promises.push(db.collection('students').doc(email).set(updateData, { merge: true }).catch(() => {}));
-                    promises.push(db.collection('users').doc(email).set(updateData, { merge: true }).catch(() => {}));
+                const promises = [];
+                if (student.studentDocIds && student.studentDocIds.size > 0) {
+                    student.studentDocIds.forEach(sid => {
+                        promises.push(db.collection('students').doc(sid).set(updateData, { merge: true }));
+                    });
+                } else {
+                    promises.push(db.collection('students').doc(student.id).set(updateData, { merge: true }));
                 }
-                
+
                 await Promise.all(promises);
-                
-                const targetIdx = currentStudents.findIndex(s => s.id === studentId || s.docEmail === email);
-                if (targetIdx > -1) {
-                    currentStudents[targetIdx].rank = rank;
-                    currentStudents[targetIdx].score = score;
-                    currentStudents[targetIdx].standing = standing;
-                    currentStudents[targetIdx].reportCardUrl = reportCard;
-                    currentStudents[targetIdx].examType = exName;
-                }
 
-                if (remMsg !== "") {
+                if (remMsg !== '' && targetKey) {
                     await db.collection('feedbacks').add({
                         type: 'personal',
-                        targetUser: email.toLowerCase(),
-                        targetName: name,
-                        title: remTitle || 'Confidential Remark',
+                        targetUser: targetKey,
+                        targetName: studentName,
+                        targetClass: normalizeClassValue(student.studentClass || student.class || selectedClassObj.cls),
+                        targetSec: String(student.section || student.sec || selectedClassObj.sec || 'All').toUpperCase(),
+                        targetStream: String(student.stream || selectedClassObj.stm || 'All'),
+                        title: remTitle || 'Personal Remark',
                         message: remMsg,
-                        teacherName: verifiedTeacherName,
+                        teacherName: verifiedStaffName,
                         createdAt: firebase.firestore.FieldValue.serverTimestamp()
                     });
                     document.getElementById(`remTitle_${idx}`).value = '';
                     document.getElementById(`remMsg_${idx}`).value = '';
                 }
 
+                Object.assign(student, {
+                    examType: exName,
+                    score: score || 'Pending',
+                    standing: standing
+                });
+                if (rank !== null) student.rank = rank;
+                if (reportCard !== '') student.reportCardUrl = reportCard;
+                delete studentFiles[idx];
+
                 applyPaginationAndRender();
                 renderLeaderboard();
-                alert("Record & Notice synced successfully!");
-                
+                showToast('Student standing saved and synced.');
             } catch (e) {
-                alert("Failed to save data. Check permissions or connection.");
+                showToast('Failed to save data. Check permissions or connection.', true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-check"></i> Save & Sync`;
             }
-            
-            btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Save & Sync All Data`;
-            btn.disabled = false;
         }
 
         // ================= LEADERBOARD =================
         function renderLeaderboard() {
             const container = document.getElementById('leaderboardContainer');
-            let leaders = currentStudents.filter(s => {
-                const r = parseInt(s.rank);
-                return !isNaN(r) && r >= 1 && r <= 5;
-            });
+            const leaders = currentStudents
+                .filter(s => {
+                    const r = parseInt(s.rank, 10);
+                    return !isNaN(r) && r >= 1 && r <= 5;
+                })
+                .sort((a, b) => parseInt(a.rank, 10) - parseInt(b.rank, 10))
+                .slice(0, 5);
 
-            leaders.sort((a, b) => parseInt(a.rank) - parseInt(b.rank));
-            const top5 = leaders.slice(0, 5);
-
-            if (top5.length === 0) {
-                container.innerHTML = `<div class="no-data">No top ranks assigned in this class yet.</div>`;
+            if (leaders.length === 0) {
+                container.innerHTML = '<div class="no-data">No Top 5 ranks assigned in this classroom filter yet.</div>';
                 return;
             }
 
             container.innerHTML = '';
-            top5.forEach(item => {
-                const pos = parseInt(item.rank);
+            leaders.forEach(item => {
+                const pos = parseInt(item.rank, 10);
                 let rankClass = 'rank-num';
                 if (pos === 1) rankClass += ' r1';
-                if (pos === 2) rankClass += ' r2';
-                if (pos === 3) rankClass += ' r3';
+                else if (pos === 2) rankClass += ' r2';
+                else if (pos === 3) rankClass += ' r3';
 
-                const safeName = escapeHTML(item.name || item.username || 'Student');
+                const safeName = escapeHTML(item.name || item.username || item.fullName || 'Student');
                 const safeRoll = escapeHTML(item.rollNo || item.roll || 'N/A');
-                const safeScore = escapeHTML(item.score || ('Rank #' + pos));
+                const safeScore = escapeHTML(item.score || `Rank #${pos}`);
 
-                container.innerHTML += `
-                    <div class="leaderboard-item fade-in">
-                        <div class="leader-left">
-                            <div class="${rankClass}">${pos}</div>
-                            <div>
-                                <div class="leader-name">${safeName}</div>
-                                <div style="font-size:10.5px; color:var(--subtext);">Roll No: ${safeRoll}</div>
-                            </div>
+                const row = document.createElement('div');
+                row.className = 'leaderboard-item';
+                row.innerHTML = `
+                    <div class="leader-left">
+                        <div class="${rankClass}">${pos}</div>
+                        <div>
+                            <div class="leader-name">${safeName}</div>
+                            <div style="font-size:11.5px; color:var(--text-subtle);">Roll ${safeRoll}</div>
                         </div>
-                        <div class="leader-score">${safeScore}</div>
                     </div>
+                    <div class="leader-score">${safeScore}</div>
                 `;
+                container.appendChild(row);
             });
         }
 
-        // ================= FEEDBACK & RECORD MANAGER =================
+        // ================= FEEDBACKS & CLASS ANNOUNCEMENT =================
         function listenClassFeedbacks() {
             if (unsubscribeFeedbacks) unsubscribeFeedbacks();
             unsubscribeFeedbacks = db.collection('feedbacks').onSnapshot(snapshot => {
                 allClassFeedbacks = [];
+                const filterCls = normalizeClassValue(selectedClassObj.cls);
+
                 snapshot.forEach(doc => {
-                    const fb = doc.data();
+                    const fb = doc.data() || {};
                     const fType = String(fb.type || 'general').toLowerCase();
-                    
-                    let isGlobal = (!fb.targetClass || String(fb.targetClass).toLowerCase() === 'all' || fb.targetClass === '');
-                    let isClassMatch = (String(fb.targetClass) === String(selectedClassObj.cls));
-                    
+                    const fbCls = normalizeClassValue(fb.targetClass || '');
+
                     if (fType === 'general') {
+                        const isGlobal = (!fbCls || fbCls === 'All');
+                        const isClassMatch = (filterCls === 'All') || (fbCls.toLowerCase() === filterCls.toLowerCase());
                         if (isGlobal || isClassMatch) {
                             allClassFeedbacks.push({ id: doc.id, ...fb });
                         }
                     } else if (fType === 'personal') {
-                        let isTargetedPersonal = currentStudents.some(s =>
-                            String(s.email || '').toLowerCase() === String(fb.targetUser || '').toLowerCase() ||
-                            String(s.id || '').toLowerCase() === String(fb.targetUser || '').toLowerCase() ||
-                            String(s.phone || '') === String(fb.targetUser || '')
-                        );
+                        const isTargetedPersonal = (filterCls === 'All') || currentStudents.some(s => {
+                            const sEmail = String(s.email || s.cleanEmail || '').toLowerCase().trim();
+                            const sUid = String(s.uid || s.id || '').toLowerCase().trim();
+                            const tUser = String(fb.targetUser || '').toLowerCase().trim();
+                            return tUser && ((sEmail && tUser === sEmail) || (sUid && tUser === sUid));
+                        });
                         if (isTargetedPersonal) {
                             allClassFeedbacks.push({ id: doc.id, ...fb });
                         }
                     }
                 });
 
-                allClassFeedbacks.sort((a, b) => {
-                    let tA = a.createdAt ? (a.createdAt.seconds || 0) : 0;
-                    let tB = b.createdAt ? (b.createdAt.seconds || 0) : 0;
-                    return tB - tA;
-                });
-                
-                fbSearchQuery = "";
-                document.getElementById('fbSearch').value = "";
-                fbVisibleCount = 5;
+                allClassFeedbacks.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+
+                fbSearchQuery = '';
+                document.getElementById('fbSearch').value = '';
+                fbVisibleCount = 6;
                 renderManageFeedbacks();
-            }, err => {
-                document.getElementById('feedbacksListContainer').innerHTML = `<div class="no-data">Permission error loading notices.</div>`;
+            }, () => {
+                document.getElementById('feedbacksListContainer').innerHTML =
+                    '<div class="no-data">Could not load remarks.</div>';
             });
         }
 
         function handleFbSearch() {
             fbSearchQuery = document.getElementById('fbSearch').value.toLowerCase().trim();
-            fbVisibleCount = 5;
+            fbVisibleCount = 6;
             renderManageFeedbacks();
         }
 
         function loadMoreFb() {
-            fbVisibleCount += 5;
+            fbVisibleCount += 6;
             renderManageFeedbacks();
         }
 
         function renderManageFeedbacks() {
             const container = document.getElementById('feedbacksListContainer');
+            const seeMoreFbBtn = document.getElementById('seeMoreFbBtn');
             container.innerHTML = '';
 
-            let filtered = allClassFeedbacks.filter(f => {
-                let textArray = [
-                    f.title, f.message, f.targetUser,
-                    f.targetName, f.teacherName
-                ].map(val => String(val || '').toLowerCase());
-                return textArray.join(' ').includes(fbSearchQuery);
+            const filtered = allClassFeedbacks.filter(f => {
+                const hay = [f.title, f.message, f.targetUser, f.targetName, f.teacherName]
+                    .map(val => String(val || '').toLowerCase()).join(' ');
+                return hay.includes(fbSearchQuery);
             });
 
             if (filtered.length === 0) {
-                container.innerHTML = `<div class="no-data">No notices or remarks found.</div>`;
-                document.getElementById('seeMoreFbBtn').style.display = 'none';
+                container.innerHTML = '<div class="no-data">No remarks or notices found.</div>';
+                seeMoreFbBtn.classList.add('hidden');
                 return;
             }
 
@@ -958,107 +1590,104 @@
 
             displayedFeedbacks.forEach((fb, idx) => {
                 const isPers = fb.type === 'personal';
-                const dateTxt = fb.createdAt && fb.createdAt.toDate ? escapeHTML(new Date(fb.createdAt.toDate()).toLocaleDateString()) : 'Recent';
+                const dateTxt = fb.createdAt && fb.createdAt.toDate
+                    ? escapeHTML(new Date(fb.createdAt.toDate()).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }))
+                    : 'Recent';
+
                 const safeTitle = escapeHTML(fb.title || 'Notice');
-                const safeTitleVal = escapeHTML(fb.title || '');
-                const safeMsgVal = escapeHTML(fb.message || '');
-                const safeTarget = escapeHTML(fb.targetName || fb.targetUser || '');
-                
-                let typeBadge = '';
-                if (isPers) {
-                    typeBadge = `<span class="badge-pill gold" style="font-size:9px;">Personal To: ${safeTarget}</span>`;
-                } else if (!fb.targetClass || fb.targetClass === 'All' || fb.targetClass === '') {
-                    typeBadge = `<span class="badge-pill" style="font-size:9px; background:rgba(56, 189, 248, 0.1); border-color:var(--primary); color:var(--primary);">All Classes / Global</span>`;
-                } else {
-                    typeBadge = `<span class="badge-pill" style="font-size:9px;">Class Notice</span>`;
-                }
+                const safeMsg = escapeHTML(fb.message || '');
+                const safeTarget = escapeHTML(fb.targetName || fb.targetUser || 'Student');
+                const safeCls = escapeHTML(fb.targetClass || 'All');
 
-                container.innerHTML += `
-                    <div style="margin-bottom:8px;">
-                        <div class="result-card animated-btn" onclick="toggleInlineForm('editFb_${idx}')" style="border-left:3px solid ${isPers ? 'var(--secondary)' : 'var(--primary)'}">
-                            <div class="result-header">
-                                <div class="result-left">
-                                    <div class="result-meta">
-                                        <h3 style="font-size:13px;">${safeTitle}</h3>
-                                        <p style="font-size:11px;">${dateTxt}</p>
-                                    </div>
-                                </div>
-                                <div class="result-right">
-                                    ${typeBadge}
+                const typeBadge = isPers
+                    ? `<span class="badge-pill gold">Personal · ${safeTarget}</span>`
+                    : `<span class="badge-pill purple">Class · ${safeCls}</span>`;
+
+                const wrap = document.createElement('div');
+                wrap.innerHTML = `
+                    <div class="result-card" onclick="toggleInlineForm('editFb_${idx}')">
+                        <div class="result-header">
+                            <div class="result-left">
+                                <div class="result-meta">
+                                    <h3>${safeTitle}</h3>
+                                    <p>${dateTxt}</p>
                                 </div>
                             </div>
+                            <div class="result-right">${typeBadge}</div>
                         </div>
+                    </div>
 
-                        <div id="editFb_${idx}" class="integrated-form hidden">
-                            <div class="form-field">
-                                <label>Edit Title</label>
-                                <input type="text" id="upFbTitle_${idx}" class="input-box" value="${safeTitleVal}">
-                            </div>
-                            <div class="form-field">
-                                <label>Edit Message</label>
-                                <textarea id="upFbMsg_${idx}" class="input-box">${safeMsgVal}</textarea>
-                            </div>
-                            <div style="display:flex; gap:10px; margin-top:8px;">
-                                <button class="btn-primary" style="margin:0; font-size:12px; padding:10px;" onclick="updateFeedback(${idx})"><i class="fa-solid fa-floppy-disk"></i> Save</button>
-                                <button class="btn-action-sm delete" style="padding:10px; border-radius:10px;" onclick="deleteFeedback(${idx})"><i class="fa-solid fa-trash"></i> Delete</button>
-                            </div>
+                    <div id="editFb_${idx}" class="integrated-form hidden">
+                        <div class="form-field">
+                            <label>Title</label>
+                            <input type="text" id="upFbTitle_${idx}" class="input-box" value="${safeTitle}">
+                        </div>
+                        <div class="form-field">
+                            <label>Message</label>
+                            <textarea id="upFbMsg_${idx}" class="input-box">${safeMsg}</textarea>
+                        </div>
+                        <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
+                            <button class="btn-primary" style="flex:1; min-width:120px;" onclick="updateFeedbackByIndex(${idx})"><i class="fa-solid fa-check"></i> Save</button>
+                            <button class="btn-action-sm delete" onclick="deleteFeedbackByIndex(${idx})"><i class="fa-regular fa-trash-can"></i> Delete</button>
                         </div>
                     </div>
                 `;
+                container.appendChild(wrap);
             });
 
-            const btn = document.getElementById('seeMoreFbBtn');
             if (filtered.length > fbVisibleCount) {
-                btn.style.display = 'inline-flex';
-                btn.innerHTML = `<i class="fa-solid fa-chevron-down"></i> Load More (${filtered.length - fbVisibleCount})`;
+                seeMoreFbBtn.classList.remove('hidden');
+                seeMoreFbBtn.innerHTML = `<i class="fa-solid fa-chevron-down"></i> Load more (${filtered.length - fbVisibleCount} remaining)`;
             } else {
-                btn.style.display = 'none';
+                seeMoreFbBtn.classList.add('hidden');
             }
         }
 
-        async function updateFeedback(idx) {
+        async function updateFeedbackByIndex(idx) {
             if (!isAuthorized) return;
             const fb = displayedFeedbacks[idx];
             if (!fb) return;
 
             const title = document.getElementById(`upFbTitle_${idx}`).value.trim();
             const msg = document.getElementById(`upFbMsg_${idx}`).value.trim();
-            if (!msg) return alert("Message cannot be empty.");
+            if (!msg) return showToast('Message cannot be empty.', true);
 
             try {
                 await db.collection('feedbacks').doc(fb.id).update({
-                    title: title,
+                    title: title || 'Notice',
                     message: msg,
                     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
-                alert("Message Updated!");
                 toggleInlineForm(`editFb_${idx}`);
+                showToast('Remark updated.');
             } catch (e) {
-                alert("Failed to update.");
+                showToast('Failed to update remark.', true);
             }
         }
 
-        async function deleteFeedback(idx) {
+        async function deleteFeedbackByIndex(idx) {
             if (!isAuthorized) return;
             const fb = displayedFeedbacks[idx];
             if (!fb) return;
+            if (!confirm('Delete this remark permanently?')) return;
 
-            if (confirm("Are you sure you want to delete this message permanently?")) {
-                try {
-                    await db.collection('feedbacks').doc(fb.id).delete();
-                } catch (e) {
-                    alert("Failed to delete.");
-                }
+            try {
+                await db.collection('feedbacks').doc(fb.id).delete();
+                showToast('Remark deleted.');
+            } catch (e) {
+                showToast('Failed to delete remark.', true);
             }
         }
 
-        // --- BROADCAST GENERAL NOTICE ---
         async function postClassRemark() {
             if (!isAuthorized) return;
             const title = document.getElementById('rmTitle').value.trim();
             const message = document.getElementById('rmMessage').value.trim();
+            if (!message) return showToast('Please write a message first.', true);
 
-            if (!message) return alert("Message is required.");
+            const btn = document.getElementById('btnPostClassRemark');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Posting...`;
 
             try {
                 await db.collection('feedbacks').add({
@@ -1068,15 +1697,18 @@
                     targetStream: selectedClassObj.stm,
                     title: title || 'Class Notice',
                     message: message,
-                    teacherName: verifiedTeacherName,
+                    teacherName: verifiedStaffName,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
-                alert("Notice Broadcasted to Class!");
                 document.getElementById('rmTitle').value = '';
                 document.getElementById('rmMessage').value = '';
                 switchView('viewFilterMenu');
+                showToast('Class announcement posted.');
             } catch (e) {
-                alert("Failed to post notice.");
+                showToast('Could not post announcement.', true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Post to Class`;
             }
         }
     </script>
