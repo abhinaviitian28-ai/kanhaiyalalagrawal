@@ -6,27 +6,32 @@
   <title>SS KanhaiyaLal Agrawal Memorial Bal Vidhya Mandir - Portal</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    /* Reset & Base Styles */
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-    body { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 40%, #701a75 70%, #881337 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; color: #ffffff; overflow-x: hidden; }
+    body {
+      background: linear-gradient(135deg, #070d19 0%, #0f172a 65%, #1e293b 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
 
-    /* Background Orbs */
     .bg-circle { position: absolute; border-radius: 50%; filter: blur(80px); z-index: 1; opacity: 0.6; animation: float 8s infinite alternate ease-in-out; }
     .circle-1 { width: 300px; height: 300px; background: #2563eb; top: 10%; left: 10%; }
     .circle-2 { width: 350px; height: 350px; background: #e11d48; bottom: 10%; right: 10%; animation-delay: -4s; }
     @keyframes float { 0% { transform: translateY(0) scale(1); } 100% { transform: translateY(-30px) scale(1.1); } }
 
-    /* Container Box */
     .portal-container { position: relative; z-index: 10; width: 90%; max-width: 450px; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 24px; padding: 40px 30px; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4); transition: all 0.5s ease; }
-    
-    /* Entry Page Specific */
+
     .logo-box { width: 80px; height: 80px; margin: 0 auto 20px; background: linear-gradient(135deg, #2563eb, #e11d48); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 10px 25px rgba(225, 29, 72, 0.4); animation: pulse 3s infinite; }
     .logo-box i { font-size: 36px; color: #ffffff; }
     @keyframes pulse { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); } 70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(225, 29, 72, 0); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); } }
-    
+
     .school-name { font-size: 22px; font-weight: 700; margin-bottom: 8px; background: linear-gradient(to right, #ffffff, #f3d5d8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; line-height: 1.3; }
     .tagline { font-size: 13px; color: #cbd5e1; margin-bottom: 30px; font-style: italic; }
-    
+
     .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 30px; }
     .feature-card { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; padding: 12px 8px; }
     .feature-card i { font-size: 20px; margin-bottom: 6px; color: #38bdf8; }
@@ -34,46 +39,31 @@
     .feature-card:nth-child(3) i { color: #f43f5e; }
     .feature-card p { font-size: 11px; color: #e2e8f0; }
 
-    /* Button Styles */
     .btn-main { width: 100%; padding: 14px 24px; border: none; border-radius: 50px; background: linear-gradient(90deg, #2563eb, #e11d48); color: #ffffff; font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4); transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 15px; }
-    .btn-main:hover { transform: translateY(-2px); box-shadow: 0 15px 30px rgba(225, 29, 72, 0.5); }
+    .btn-main:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(56, 189, 248, 0.4); filter: brightness(1.1); }
+    .btn-main:active { transform: scale(0.97); }
+    .btn-main:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-alt { background: transparent; border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: none; margin-top: 10px; }
     .btn-alt:hover { background: rgba(255, 255, 255, 0.1); }
 
-    /* COOL TIMER GLOW EFFECT */
-    @keyframes timerGlow {
-      0% { box-shadow: 0 0 8px rgba(56, 189, 248, 0.4); border-color: rgba(56, 189, 248, 0.5); }
-      50% { box-shadow: 0 0 20px rgba(56, 189, 248, 0.8); border-color: #38bdf8; }
-      100% { box-shadow: 0 0 8px rgba(56, 189, 248, 0.4); border-color: rgba(56, 189, 248, 0.5); }
-    }
-
-    .btn-timer-running {
-      background: rgba(15, 23, 42, 0.85) !important;
-      border: 1.5px solid #38bdf8 !important;
-      color: #38bdf8 !important;
-      animation: timerGlow 1.5s infinite ease-in-out;
-      cursor: not-allowed !important;
-      letter-spacing: 0.5px;
-    }
-
-    /* Auth Sections Styles */
     .auth-header { margin-bottom: 25px; }
     .auth-header h2 { font-size: 22px; margin-bottom: 5px; }
     .auth-header p { font-size: 13px; color: #cbd5e1; }
-    
+
     .input-group { position: relative; margin-bottom: 15px; text-align: left; }
     .input-group i.icon-left { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 14px; }
-    .input-group input { width: 100%; padding: 14px 15px 14px 45px; border-radius: 12px; background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.1); color: white; font-size: 14px; outline: none; transition: 0.3s; }
-    .input-group input:focus { border-color: #38bdf8; background: rgba(0, 0, 0, 0.4); }
-    .input-group i.eye-btn { position: absolute; right: 16px; left: auto; top: 50%; transform: translateY(-50%); cursor: pointer; color: #cbd5e1; font-size: 14px; }
+    .input-group input { width: 100%; padding: 14px 42px 14px 45px; border-radius: 12px; background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.12); color: white; font-size: 14px; outline: none; transition: 0.3s; }
+    .input-group input:focus { border-color: #38bdf8; background: rgba(0, 0, 0, 0.45); box-shadow: 0 0 15px rgba(56, 189, 248, 0.35); }
+    .input-group i.eye-btn { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #cbd5e1; font-size: 14px; }
     .input-group i.eye-btn:hover { color: #ffffff; }
 
     .toggle-links { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 20px; padding: 0 5px; }
     .toggle-links a { color: #38bdf8; text-decoration: none; cursor: pointer; transition: 0.2s; }
     .toggle-links a:hover { color: #ffffff; text-decoration: underline; }
 
-    /* Hidden Sections Default */
-    #auth-block, #signup-section, #forgot-section, #otp-section, #forgot-otp-section { display: none; }
+    .info-box { background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 12px; padding: 14px; font-size: 13px; color: #e0f2fe; margin-bottom: 15px; line-height: 1.5; }
+
+    #auth-block, #signup-section, #forgot-section, #verify-notice { display: none; }
   </style>
 </head>
 <body>
@@ -85,13 +75,13 @@
     <div class="logo-box"><i class="fa-solid fa-graduation-cap"></i></div>
     <h1 class="school-name" id="display-school-name">SSKL Agrawal Memorial Bal Vidhya Mandir</h1>
     <p class="tagline" id="display-tagline">"Shiksha, Sanskar aur Ujjwal Bhavishya Ka Uttam Sangam"</p>
-    
+
     <div class="features-grid">
       <div class="feature-card"><i class="fa-solid fa-laptop-code"></i><p>Smart Class</p></div>
       <div class="feature-card"><i class="fa-solid fa-flask"></i><p>Science Labs</p></div>
       <div class="feature-card"><i class="fa-solid fa-bus"></i><p>Transport</p></div>
     </div>
-    
+
     <button class="btn-main" onclick="goToAuth()">
       <span>ENTER PORTAL</span>
       <i class="fa-solid fa-arrow-right"></i>
@@ -99,7 +89,8 @@
   </div>
 
   <div class="portal-container" id="auth-block">
-    
+
+    <!-- LOGIN SECTION -->
     <div id="login-section">
       <div class="logo-box" style="width:60px; height:60px; margin-bottom:15px;"><i class="fa-solid fa-user-lock" style="font-size:24px;"></i></div>
       <div class="auth-header">
@@ -116,23 +107,24 @@
         <input type="password" id="login-pwd" placeholder="Password">
         <i class="fa-solid fa-eye eye-btn" id="login-eye" onclick="togglePassword('login-pwd', 'login-eye')"></i>
       </div>
-      
+
       <div class="toggle-links">
-        <label style="cursor:pointer;"><input type="checkbox"> Remember me</label>
+        <span></span>
         <a onclick="switchSection('forgot-section')">Forgot Password?</a>
       </div>
 
-      <button class="btn-main" onclick="handleLogin()">LOG IN</button>
+      <button class="btn-main" id="btn-login" onclick="handleLogin()">LOG IN</button>
       <button class="btn-main btn-alt" onclick="switchSection('signup-section')">Create New Account</button>
     </div>
 
+    <!-- SIGNUP SECTION -->
     <div id="signup-section">
       <div class="auth-header">
         <h2>Create Account</h2>
         <p>Join SS KanhaiyaLal Agrawal Digital Campus</p>
       </div>
 
-      <div id="signup-step-1">
+      <div id="signup-form">
         <div class="input-group">
           <i class="fa-solid fa-user icon-left"></i>
           <input type="text" id="reg-username" placeholder="Full Name (Username)">
@@ -146,108 +138,44 @@
           <input type="password" id="reg-pwd" placeholder="Create Password (Min 8 Chars)">
           <i class="fa-solid fa-eye eye-btn" id="reg-eye" onclick="togglePassword('reg-pwd', 'reg-eye')"></i>
         </div>
-        
-        <button class="btn-main" id="btn-signup-otp" onclick="sendSignupOTP(event)">Send Email OTP <i class="fa-solid fa-paper-plane"></i></button>
+
+        <button class="btn-main" id="btn-signup" onclick="handleSignup()">Create Account & Verify Email <i class="fa-solid fa-shield-halved"></i></button>
         <div class="toggle-links" style="justify-content: center; margin-top:20px;">
           <span>Already have an account? <a onclick="switchSection('login-section')">Log in</a></span>
         </div>
       </div>
 
-      <div id="otp-section">
-        <p style="font-size:13px; color:#38bdf8; margin-bottom:15px;">An OTP has been sent to your Email address.</p>
-        <div class="input-group">
-          <i class="fa-solid fa-key icon-left"></i>
-          <input type="number" id="reg-otp" placeholder="Enter 6-digit Email OTP">
+      <div id="verify-notice">
+        <div class="info-box">
+          <i class="fa-solid fa-envelope-circle-check" style="font-size:28px; color:#38bdf8; margin-bottom:8px; display:block;"></i>
+          Verification link aapke email par bhej diya gaya hai. Apna <b>Inbox</b> (ya <b>Spam</b> folder) khol kar link par click karein, phir Login karein.
         </div>
-        <button class="btn-main" onclick="verifyAndCreate()">Verify & Create Account</button>
-        <button class="btn-main btn-alt" onclick="cancelOTP('signup-step-1', 'otp-section')">Back</button>
+        <button class="btn-main" onclick="switchSection('login-section')">Go to Login</button>
       </div>
     </div>
 
+    <!-- FORGOT PASSWORD SECTION -->
     <div id="forgot-section">
       <div class="auth-header">
         <h2>Reset Password</h2>
-        <p>Enter your registered Email to receive OTP</p>
+        <p>Apna registered email daalein—secure reset link email par aayega</p>
       </div>
 
-      <div id="forgot-step-1">
-        <div class="input-group">
-          <i class="fa-solid fa-envelope icon-left"></i>
-          <input type="email" id="reset-email" placeholder="Registered Email Address">
-        </div>
-        <button class="btn-main" id="btn-forgot-otp" onclick="sendForgotOTP(event)">Send Email OTP <i class="fa-solid fa-paper-plane"></i></button>
-        <button class="btn-main btn-alt" onclick="switchSection('login-section')">Cancel</button>
+      <div class="input-group">
+        <i class="fa-solid fa-envelope icon-left"></i>
+        <input type="email" id="reset-email" placeholder="Registered Email Address">
       </div>
-
-      <div id="forgot-otp-section">
-        <p style="font-size:13px; color:#38bdf8; margin-bottom:15px;">OTP sent! Check your email inbox or spam folder.</p>
-        <div class="input-group">
-          <i class="fa-solid fa-key icon-left"></i>
-          <input type="number" id="reset-otp" placeholder="Enter 6-digit Email OTP">
-        </div>
-        <div class="input-group">
-          <i class="fa-solid fa-lock icon-left"></i>
-          <input type="password" id="new-pwd" placeholder="New Password (Min 8 Chars)">
-          <i class="fa-solid fa-eye eye-btn" id="new-eye" onclick="togglePassword('new-pwd', 'new-eye')"></i>
-        </div>
-        <div class="input-group">
-          <i class="fa-solid fa-check-circle icon-left"></i>
-          <input type="password" id="confirm-pwd" placeholder="Confirm Password">
-        </div>
-        <button class="btn-main" onclick="resetPassword()">Confirm Reset</button>
-      </div>
+      <button class="btn-main" id="btn-reset" onclick="handleForgotPassword()">Send Reset Link <i class="fa-solid fa-paper-plane"></i></button>
+      <button class="btn-main btn-alt" onclick="switchSection('login-section')">Back to Login</button>
     </div>
 
   </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 
 <script>
-  // 🎨 DYNAMIC CSS INJECTION (Dark Navy Blue Theme & Glow Animations)
-  (function injectDynamicStyles() {
-    const style = document.createElement('style');
-    style.innerHTML = `
-      body {
-        background: #070d19 !important;
-        background: linear-gradient(135deg, #070d19 0%, #0f172a 65%, #1e293b 100%) !important;
-        background-attachment: fixed !important;
-      }
-
-      input:focus, select:focus {
-        border-color: #38bdf8 !important;
-        box-shadow: 0 0 15px rgba(56, 189, 248, 0.4) !important;
-        outline: none !important;
-      }
-
-      button, .btn-action {
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-      }
-
-      button:hover, .btn-action:hover {
-        transform: translateY(-2px) !important;
-        box-shadow: 0 8px 25px rgba(56, 189, 248, 0.4) !important;
-        filter: brightness(1.1) !important;
-      }
-
-      button:active, .btn-action:active {
-        transform: scale(0.97) !important;
-      }
-    `;
-    document.head.appendChild(style);
-  })();
-
-  // 1. EMAILJS CREDENTIALS
-  const EMAILJS_PUBLIC_KEY = "a9bTH6r10HXOyjhXh";
-  const EMAILJS_SERVICE_ID = "service_1igu4qg";
-  const EMAILJS_TEMPLATE_ID = "template_jteag1i";
-
-  (function(){
-    emailjs.init(EMAILJS_PUBLIC_KEY);
-  })();
-
-  // 2. FIREBASE CONFIGURATION
   const firebaseConfig = {
     apiKey: "AIzaSyA1mrLB5XX6KgDTHyEDEoOhujQWcXHsbn4",
     authDomain: "ss-kanhaiyalal-agrawal.firebaseapp.com",
@@ -261,87 +189,56 @@
   if (!firebase.apps.length) {
     firebase.initializeApp(firebaseConfig);
   }
+  const auth = firebase.auth();
   const db = firebase.firestore();
 
-  let generatedSignupOTP = "";
-  let generatedResetOTP = "";
+  let isAuthActionRunning = false;
 
-  // 🔒 Smart Session & Role Guard
-  function checkSessionAndGuard() {
-    const user = localStorage.getItem('loggedInUser');
-    const role = localStorage.getItem('user_role');
-    if (user) {
-      if (role === 'teacher') {
+  // Real Firebase Session Check (localStorage fake nahi chalega)
+  auth.onAuthStateChanged(async (user) => {
+    if (isAuthActionRunning || !user) return;
+    try {
+      const doc = await db.collection("users").doc(user.uid).get();
+      if (!doc.exists) return;
+      const data = doc.data();
+      const role = (data.role || "student").toLowerCase();
+
+      if (role === "teacher" || role === "admin") {
+        localStorage.setItem('loggedInUser', data.username || 'Admin');
+        localStorage.setItem('user_email', user.email);
+        localStorage.setItem('user_role', 'teacher');
         window.location.href = 'teacher_dashboard.html';
-      } else {
+      } else if (user.emailVerified) {
+        localStorage.setItem('loggedInUser', data.username || 'Student');
+        localStorage.setItem('user_email', user.email);
+        localStorage.setItem('user_role', 'student');
         window.location.href = 'database.html';
       }
+    } catch (e) {
+      console.error("Session check error:", e);
     }
-  }
-
-  document.addEventListener("DOMContentLoaded", function() {
-    checkSessionAndGuard();
-
-    if (!localStorage.getItem('site_school_name')) {
-      localStorage.setItem('site_school_name', 'SSKL Agrawal Memorial Bal Vidhya Mandir');
-      localStorage.setItem('site_tagline', '"Shiksha, Sanskar aur Ujjwal Bhavishya Ka Uttam Sangam"');
-    }
-    
-    const schoolNameElem = document.getElementById('display-school-name');
-    const taglineElem = document.getElementById('display-tagline');
-    if (schoolNameElem) schoolNameElem.textContent = localStorage.getItem('site_school_name');
-    if (taglineElem) taglineElem.textContent = localStorage.getItem('site_tagline');
   });
 
-  window.addEventListener('pageshow', function(event) {
-    checkSessionAndGuard();
-  });
-
-  // Dynamic Toast Notification with Electric Blue Glow
   function showToast(message, isError = true) {
     const existing = document.getElementById('custom-toast-msg');
     if (existing) existing.remove();
-
     const toast = document.createElement("div");
     toast.id = 'custom-toast-msg';
     toast.innerText = message;
-    
     const bgColor = isError ? "#ef4444" : "#0284c7";
     const borderColor = isError ? "rgba(239, 68, 68, 0.5)" : "rgba(56, 189, 248, 0.6)";
-    
-    toast.style.cssText = `position:fixed; top:20px; left:50%; transform:translateX(-50%); background:${bgColor}; color:white; padding:12px 24px; border-radius:10px; border:1px solid ${borderColor}; z-index:99999; font-weight:600; box-shadow: 0 8px 25px rgba(0,0,0,0.5), 0 0 15px ${borderColor}; font-family: sans-serif; font-size:14px; text-align:center; transition: all 0.3s ease;`;
-    
+    toast.style.cssText = `position:fixed; top:20px; left:50%; transform:translateX(-50%); background:${bgColor}; color:white; padding:12px 24px; border-radius:10px; border:1px solid ${borderColor}; z-index:99999; font-weight:600; box-shadow: 0 8px 25px rgba(0,0,0,0.5); font-family: sans-serif; font-size:14px; text-align:center; max-width:90%;`;
     document.body.appendChild(toast);
-
     setTimeout(() => {
       toast.style.opacity = '0';
-      setTimeout(() => { toast.remove(); }, 300);
-    }, 2500);
+      setTimeout(() => toast.remove(), 300);
+    }, 3500);
   }
 
   function isValidEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }
 
-  // ⏱️ 45-Second Cooldown Timer
-  function startCooldown(buttonObj) {
-    let count = 45;
-    const originalText = buttonObj.innerHTML;
-    buttonObj.disabled = true;
-
-    const timer = setInterval(() => {
-      buttonObj.innerHTML = `<i class="fa-solid fa-hourglass-half fa-spin"></i> Resend OTP in <b>${count}s</b>`;
-      count--;
-
-      if (count < 0) {
-        clearInterval(timer);
-        buttonObj.disabled = false;
-        buttonObj.innerHTML = originalText;
-      }
-    }, 1000);
-  }
-
-  // Navigation Functions
   function goToAuth() {
     document.getElementById('entry-block').style.display = 'none';
     document.getElementById('auth-block').style.display = 'block';
@@ -351,264 +248,130 @@
     document.getElementById('login-section').style.display = 'none';
     document.getElementById('signup-section').style.display = 'none';
     document.getElementById('forgot-section').style.display = 'none';
-    
-    document.getElementById('signup-step-1').style.display = 'block';
-    document.getElementById('otp-section').style.display = 'none';
-    document.getElementById('forgot-step-1').style.display = 'block';
-    document.getElementById('forgot-otp-section').style.display = 'none';
-
+    document.getElementById('signup-form').style.display = 'block';
+    document.getElementById('verify-notice').style.display = 'none';
     document.getElementById(sectionId).style.display = 'block';
   }
 
   function togglePassword(inputId, iconId) {
     const input = document.getElementById(inputId);
     const icon = document.getElementById(iconId);
-    
     if (input.type === 'password') {
       input.type = 'text';
-      icon.classList.remove('fa-eye');
-      icon.classList.add('fa-eye-slash');
+      icon.classList.replace('fa-eye', 'fa-eye-slash');
     } else {
       input.type = 'password';
-      icon.classList.remove('fa-eye-slash');
-      icon.classList.add('fa-eye');
+      icon.classList.replace('fa-eye-slash', 'fa-eye');
     }
   }
 
-  // 📧 SEND SIGNUP EMAIL OTP VIA EMAILJS
-  function sendSignupOTP(event) {
-    const user = document.getElementById('reg-username').value.trim();
+  // SECURE SIGNUP (Server-side Email Verification)
+  async function handleSignup() {
+    const username = document.getElementById('reg-username').value.trim();
     const email = document.getElementById('reg-email').value.trim().toLowerCase();
-    const pwd = document.getElementById('reg-pwd').value.trim();
+    const pwd = document.getElementById('reg-pwd').value;
+    const btn = document.getElementById('btn-signup');
 
-    if (!user || !email || !pwd) { 
-      showToast("Please fill all details first!", true); 
-      return; 
+    if (!username || !email || !pwd) return showToast("Please fill all details!", true);
+    if (!isValidEmail(email)) return showToast("Valid Email Address daalein!", true);
+    if (pwd.length < 8) return showToast("Password kam se kam 8 characters ka hona chahiye!", true);
+
+    btn.disabled = true;
+    isAuthActionRunning = true;
+
+    try {
+      const cred = await auth.createUserWithEmailAndPassword(email, pwd);
+      await db.collection("users").doc(cred.user.uid).set({
+        username: username,
+        email: email,
+        role: "student",
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      await cred.user.sendEmailVerification();
+      await auth.signOut();
+
+      document.getElementById('signup-form').style.display = 'none';
+      document.getElementById('verify-notice').style.display = 'block';
+      showToast("Verification link email par bhej diya gaya hai!", false);
+    } catch (error) {
+      showToast(error.message, true);
+    } finally {
+      isAuthActionRunning = false;
+      btn.disabled = false;
     }
-
-    if (!isValidEmail(email)) {
-      showToast("❌ Please enter a valid Email Address!", true);
-      return;
-    }
-
-    if (pwd.length < 8) {
-      showToast("❌ Password must be at least 8 characters long!", true);
-      return;
-    }
-
-    const btn = event.currentTarget;
-
-    db.collection("users").doc(email).get().then((doc) => {
-      if (doc.exists) {
-        showToast("❌ Account with this Email already exists!", true);
-        return;
-      }
-
-      generatedSignupOTP = Math.floor(100000 + Math.random() * 900000).toString();
-
-      const templateParams = {
-        to_name: user,
-        to_email: email,
-        otp_code: generatedSignupOTP,
-        reply_to: email
-      };
-
-      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
-        .then(function(response) {
-          showToast("📧 Verify Your Email - OTP Sent!", false);
-          startCooldown(btn);
-          document.getElementById('signup-step-1').style.display = 'none';
-          document.getElementById('otp-section').style.display = 'block';
-        }, function(error) {
-          console.error("EmailJS Error:", error);
-          showToast("❌ Failed to send OTP. Check EmailJS setup!", true);
-        });
-    }).catch((err) => {
-      console.error("Firestore Check Error:", err);
-      showToast("Database error: " + err.message, true);
-    });
   }
 
-  function cancelOTP(step1, step2) {
-    document.getElementById(step1).style.display = 'block';
-    document.getElementById(step2).style.display = 'none';
-  }
+  // SECURE LOGIN (Server-verified Password + Role Check)
+  async function handleLogin() {
+    const email = document.getElementById('login-email').value.trim().toLowerCase();
+    const pwd = document.getElementById('login-pwd').value;
+    const btn = document.getElementById('btn-login');
 
-  // VERIFY SIGNUP OTP & SAVE TO FIRESTORE
-  function verifyAndCreate() {
-    const otp = document.getElementById('reg-otp').value.trim();
-    const user = document.getElementById('reg-username').value.trim();
-    const email = document.getElementById('reg-email').value.trim().toLowerCase();
-    const pwd = document.getElementById('reg-pwd').value.trim();
+    if (!email || !pwd) return showToast("Email aur password dono daalein!", true);
 
-    if (!otp) {
-      showToast("Please enter OTP!", true);
-      return;
-    }
+    btn.disabled = true;
+    isAuthActionRunning = true;
 
-    if (otp !== generatedSignupOTP) {
-      showToast("❌ Incorrect OTP! Check your email inbox.", true);
-      return;
-    }
+    try {
+      const cred = await auth.signInWithEmailAndPassword(email, pwd);
+      const user = cred.user;
+      const doc = await db.collection("users").doc(user.uid).get();
 
-    db.collection("users").doc(email).set({
-      username: user,
-      email: email,
-      pwd: pwd,
-      role: "student",
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    }).then(() => {
-      localStorage.setItem('loggedInUser', user);
-      localStorage.setItem('user_email', email);
-      localStorage.setItem('user_role', 'student');
-
-      showToast("Account Created Successfully!", false);
-
-      setTimeout(() => {
-        window.location.href = 'database.html';
-      }, 1200);
-    }).catch((error) => {
-      console.error("Firestore save error:", error);
-      showToast("Database error: " + error.message, true);
-    });
-  }
-
-  // 🚀 SMART ROLE-BASED LOGIN HANDLER
-  function handleLogin() {
-    const emailInput = document.getElementById('login-email').value.trim().toLowerCase();
-    const pwd = document.getElementById('login-pwd').value.trim();
-
-    if (!emailInput || !pwd) {
-      showToast("Please enter email and password!", true);
-      return;
-    }
-    
-    // ADMIN BYPASS LOGIC
-    if (pwd === '@abhinav0099') {
-      localStorage.setItem('loggedInUser', 'Abhinav (Admin)');
-      localStorage.setItem('user_email', emailInput || 'admin@sskl.com');
-      localStorage.setItem('user_role', 'teacher');
-      showToast("👋 Welcome Admin Abhinav!", false);
-
-      setTimeout(() => { 
-        window.location.href = "teacher_dashboard.html";
-      }, 1200);
-      return;
-    }
-
-    db.collection("users").doc(emailInput).get().then((doc) => {
-      if (doc.exists) {
-        const userData = doc.data();
-
-        if (userData.pwd === pwd) {
-          const userRole = (userData.role && userData.role.toLowerCase() === 'teacher') ? 'teacher' : 'student';
-
-          localStorage.setItem('loggedInUser', userData.username || userData.name || 'User');
-          localStorage.setItem('user_email', emailInput);
-          localStorage.setItem('user_role', userRole);
-
-          showToast("👋 Login Successful!", false);
-
-          setTimeout(() => { 
-            if (userRole === 'teacher') {
-              window.location.href = "teacher_dashboard.html";
-            } else {
-              window.location.href = "database.html";
-            }
-          }, 1200);
-
-        } else {
-          showToast("❌ Incorrect Password!", true);
-        }
-      } else {
-        showToast("❌ Account not found! Please sign up first.", true);
-      }
-    }).catch((error) => {
-      console.error("Login Error:", error);
-      showToast("Login error: " + error.message, true);
-    });
-  }
-
-  // 📧 SEND FORGOT PASSWORD EMAIL OTP
-  function sendForgotOTP(event) {
-    const email = document.getElementById('reset-email').value.trim().toLowerCase();
-    if (!email) { 
-      showToast("Enter registered Email first!", true); 
-      return; 
-    }
-
-    if (!isValidEmail(email)) {
-      showToast("❌ Please enter a valid Email Address!", true);
-      return;
-    }
-
-    const btn = event.currentTarget;
-
-    db.collection("users").doc(email).get().then((doc) => {
       if (!doc.exists) {
-        showToast("❌ Account with this Email not found!", true);
+        await auth.signOut();
+        showToast("User profile database mein nahi mila!", true);
         return;
       }
 
       const userData = doc.data();
-      generatedResetOTP = Math.floor(100000 + Math.random() * 900000).toString();
+      const role = (userData.role || "student").toLowerCase();
 
-      const templateParams = {
-        to_name: userData.username || "User",
-        to_email: email,
-        otp_code: generatedResetOTP,
-        reply_to: email
-      };
+      // Students ke liye email verification zaroori hai
+      if (role !== "teacher" && role !== "admin" && !user.emailVerified) {
+        await user.sendEmailVerification();
+        await auth.signOut();
+        showToast("Email verified nahi hai! Naya verification link inbox/spam mein bhej diya gaya hai.", true);
+        return;
+      }
 
-      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
-        .then(function(response) {
-          showToast("📧 Verify Your Email - Reset OTP Sent!", false);
-          startCooldown(btn);
-          document.getElementById('forgot-step-1').style.display = 'none';
-          document.getElementById('forgot-otp-section').style.display = 'block';
-        }, function(error) {
-          console.error("EmailJS Forgot OTP Error:", error);
-          showToast("❌ Failed to send OTP. Check EmailJS setup!", true);
-        });
-    }).catch((error) => {
-      console.error("Firestore Reset Error:", error);
-      showToast("Database error: " + error.message, true);
-    });
+      localStorage.setItem('loggedInUser', userData.username || 'User');
+      localStorage.setItem('user_email', email);
+      localStorage.setItem('user_role', (role === 'teacher' || role === 'admin') ? 'teacher' : 'student');
+
+      showToast("Login Successful!", false);
+      setTimeout(() => {
+        if (role === "teacher" || role === "admin") {
+          window.location.href = "teacher_dashboard.html";
+        } else {
+          window.location.href = "database.html";
+        }
+      }, 900);
+
+    } catch (error) {
+      showToast("Galat Email ya Password!", true);
+    } finally {
+      isAuthActionRunning = false;
+      btn.disabled = false;
+    }
   }
 
-  // CONFIRM RESET PASSWORD
-  function resetPassword() {
+  // SECURE FORGOT PASSWORD (Google Server Reset Link)
+  async function handleForgotPassword() {
     const email = document.getElementById('reset-email').value.trim().toLowerCase();
-    const otp = document.getElementById('reset-otp').value.trim();
-    const newPwd = document.getElementById('new-pwd').value.trim();
-    const confirmPwd = document.getElementById('confirm-pwd').value.trim();
+    const btn = document.getElementById('btn-reset');
 
-    if (!otp) { showToast("Enter OTP!", true); return; }
+    if (!email || !isValidEmail(email)) return showToast("Sahi registered email daalein!", true);
 
-    if (otp !== generatedResetOTP) {
-      showToast("❌ Incorrect OTP! Check your email inbox.", true);
-      return;
+    btn.disabled = true;
+    try {
+      await auth.sendPasswordResetEmail(email);
+      showToast("Password reset link aapke email (Inbox/Spam) par bhej diya gaya hai!", false);
+      setTimeout(() => switchSection('login-section'), 2000);
+    } catch (error) {
+      showToast(error.message, true);
+    } finally {
+      btn.disabled = false;
     }
-    
-    if (newPwd.length < 8) { 
-      showToast("❌ New password must be at least 8 characters long!", true); 
-      return; 
-    }
-    
-    if (newPwd !== confirmPwd) { showToast("Passwords do not match!", true); return; }
-
-    db.collection("users").doc(email).update({
-      pwd: newPwd
-    }).then(() => {
-      showToast("Password Reset Successfully!", false);
-
-      setTimeout(() => { 
-        switchSection('login-section');
-      }, 1500);
-    }).catch((error) => {
-      console.error("Reset password error:", error);
-      showToast("Error resetting password!", true);
-    });
   }
 </script>
 
