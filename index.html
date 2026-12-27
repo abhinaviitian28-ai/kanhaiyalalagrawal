@@ -728,7 +728,7 @@
       }
     }
 
-    // SECURE LOGIN (Server-verified Password + Role Check)
+    // SECURE LOGIN (Fresh user.reload() + Server-verified Password + Role Check)
     async function handleLogin() {
       const email = document.getElementById('login-email').value.trim().toLowerCase();
       const pwd = document.getElementById('login-pwd').value;
@@ -742,6 +742,8 @@
       try {
         const cred = await auth.signInWithEmailAndPassword(email, pwd);
         const user = cred.user;
+        await user.reload();
+
         const doc = await db.collection("users").doc(user.uid).get();
 
         if (!doc.exists) {
