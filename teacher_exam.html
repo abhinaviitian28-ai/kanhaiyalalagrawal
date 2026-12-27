@@ -6,286 +6,858 @@
     <meta name="robots" content="noindex, nofollow">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="no-referrer">
-    <title>Exam & Syllabus Hub - SS KanhaiyaLal Agrawal</title>
-    <!-- Hide page until Firebase server verifies Admin/Teacher + Block iframe clickjacking -->
+    <title>Exam & Syllabus Control — SS KanhaiyaLal Agrawal</title>
+
+    <!-- Instant Theme Apply (No Flash) + Hide Until Firebase Auth Verifies + Clickjacking Block -->
     <script>
-        document.documentElement.style.display = 'none';
-        if (window.top !== window.self) {
-            window.top.location = window.self.location;
-        }
+        (function () {
+            var saved = localStorage.getItem('sskl_theme');
+            if (saved === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+            document.documentElement.style.display = 'none';
+            if (window.top !== window.self) {
+                window.top.location = window.self.location;
+            }
+        })();
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
+        /* === WARM PAPER LIGHT THEME (DEFAULT — EYE-FRIENDLY, ZERO LAG) === */
         :root {
-            --bg: #070d19;
-            --card: #0f172a;
-            --primary: #38bdf8;
-            --text: #ffffff;
-            --subtext: #94a3b8;
-            --border: rgba(56, 189, 248, 0.25);
+            --bg: #f3efe6;
+            --dot: rgba(110, 98, 82, 0.22);
+            --surface: #fbf9f4;
+            --surface-hover: #ffffff;
+            --surface-muted: #efeae0;
+            --input-bg: #f8f5ee;
+            --border: #dfd8ca;
+            --border-strong: #cbc2b0;
+            --text-main: #231f1b;
+            --text-muted: #61594f;
+            --text-subtle: #847b6f;
+            --accent: #274c77;
+            --accent-hover: #1e3b5c;
+            --accent-soft: #e6eef7;
+
+            --rose-bg: #f6e9ec;
+            --rose-fg: #96364c;
+            --amber-bg: #f8efdc;
+            --amber-fg: #9a5b13;
+            --amber-border: #e6cc98;
+            --danger: #b91c1c;
+            --danger-bg: #fce8e8;
+            --danger-border: #f3bdbd;
         }
 
-        /* === CORE SETTINGS & NO SCROLLBAR === */
+        /* === MATTE DARK THEME === */
+        [data-theme="dark"] {
+            --bg: #121210;
+            --dot: rgba(255, 255, 255, 0.075);
+            --surface: #1b1a17;
+            --surface-hover: #22211d;
+            --surface-muted: #262420;
+            --input-bg: #161513;
+            --border: #2d2b26;
+            --border-strong: #403d36;
+            --text-main: #f1eee8;
+            --text-muted: #a69f95;
+            --text-subtle: #7a746b;
+            --accent: #7aa7dc;
+            --accent-hover: #90b8e6;
+            --accent-soft: rgba(122, 167, 220, 0.14);
+
+            --rose-bg: rgba(244, 114, 182, 0.14);
+            --rose-fg: #f9a8d4;
+            --amber-bg: rgba(251, 191, 36, 0.14);
+            --amber-fg: #fcd34d;
+            --amber-border: rgba(251, 191, 36, 0.32);
+            --danger: #fca5a5;
+            --danger-bg: rgba(248, 113, 113, 0.14);
+            --danger-border: rgba(248, 113, 113, 0.32);
+        }
+
         * {
-            margin: 0; padding: 0; box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             -webkit-tap-highlight-color: transparent;
-            user-select: none; -webkit-user-drag: none;
-            scrollbar-width: none; -ms-overflow-style: none;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-main);
+            min-height: 100dvh;
+            line-height: 1.5;
+            padding: 26px 20px 48px;
+            -webkit-font-smoothing: antialiased;
+            overscroll-behavior-y: none;
+            user-select: none;
+            transition: background-color 0.18s ease, color 0.18s ease;
         }
 
         input, textarea, select { user-select: auto; }
-        ::-webkit-scrollbar { display: none; width: 0; background: transparent; }
 
-        body {
-            background-color: var(--bg); color: var(--text);
-            min-height: 100vh; display: flex; justify-content: center;
-            padding: 15px; position: relative; overscroll-behavior-y: none;
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+
+        /* === TOP-RIGHT CORNER THEME TOGGLE === */
+        .theme-toggle {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 900;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
         }
-
-        body::before {
-            content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at 50% 0%, #1e293b 0%, #070d19 80%);
-            z-index: -1;
+        .theme-toggle:hover {
+            background: var(--surface-hover);
+            border-color: var(--accent);
         }
+        .theme-toggle:active { transform: scale(0.93); }
 
-        .container { width: 100%; max-width: 950px; padding-bottom: 40px; }
-
-        .animated-btn { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; will-change: transform; }
-        .animated-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(56, 189, 248, 0.15); }
-        .animated-btn:active { transform: scale(0.97); }
-
-        .fade-in { animation: fadeIn 0.35s ease-out forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .container {
+            width: 100%;
+            max-width: 920px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
 
         .hidden { display: none !important; }
 
-        /* === TOP BAR === */
-        .top-bar { display: flex; justify-content: space-between; align-items: center; background: #111827; padding: 14px 20px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap; gap: 12px; }
-        .brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: var(--text); }
-        .brand i { background: rgba(56, 189, 248, 0.1); padding: 9px; border-radius: 10px; color: var(--primary); font-size: 16px; border: 1px solid rgba(56, 189, 248, 0.2); }
-        
-        .top-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-        .btn-dashboard { background: rgba(56, 189, 248, 0.1); color: var(--primary); text-decoration: none; padding: 8px 16px; border-radius: 9px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; border: 1px solid var(--border); transition: 0.2s; cursor: pointer; }
-        .btn-dashboard:hover { background: var(--primary); color: var(--bg); }
-        .btn-back-top { background: rgba(255,255,255,0.06); color: #e2e8f0; padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,0.12); transition: 0.2s; cursor: pointer; }
-        .btn-back-top:hover { background: rgba(255,255,255,0.14); border-color: var(--primary); color: #fff; }
+        /* === HEADER === */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 500;
+            width: fit-content;
+            transition: color 0.15s ease;
+        }
+        .back-link:hover { color: var(--accent); }
+
+        .page-header h1 {
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+        }
+
+        .btn-back-top {
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            color: var(--text-main);
+            padding: 7px 13px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-back-top:hover {
+            background: var(--surface-hover);
+            border-color: var(--accent);
+        }
 
         /* === MAIN HUB CARDS === */
-        .main-hubs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 25px; }
-        .hub-main-card { background: #111827; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        .hub-main-card:hover { border-color: var(--primary); background: #162133; }
-        .hub-main-icon { width: 50px; height: 50px; background: rgba(56, 189, 248, 0.1); color: var(--primary); border: 1px solid var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; transition: 0.3s; }
-        .hub-main-card:hover .hub-main-icon { background: var(--primary); color: var(--bg); }
-        .hub-main-content h3 { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
-        .hub-main-content p { font-size: 12px; color: var(--subtext); line-height: 1.5; }
-        .hub-main-footer { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--primary); font-weight: 600; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.05); }
+        .main-hubs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
 
-        /* Breadcrumb & Section Header */
-        .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--subtext); margin-bottom: 16px; flex-wrap: wrap; }
-        .breadcrumb span { color: var(--primary); cursor: pointer; font-weight: 500; }
+        .hub-main-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+        }
+        .hub-main-card:hover {
+            background: var(--surface-hover);
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
+        }
+
+        .hub-main-icon {
+            width: 46px;
+            height: 46px;
+            background: var(--rose-bg);
+            color: var(--rose-fg);
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+        .hub-main-icon.cal {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        .hub-main-content h3 {
+            font-size: 16.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+        .hub-main-content p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        .hub-main-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 600;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* === BREADCRUMB & SECTION HEADER === */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            color: var(--text-subtle);
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .breadcrumb span {
+            color: var(--accent);
+            cursor: pointer;
+            font-weight: 500;
+        }
         .breadcrumb span:hover { text-decoration: underline; }
+        .breadcrumb strong { color: var(--text-main); font-weight: 600; }
 
-        .section-header { background: #162133; padding: 14px 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 12px; }
-        .section-title { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--primary); text-transform: uppercase; }
-        .btn-quick-add { background: rgba(56, 189, 248, 0.15); color: var(--primary); border: 1px solid var(--border); padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.2s; }
-        .btn-quick-add:hover { background: var(--primary); color: var(--bg); }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .section-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        .section-title i { color: var(--accent); }
+
+        .btn-quick-add {
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 7px 13px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-quick-add:hover { background: var(--accent-hover); }
+        [data-theme="dark"] .btn-quick-add { color: #121210; }
 
         /* === ACTION STRIPS === */
-        .action-strip-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 22px; }
-        .strip { display: flex; justify-content: space-between; align-items: center; background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px 18px; cursor: pointer; transition: 0.25s; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
-        .strip:hover { border-color: var(--primary); background: #162133; transform: translateY(-2px); }
-        
-        .strip-left { display: flex; align-items: center; gap: 14px; }
-        .strip-icon { width: 44px; height: 44px; background: rgba(56, 189, 248, 0.1); border-radius: 11px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 18px; flex-shrink: 0; border: 1px solid rgba(56, 189, 248, 0.2); transition: 0.3s; }
-        .strip:hover .strip-icon { background: var(--primary); color: var(--bg); }
-        .strip-text h3 { font-size: 14.5px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
-        .strip-text p { font-size: 12px; color: var(--subtext); }
-        .strip-arrow { color: #64748b; font-size: 15px; transition: transform 0.3s; }
-        .strip:hover .strip-arrow { transform: translateX(4px); color: var(--primary); }
+        .action-strip-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .action-strip-container.single { grid-template-columns: 1fr; }
+
+        .strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: 12px;
+            padding: 15px 16px;
+            cursor: pointer;
+            gap: 12px;
+            transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+        }
+        .strip:hover {
+            background: var(--surface-hover);
+            border-color: var(--border-strong);
+            border-left-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .strip-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+        .strip-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .strip-text h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+        .strip-text p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
 
         /* === SEARCH BAR === */
-        .search-wrapper { position: relative; width: 100%; margin-bottom: 16px; }
-        .search-wrapper i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--subtext); font-size: 13px; }
-        .search-wrapper input { padding-left: 38px !important; }
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+            margin-bottom: 14px;
+        }
+        .search-wrapper i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-subtle);
+            font-size: 13px;
+            pointer-events: none;
+        }
+        .search-wrapper input {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 14px 10px 38px;
+            border-radius: 9px;
+            font-size: 13.5px;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+        .search-wrapper input::placeholder { color: var(--text-subtle); }
+        .search-wrapper input:focus { border-color: var(--accent); }
 
         /* === INLINE FORM CARDS === */
-        .form-card { background: var(--card); border: 1px solid rgba(56,189,248,0.3); border-radius: 16px; padding: 24px; margin-bottom: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
-        .form-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 14px; margin-bottom: 18px; }
-        .form-header h3 { font-size: 16px; font-weight: 600; color: var(--primary); display: flex; align-items: center; gap: 8px; }
-        .btn-close-form { background: rgba(239, 68, 68, 0.1); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 6px; }
-        .btn-close-form:hover { background: #ef4444; color: #fff; }
+        .form-card {
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 13px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            gap: 10px;
+        }
+        .form-header h3 {
+            font-size: 15.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .form-header h3 i { color: var(--accent); }
 
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
-        .form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-        .form-field label { font-size: 11.5px; font-weight: 600; color: var(--subtext); text-transform: uppercase; letter-spacing: 0.5px; }
-        
-        .input-box { width: 100%; background: #162133; border: 1px solid rgba(255,255,255,0.1); color: var(--text); padding: 12px 14px; border-radius: 10px; font-size: 13.5px; outline: none; transition: 0.2s; color-scheme: dark; }
-        .input-box:focus { border-color: var(--primary); box-shadow: 0 0 10px rgba(56, 189, 248, 0.2); }
-        select.input-box { cursor: pointer; }
-        textarea.input-box { resize: vertical; min-height: 90px; line-height: 1.5; }
+        .btn-close-form {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid var(--danger-border);
+            padding: 6px 12px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
 
-        .file-box { border: 1px dashed var(--primary); background: rgba(56, 189, 248, 0.05); padding: 16px; border-radius: 10px; text-align: center; position: relative; cursor: pointer; transition: 0.2s; }
-        .file-box:hover { background: rgba(56, 189, 248, 0.1); }
-        .file-box input[type="file"] { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-        .file-msg { color: var(--primary); font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; word-break: break-word; }
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+        .form-row .form-field { margin-bottom: 0; }
+        .form-field label {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
 
-        .btn-submit { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff; border: 1px solid rgba(56, 189, 248, 0.35); padding: 13px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px; transition: 0.2s; box-shadow: 0 4px 15px rgba(2, 132, 199, 0.25); }
-        .btn-submit:hover { background: #0284c7; transform: translateY(-1px); }
+        .input-box {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.15s ease;
+            color-scheme: dark;
+        }
+        html:not([data-theme="dark"]) .input-box { color-scheme: light; }
+        .input-box::placeholder { color: var(--text-subtle); }
+        .input-box:focus { border-color: var(--accent); }
+        textarea.input-box { resize: vertical; min-height: 84px; line-height: 1.5; }
+
+        .file-box {
+            border: 1px dashed var(--border-strong);
+            background: var(--bg);
+            padding: 14px;
+            border-radius: 8px;
+            text-align: center;
+            position: relative;
+            cursor: pointer;
+        }
+        .file-box:hover { border-color: var(--accent); }
+        .file-box input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .file-msg {
+            color: var(--text-muted);
+            font-size: 12.5px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            word-break: break-word;
+        }
+
+        .btn-submit {
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 9px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.15s ease;
+        }
+        .btn-submit:hover { background: var(--accent-hover); }
         .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+        [data-theme="dark"] .btn-submit { color: #121210; }
 
         /* === GRIDS & EXAM CARDS === */
-        .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 20px; }
-        .sub-card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; min-height: 145px; transition: 0.2s; }
-        .sub-card:hover { border-color: var(--primary); background: #162133; }
-        .sub-card-icon { width: 44px; height: 44px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.2); color: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 12px; }
-        .sub-card-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .sub-card-desc { font-size: 12px; color: var(--subtext); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
 
-        .exams-list { display: flex; flex-direction: column; gap: 14px; }
-        .exam-card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); position: relative; overflow: hidden; transition: 0.2s; }
-        .exam-card::before { content: ''; position: absolute; left: 0; top: 0; width: 4px; height: 100%; background: var(--primary); }
-        .exam-card:hover { border-color: var(--primary); background: #162133; }
-        
-        .exam-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
-        .exam-title h3 { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-        .exam-title h3 i { color: var(--primary); }
-        .badge-date { background: rgba(56, 189, 248, 0.1); color: var(--primary); border: 1px solid var(--border); padding: 5px 12px; border-radius: 7px; font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
-        .badge-status { padding: 5px 12px; border-radius: 7px; font-size: 11.5px; font-weight: 600; border: 1px solid; }
-        
-        .exam-desc-box { background: #162133; border: 1px solid rgba(255,255,255,0.05); padding: 14px; border-radius: 10px; font-size: 13px; color: #cbd5e1; margin-bottom: 14px; line-height: 1.6; }
-        
-        .exam-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 14px; flex-wrap: wrap; gap: 10px; }
-        .exam-time { font-size: 12.5px; color: var(--subtext); display: flex; align-items: center; gap: 6px; }
-        .exam-time strong { color: var(--text); }
+        .sub-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+        }
+        .sub-card:hover {
+            background: var(--surface-hover);
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
+        }
 
-        .card-actions { display: flex; gap: 8px; margin-top: 14px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 14px; }
-        .btn-action { padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; border: 1px solid transparent; transition: 0.2s; text-decoration: none; }
-        .btn-view { background: rgba(56, 189, 248, 0.1); color: var(--primary); border-color: var(--border); }
-        .btn-view:hover { background: var(--primary); color: var(--bg); }
-        .btn-delete { background: rgba(239, 68, 68, 0.1); color: #f87171; border-color: rgba(239, 68, 68, 0.3); margin-left: auto; }
-        .btn-delete:hover { background: #ef4444; color: #fff; border-color: #ef4444; }
+        .sub-card-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--rose-bg);
+            color: var(--rose-fg);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+        .sub-card-title {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 3px;
+        }
+        .sub-card-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.45;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
 
-        .no-data { color: var(--subtext); font-size: 13px; text-align: center; padding: 30px; background: rgba(30, 41, 59, 0.4); border: 1px dashed rgba(255,255,255,0.1); border-radius: 14px; width: 100%; grid-column: 1 / -1; }
+        .exams-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
 
-        @media (max-width: 650px) {
-            .top-bar { flex-direction: column; align-items: flex-start; gap: 12px; }
-            .top-actions { width: 100%; justify-content: space-between; }
-            .form-row { grid-template-columns: 1fr; gap: 0; margin-bottom: 0; }
-            .form-field { margin-bottom: 14px; }
-            .exam-header { flex-direction: column; align-items: flex-start; }
-            .exam-footer { flex-direction: column; align-items: flex-start; gap: 12px; }
-            .card-actions { width: 100%; }
-            .btn-action { flex: 1; justify-content: center; }
+        .exam-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: 12px;
+            padding: 18px;
+        }
+        .exam-card.rescheduled { border-left-color: var(--danger); }
+
+        .exam-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .exam-title h3 {
+            font-size: 15.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .exam-title h3 i { color: var(--accent); font-size: 14px; }
+
+        .badge-date {
+            background: var(--accent-soft);
+            color: var(--accent);
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .badge-status {
+            background: var(--amber-bg);
+            color: var(--amber-fg);
+            border: 1px solid var(--amber-border);
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+        .badge-status.resc {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border-color: var(--danger-border);
+        }
+
+        .exam-desc-box {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 12px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.55;
+            white-space: pre-line;
+        }
+
+        .exam-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .exam-time {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .exam-time strong { color: var(--text-main); }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+        }
+        .btn-action {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+        .btn-action:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--surface-hover);
+        }
+        .btn-action.delete {
+            background: var(--danger-bg);
+            border-color: var(--danger-border);
+            color: var(--danger);
+            margin-left: auto;
+        }
+        .btn-action.delete:hover { opacity: 0.9; }
+
+        .no-data {
+            color: var(--text-muted);
+            font-size: 13px;
+            text-align: center;
+            padding: 36px 20px;
+            background: var(--surface);
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+            width: 100%;
+            grid-column: 1 / -1;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 1000px) {
+            body { padding-top: 56px; }
+        }
+
+        @media (max-width: 820px) {
+            .grid-cards { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 620px) {
+            body {
+                padding: 54px 12px 36px;
+                background-size: 18px 18px;
+            }
+            .page-header h1 { font-size: 18.5px; }
+            .main-hubs-grid { grid-template-columns: 1fr; gap: 12px; }
+            .action-strip-container { grid-template-columns: 1fr; }
+            .form-card { padding: 15px; }
+            .form-row { grid-template-columns: 1fr; }
+            .grid-cards { grid-template-columns: 1fr; gap: 10px; }
+            .exam-footer { flex-direction: column; align-items: flex-start; }
+            .exam-footer .card-actions { width: 100%; }
+            .exam-footer .btn-action { flex: 1; justify-content: center; }
         }
     </style>
 </head>
 <body>
 
-    <div class="container fade-in">
-        
-        <!-- Top Bar -->
-        <div class="top-bar">
-            <div class="brand">
-                <i class="fa-solid fa-graduation-cap"></i>
-                <span>Exam & Syllabus Control</span>
-            </div>
-            <div class="top-actions">
-                <button id="topBackBtn" class="btn-back-top hidden animated-btn" onclick="goBackOneStep()">
-                    <i class="fa-solid fa-arrow-left"></i> Back
-                </button>
-                <a href="teacher_dashboard.html" class="btn-dashboard animated-btn">
-                    <i class="fa-solid fa-house"></i> Dashboard
+    <!-- Small Top-Right Corner Moon / Sun Button -->
+    <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" title="Switch light or dark theme" aria-label="Toggle theme">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+    </button>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header class="page-header">
+            <div class="header-left">
+                <a href="teacher_dashboard.html" class="back-link">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
                 </a>
+                <h1>Exam & Syllabus Control</h1>
             </div>
-        </div>
+            <button id="topBackBtn" class="btn-back-top hidden" onclick="goBackOneStep()">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </button>
+        </header>
 
         <!-- MAIN HUBS SELECTION -->
-        <div id="mainHubsView" class="fade-in">
+        <main id="mainHubsView">
             <div class="main-hubs-grid">
-                <div class="hub-main-card animated-btn" onclick="switchView('syllabusList')">
-                    <div class="hub-main-icon"><i class="fa-solid fa-book-bookmark"></i></div>
-                    <div class="hub-main-content">
-                        <h3>Syllabus Manager</h3>
-                        <p>Create exam folders, upload chapter-wise syllabus PDFs, and organize by class.</p>
+                <div class="hub-main-card" onclick="switchView('syllabusList')">
+                    <div>
+                        <div class="hub-main-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+                        <div class="hub-main-content">
+                            <h3>Syllabus Manager</h3>
+                            <p>Create exam folders, upload chapter-wise syllabus PDFs, and organize by class.</p>
+                        </div>
                     </div>
                     <div class="hub-main-footer">
-                        <span>Open Manager</span><i class="fa-solid fa-arrow-right"></i>
+                        <span>Open manager</span>
+                        <i class="fa-solid fa-arrow-right"></i>
                     </div>
                 </div>
 
-                <div class="hub-main-card animated-btn" onclick="switchView('examsList')">
-                    <div class="hub-main-icon"><i class="fa-solid fa-calendar-days"></i></div>
-                    <div class="hub-main-content">
-                        <h3>Timetable Manager</h3>
-                        <p>Publish upcoming exam datesheets, timings, status, and downloadable PDFs.</p>
+                <div class="hub-main-card" onclick="switchView('examsList')">
+                    <div>
+                        <div class="hub-main-icon cal"><i class="fa-solid fa-calendar-days"></i></div>
+                        <div class="hub-main-content">
+                            <h3>Timetable Manager</h3>
+                            <p>Publish upcoming exam datesheets, timings, status, and downloadable PDFs.</p>
+                        </div>
                     </div>
                     <div class="hub-main-footer">
-                        <span>Open Manager</span><i class="fa-solid fa-arrow-right"></i>
+                        <span>Open manager</span>
+                        <i class="fa-solid fa-arrow-right"></i>
                     </div>
                 </div>
             </div>
-        </div>
+        </main>
 
         <!-- ================= SYLLABUS MANAGER ================= -->
-        <div id="syllabusHubView" class="hidden fade-in">
+        <section id="syllabusHubView" class="hidden">
             <div class="breadcrumb">
-                <span onclick="switchView('main')"><i class="fa-solid fa-house"></i> Hubs</span> 
-                <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i> 
-                <strong style="color:var(--text);" id="sylBreadcrumbText">Syllabus Categories</strong>
+                <span onclick="switchView('main')">Hubs</span>
+                <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
+                <strong id="sylBreadcrumbText">Syllabus Categories</strong>
             </div>
 
             <!-- INLINE FORM: Add Category -->
-            <div class="form-card hidden fade-in" id="categoryForm">
+            <div class="form-card hidden" id="categoryForm">
                 <div class="form-header">
                     <h3><i class="fa-solid fa-folder-plus"></i> Create Category</h3>
-                    <button class="btn-close-form" onclick="toggleForm('categoryForm')"><i class="fa-solid fa-xmark"></i> Close</button>
+                    <button class="btn-close-form" onclick="toggleForm('categoryForm')">
+                        <i class="fa-solid fa-xmark"></i> Close
+                    </button>
                 </div>
                 <div class="form-field">
-                    <label>Category Name</label>
+                    <label for="catName">Category Name</label>
                     <input type="text" id="catName" class="input-box" placeholder="e.g. Term 1 Exams">
                 </div>
                 <div class="form-field">
-                    <label>Short Description</label>
+                    <label for="catDesc">Short Description</label>
                     <input type="text" id="catDesc" class="input-box" placeholder="Details about this folder...">
                 </div>
-                <button class="btn-submit" id="btnSaveCat" onclick="saveCategory()"><i class="fa-solid fa-folder-plus"></i> Create Folder</button>
+                <button class="btn-submit" id="btnSaveCat" onclick="saveCategory()">
+                    <i class="fa-solid fa-folder-plus"></i> Create Folder
+                </button>
             </div>
 
-            <!-- INLINE FORM: Upload Syllabus (Accessible from both Category List & Inside Folder) -->
-            <div class="form-card hidden fade-in" id="syllabusForm">
+            <!-- INLINE FORM: Upload Syllabus -->
+            <div class="form-card hidden" id="syllabusForm">
                 <div class="form-header">
                     <h3><i class="fa-solid fa-file-arrow-up"></i> Upload Syllabus Document</h3>
-                    <button class="btn-close-form" onclick="toggleForm('syllabusForm')"><i class="fa-solid fa-xmark"></i> Close</button>
+                    <button class="btn-close-form" onclick="toggleForm('syllabusForm')">
+                        <i class="fa-solid fa-xmark"></i> Close
+                    </button>
                 </div>
                 <div class="form-row">
                     <div class="form-field">
-                        <label>Select Category</label>
+                        <label for="sylCategory">Select Category</label>
                         <select id="sylCategory" class="input-box"></select>
                     </div>
                     <div class="form-field">
-                        <label>Subject / Title</label>
+                        <label for="sylTitle">Subject / Title</label>
                         <input type="text" id="sylTitle" class="input-box" placeholder="e.g. Class 10 Math">
                     </div>
                 </div>
                 <div class="form-row">
                     <div class="form-field">
-                        <label>Class Target</label>
-                        <select id="sylClass" class="input-box" onchange="toggleStreamLogic('sylStreamGroup', this.value)">
+                        <label for="sylClass">Class Target</label>
+                        <select id="sylClass" class="input-box" onchange="toggleStreamLogic('sylStreamGroup', 'sylStream', this.value)">
                             <option value="All">All Classes</option>
                             <option value="Nursery">Nursery</option>
                             <option value="LKG">LKG</option>
                             <option value="UKG">UKG</option>
-                            <option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option>
-                            <option value="4">4th</option><option value="5">5th</option><option value="6">6th</option>
-                            <option value="7">7th</option><option value="8">8th</option><option value="9">9th</option>
-                            <option value="10">10th</option><option value="11">11th</option><option value="12">12th</option>
+                            <option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option>
+                            <option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option>
+                            <option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option>
+                            <option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option>
                         </select>
                     </div>
                     <div class="form-field hidden" id="sylStreamGroup">
-                        <label>Stream Target</label>
+                        <label for="sylStream">Stream Target</label>
                         <select id="sylStream" class="input-box">
                             <option value="All">All Streams</option>
                             <option value="PCM">Science (PCM)</option>
@@ -296,24 +868,26 @@
                     </div>
                 </div>
                 <div class="form-field">
-                    <label>Description / Instructions</label>
+                    <label for="sylDesc">Description / Instructions</label>
                     <textarea id="sylDesc" class="input-box" placeholder="Any specific notes for students?"></textarea>
                 </div>
                 <div class="form-field">
-                    <label>PDF/Image Attachment (Max 700KB) OR Link</label>
+                    <label>PDF/Image Attachment (Max 700 KB) or Drive Link</label>
                     <div class="file-box">
                         <input type="file" id="sylFile" accept="application/pdf,image/png,image/jpeg,image/webp" onchange="handleFileUpload(event, 'syl')">
                         <div class="file-msg" id="sylFileStatus"><i class="fa-solid fa-paperclip"></i> Tap to attach file</div>
                     </div>
-                    <input type="url" id="sylLink" class="input-box" placeholder="Or paste Google Drive link here..." style="margin-top: 10px;" oninput="clearAttachedFile('syl')">
+                    <input type="url" id="sylLink" class="input-box" placeholder="Or paste Google Drive link here..." style="margin-top: 8px;" oninput="clearAttachedFile('syl')">
                 </div>
-                <button class="btn-submit" id="btnSaveSyl" onclick="saveSyllabus()"><i class="fa-solid fa-upload"></i> Upload Document</button>
+                <button class="btn-submit" id="btnSaveSyl" onclick="saveSyllabus()">
+                    <i class="fa-solid fa-upload"></i> Upload Document
+                </button>
             </div>
 
             <!-- List View for Syllabus Categories -->
             <div id="syllabusListView">
                 <div class="action-strip-container">
-                    <div class="strip animated-btn" onclick="toggleForm('categoryForm')">
+                    <div class="strip" onclick="toggleForm('categoryForm')">
                         <div class="strip-left">
                             <div class="strip-icon"><i class="fa-solid fa-folder-plus"></i></div>
                             <div class="strip-text">
@@ -321,10 +895,10 @@
                                 <p>Unit Test, Half Yearly, Pre-Board</p>
                             </div>
                         </div>
-                        <i class="fa-solid fa-chevron-right strip-arrow"></i>
+                        <i class="fa-solid fa-chevron-right" style="color: var(--text-subtle);"></i>
                     </div>
-                    
-                    <div class="strip animated-btn" onclick="openSyllabusUpload()">
+
+                    <div class="strip" onclick="openSyllabusUpload()">
                         <div class="strip-left">
                             <div class="strip-icon"><i class="fa-solid fa-file-arrow-up"></i></div>
                             <div class="strip-text">
@@ -332,7 +906,7 @@
                                 <p>Add PDF inside any folder</p>
                             </div>
                         </div>
-                        <i class="fa-solid fa-chevron-right strip-arrow"></i>
+                        <i class="fa-solid fa-chevron-right" style="color: var(--text-subtle);"></i>
                     </div>
                 </div>
 
@@ -342,11 +916,11 @@
 
                 <div class="search-wrapper">
                     <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="searchCategory" class="input-box" placeholder="Search folders..." onkeyup="renderCategories()">
+                    <input type="text" id="searchCategory" placeholder="Search folders..." oninput="renderCategories()">
                 </div>
 
                 <div class="grid-cards" id="categoriesGridContainer">
-                    <div class="no-data"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</div>
+                    <div class="no-data">Loading folders...</div>
                 </div>
             </div>
 
@@ -358,28 +932,28 @@
                         <i class="fa-solid fa-plus"></i> Upload Here
                     </button>
                 </div>
-                
+
                 <div class="search-wrapper">
                     <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="searchSubject" class="input-box" placeholder="Search syllabus by title, class or stream..." onkeyup="renderSubjects()">
+                    <input type="text" id="searchSubject" placeholder="Search syllabus by title, class, or stream..." oninput="renderSubjects()">
                 </div>
 
                 <div class="grid-cards" id="subjectsGridContainer">
-                    <div class="no-data"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</div>
+                    <div class="no-data">Loading documents...</div>
                 </div>
             </div>
-        </div>
+        </section>
 
         <!-- ================= EXAMS MANAGER ================= -->
-        <div id="examsHubView" class="hidden fade-in">
+        <section id="examsHubView" class="hidden">
             <div class="breadcrumb">
-                <span onclick="switchView('main')"><i class="fa-solid fa-house"></i> Hubs</span> 
-                <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i> 
-                <strong style="color:var(--text);">Exam Schedules</strong>
+                <span onclick="switchView('main')">Hubs</span>
+                <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
+                <strong>Exam Schedules</strong>
             </div>
 
-            <div class="action-strip-container">
-                <div class="strip animated-btn" onclick="toggleForm('examForm')">
+            <div class="action-strip-container single">
+                <div class="strip" onclick="toggleForm('examForm')">
                     <div class="strip-left">
                         <div class="strip-icon"><i class="fa-solid fa-calendar-plus"></i></div>
                         <div class="strip-text">
@@ -387,29 +961,31 @@
                             <p>Upload datesheet and set exam timings</p>
                         </div>
                     </div>
-                    <i class="fa-solid fa-chevron-right strip-arrow"></i>
+                    <i class="fa-solid fa-chevron-right" style="color: var(--text-subtle);"></i>
                 </div>
             </div>
 
             <!-- INLINE FORM: Add Exam -->
-            <div class="form-card hidden fade-in" id="examForm">
+            <div class="form-card hidden" id="examForm">
                 <div class="form-header">
                     <h3><i class="fa-solid fa-calendar-plus"></i> Publish Timetable</h3>
-                    <button class="btn-close-form" onclick="toggleForm('examForm')"><i class="fa-solid fa-xmark"></i> Close</button>
+                    <button class="btn-close-form" onclick="toggleForm('examForm')">
+                        <i class="fa-solid fa-xmark"></i> Close
+                    </button>
                 </div>
-                
+
                 <div class="form-field">
-                    <label>Exam Title</label>
+                    <label for="exTitle">Exam Title</label>
                     <input type="text" id="exTitle" class="input-box" placeholder="e.g. Final Exams 2026">
                 </div>
-                
+
                 <div class="form-row">
                     <div class="form-field">
-                        <label>Start Date</label>
+                        <label for="exDate">Start Date</label>
                         <input type="date" id="exDate" class="input-box">
                     </div>
                     <div class="form-field">
-                        <label>Status</label>
+                        <label for="exStatus">Status</label>
                         <select id="exStatus" class="input-box">
                             <option value="Upcoming">Upcoming</option>
                             <option value="Rescheduled">Rescheduled</option>
@@ -419,31 +995,31 @@
 
                 <div class="form-row">
                     <div class="form-field">
-                        <label>Start Time</label>
+                        <label for="exStartTime">Start Time</label>
                         <input type="time" id="exStartTime" class="input-box">
                     </div>
                     <div class="form-field">
-                        <label>End Time</label>
+                        <label for="exEndTime">End Time</label>
                         <input type="time" id="exEndTime" class="input-box">
                     </div>
                 </div>
 
                 <div class="form-row">
                     <div class="form-field">
-                        <label>Class</label>
-                        <select id="exClass" class="input-box" onchange="toggleStreamLogic('exStreamGroup', this.value)">
+                        <label for="exClass">Class</label>
+                        <select id="exClass" class="input-box" onchange="toggleStreamLogic('exStreamGroup', 'exStream', this.value)">
                             <option value="All">All Classes</option>
                             <option value="Nursery">Nursery</option>
                             <option value="LKG">LKG</option>
                             <option value="UKG">UKG</option>
-                            <option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option>
-                            <option value="4">4th</option><option value="5">5th</option><option value="6">6th</option>
-                            <option value="7">7th</option><option value="8">8th</option><option value="9">9th</option>
-                            <option value="10">10th</option><option value="11">11th</option><option value="12">12th</option>
+                            <option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option>
+                            <option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option>
+                            <option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option>
+                            <option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option>
                         </select>
                     </div>
                     <div class="form-field hidden" id="exStreamGroup">
-                        <label>Stream</label>
+                        <label for="exStream">Stream</label>
                         <select id="exStream" class="input-box">
                             <option value="All">All Streams</option>
                             <option value="PCM">Science (PCM)</option>
@@ -455,34 +1031,36 @@
                 </div>
 
                 <div class="form-field">
-                    <label>Instructions / Syllabus Details</label>
+                    <label for="exDesc">Instructions / Syllabus Details</label>
                     <textarea id="exDesc" class="input-box" placeholder="Write any specific rules, chapters, or instructions..."></textarea>
                 </div>
 
                 <div class="form-field">
-                    <label>PDF/Image Attachment (Max 700KB) OR Link</label>
+                    <label>PDF/Image Attachment (Max 700 KB) or Drive Link</label>
                     <div class="file-box">
                         <input type="file" id="exFile" accept="application/pdf,image/png,image/jpeg,image/webp" onchange="handleFileUpload(event, 'ex')">
                         <div class="file-msg" id="exFileStatus"><i class="fa-solid fa-paperclip"></i> Tap to attach datesheet</div>
                     </div>
-                    <input type="url" id="exLink" class="input-box" placeholder="Or paste Google Drive link here..." style="margin-top: 10px;" oninput="clearAttachedFile('ex')">
+                    <input type="url" id="exLink" class="input-box" placeholder="Or paste Google Drive link here..." style="margin-top: 8px;" oninput="clearAttachedFile('ex')">
                 </div>
-                <button class="btn-submit" id="btnSaveEx" onclick="saveExam()"><i class="fa-solid fa-paper-plane"></i> Publish Timetable</button>
+                <button class="btn-submit" id="btnSaveEx" onclick="saveExam()">
+                    <i class="fa-solid fa-paper-plane"></i> Publish Timetable
+                </button>
             </div>
 
             <div class="section-header">
-                <div class="section-title"><i class="fa-solid fa-clock"></i> Active Timetables</div>
+                <div class="section-title"><i class="fa-regular fa-clock"></i> Active Timetables</div>
             </div>
 
             <div class="search-wrapper">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="searchExam" class="input-box" placeholder="Search exams by title, class or stream..." onkeyup="renderExams()">
+                <input type="text" id="searchExam" placeholder="Search exams by title, class, or stream..." oninput="renderExams()">
             </div>
 
             <div class="exams-list" id="examsListContainer">
-                <div class="no-data"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</div>
+                <div class="no-data">Loading timetables...</div>
             </div>
-        </div>
+        </section>
 
     </div>
 
@@ -492,10 +1070,30 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
     <script>
+        // ================= THEME TOGGLE =================
+        function syncThemeIcon() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const icon = document.getElementById('themeIcon');
+            if (icon) icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('sskl_theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('sskl_theme', 'dark');
+            }
+            syncThemeIcon();
+        }
+        syncThemeIcon();
+
         // ================= ANTI-INSPECT & SHORTCUT PROTECTION =================
         (function enableAntiInspect() {
             document.addEventListener('contextmenu', e => e.preventDefault());
-            document.addEventListener('keydown', function(e) {
+            document.addEventListener('keydown', function (e) {
                 const key = (e.key || '').toUpperCase();
                 if (
                     e.keyCode === 123 || key === 'F12' ||
@@ -511,7 +1109,7 @@
         })();
 
         // Back-button cache bypass blocker
-        window.addEventListener('pageshow', function(event) {
+        window.addEventListener('pageshow', function (event) {
             if (event.persisted) window.location.reload();
         });
 
@@ -527,9 +1125,16 @@
 
         function isSafeFileUrl(url) {
             if (!url) return false;
-            const trimmed = url.trim();
+            const trimmed = String(url).trim();
             return /^https?:\/\//i.test(trimmed) ||
                    /^data:(application\/pdf|image\/(png|jpeg|jpg|webp));base64,/i.test(trimmed);
+        }
+
+        function clearSessionKeepingTheme() {
+            const theme = localStorage.getItem('sskl_theme');
+            localStorage.clear();
+            sessionStorage.clear();
+            if (theme) localStorage.setItem('sskl_theme', theme);
         }
 
         function showToast(message, isError = false) {
@@ -538,14 +1143,14 @@
             const toast = document.createElement('div');
             toast.id = 'custom-toast';
             toast.textContent = message;
-            const bg = isError ? '#ef4444' : '#0284c7';
-            toast.style.cssText = `position:fixed; top:20px; left:50%; transform:translateX(-50%); background:${bg}; color:#fff; padding:11px 22px; border-radius:10px; z-index:99999; font-weight:600; font-size:13.5px; box-shadow:0 8px 25px rgba(0,0,0,0.45); max-width:90%; text-align:center;`;
+            const bg = isError ? '#b91c1c' : '#274c77';
+            toast.style.cssText = `position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:${bg}; color:#fbf9f4; padding:10px 18px; border-radius:8px; z-index:99999; font-weight:500; font-size:13px; box-shadow:0 8px 20px rgba(0,0,0,0.3); max-width:92%; text-align:center;`;
             document.body.appendChild(toast);
             setTimeout(() => {
                 toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.3s';
-                setTimeout(() => toast.remove(), 300);
-            }, 2800);
+                toast.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 2700);
         }
 
         // ================= FIREBASE INIT & STRICT AUTH GUARD =================
@@ -562,7 +1167,7 @@
         const db = firebase.firestore();
 
         let isAuthorized = false;
-        let currentViewState = 'main'; // 'main' | 'syllabusList' | 'syllabusDocs' | 'examsList'
+        let currentViewState = 'main';
 
         let allCategories = [];
         let filteredCategories = [];
@@ -589,8 +1194,7 @@
 
         auth.onAuthStateChanged(async (user) => {
             if (!user) {
-                localStorage.clear();
-                sessionStorage.clear();
+                clearSessionKeepingTheme();
                 window.location.replace('index.html');
                 return;
             }
@@ -598,11 +1202,11 @@
                 const doc = await db.collection('users').doc(user.uid).get();
                 if (!doc.exists) {
                     await auth.signOut();
-                    localStorage.clear();
+                    clearSessionKeepingTheme();
                     window.location.replace('index.html');
                     return;
                 }
-                const data = doc.data();
+                const data = doc.data() || {};
                 const role = String(data.role || '').toLowerCase();
 
                 if (role === 'admin' || role === 'teacher') {
@@ -618,7 +1222,7 @@
             }
         });
 
-        // ================= NAVIGATION (Easy Back Flow) =================
+        // ================= NAVIGATION =================
         function switchView(viewName) {
             currentViewState = viewName;
             document.getElementById('mainHubsView').classList.add('hidden');
@@ -640,7 +1244,7 @@
                 document.getElementById('syllabusHubView').classList.remove('hidden');
                 document.getElementById('syllabusListView').classList.remove('hidden');
                 document.getElementById('syllabusDocsView').classList.add('hidden');
-                document.getElementById('sylBreadcrumbText').textContent = "Syllabus Categories";
+                document.getElementById('sylBreadcrumbText').textContent = 'Syllabus Categories';
                 backBtn.classList.remove('hidden');
             } else if (viewName === 'examsList') {
                 document.getElementById('examsHubView').classList.remove('hidden');
@@ -671,7 +1275,7 @@
 
         function openSyllabusUpload(preselectCategory = null) {
             if (allCategories.length === 0) {
-                showToast("Pehle ek Syllabus Category folder banayein!", true);
+                showToast('Please create a Syllabus Category folder first.', true);
                 toggleForm('categoryForm');
                 return;
             }
@@ -685,20 +1289,22 @@
             form.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
-        function toggleStreamLogic(groupId, classVal) {
+        function toggleStreamLogic(groupId, selectId, classVal) {
             const group = document.getElementById(groupId);
             if (classVal === '11' || classVal === '12') {
                 group.classList.remove('hidden');
             } else {
                 group.classList.add('hidden');
+                const sel = document.getElementById(selectId);
+                if (sel) sel.value = 'All';
             }
         }
 
         function formatAMPM(time24) {
-            if (!time24) return "";
+            if (!time24) return '';
             let [hours, minutes] = time24.split(':');
             hours = parseInt(hours, 10);
-            let ampm = hours >= 12 ? 'PM' : 'AM';
+            const ampm = hours >= 12 ? 'PM' : 'AM';
             hours = hours % 12;
             hours = hours ? hours : 12;
             return hours.toString().padStart(2, '0') + ':' + minutes + ' ' + ampm;
@@ -729,23 +1335,23 @@
             }
 
             if (!allowedTypes.includes(file.type)) {
-                showToast("Sirf PDF, PNG, JPG ya WEBP files allowed hain.", true);
+                showToast('Only PDF, PNG, JPG, or WEBP files are allowed.', true);
                 clearAttachedFile(type);
                 return;
             }
-            
+
             if (file.size > 700 * 1024) {
-                showToast("File 700KB se badi hai! Compress karein ya Google Drive link paste karein.", true);
+                showToast('File exceeds 700 KB. Compress it or paste a Google Drive link.', true);
                 clearAttachedFile(type);
                 return;
             }
-            
+
             const reader = new FileReader();
             reader.onload = e => {
                 fileBuffers[type] = e.target.result;
                 if (linkEl) linkEl.value = '';
                 const sizeKB = Math.round(file.size / 1024);
-                statusEl.innerHTML = `<i class="fa-solid fa-check" style="color:#4ade80;"></i> ${escapeHTML(file.name)} (${sizeKB} KB)`;
+                statusEl.innerHTML = `<i class="fa-solid fa-check"></i> ${escapeHTML(file.name)} (${sizeKB} KB)`;
             };
             reader.readAsDataURL(file);
         }
@@ -753,7 +1359,7 @@
         // ================= SAFE BLOB/LINK VIEWER =================
         function openSafeAttachment(url) {
             if (!isSafeFileUrl(url)) {
-                showToast("Invalid or unsafe file link.", true);
+                showToast('Invalid or unsafe file link.', true);
                 return;
             }
             const link = url.trim();
@@ -773,7 +1379,7 @@
                 const blobUrl = URL.createObjectURL(new Blob([bytes], { type: mime }));
                 window.open(blobUrl, '_blank', 'noopener,noreferrer');
             } catch (e) {
-                showToast("File open nahi ho paayi.", true);
+                showToast('Could not open file.', true);
             }
         }
 
@@ -783,7 +1389,11 @@
             unsubscribeCategories = db.collection('exam_categories').onSnapshot(snap => {
                 allCategories = [];
                 snap.forEach(doc => allCategories.push({ id: doc.id, ...doc.data() }));
-                allCategories.sort((a, b) => (b.createdAt?.seconds || Infinity) - (a.createdAt?.seconds || Infinity));
+                allCategories.sort((a, b) => {
+                    const tA = a.createdAt && typeof a.createdAt.seconds === 'number' ? a.createdAt.seconds : 9999999999;
+                    const tB = b.createdAt && typeof b.createdAt.seconds === 'number' ? b.createdAt.seconds : 9999999999;
+                    return tB - tA;
+                });
 
                 const selectEl = document.getElementById('sylCategory');
                 const previousVal = selectEl.value;
@@ -828,19 +1438,20 @@
             filteredCategories.forEach((cat, idx) => {
                 const safeName = escapeHTML(cat.name || 'Unnamed');
                 const safeDesc = escapeHTML(cat.description || 'Syllabus documents');
-                cont.innerHTML += `
-                    <div class="sub-card animated-btn">
-                        <div onclick="openCategoryByIndex(${idx})" style="cursor:pointer;">
-                            <div class="sub-card-icon"><i class="fa-solid fa-folder"></i></div>
-                            <div class="sub-card-title">${safeName}</div>
-                            <div class="sub-card-desc">${safeDesc}</div>
-                        </div>
-                        <div class="card-actions">
-                            <button class="btn-action btn-view" style="flex:1; justify-content:center;" onclick="openCategoryByIndex(${idx})"><i class="fa-regular fa-folder-open"></i> Open</button>
-                            <button class="btn-action btn-delete" onclick="deleteCategoryByIndex(${idx})"><i class="fa-solid fa-trash"></i></button>
-                        </div>
+                const card = document.createElement('div');
+                card.className = 'sub-card';
+                card.innerHTML = `
+                    <div onclick="openCategoryByIndex(${idx})" style="cursor:pointer;">
+                        <div class="sub-card-icon"><i class="fa-solid fa-folder"></i></div>
+                        <div class="sub-card-title">${safeName}</div>
+                        <div class="sub-card-desc">${safeDesc}</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-action" style="flex:1; justify-content:center;" onclick="openCategoryByIndex(${idx})"><i class="fa-regular fa-folder-open"></i> Open</button>
+                        <button class="btn-action delete" onclick="deleteCategoryByIndex(${idx})"><i class="fa-regular fa-trash-can"></i></button>
                     </div>
                 `;
+                cont.appendChild(card);
             });
         }
 
@@ -848,11 +1459,11 @@
             if (!isAuthorized) return;
             const name = document.getElementById('catName').value.trim();
             const desc = document.getElementById('catDesc').value.trim();
-            if (!name) return showToast("Category name daalein!", true);
+            if (!name) return showToast('Please enter a category name.', true);
 
             const btn = document.getElementById('btnSaveCat');
             btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Creating...`;
+            btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Creating...`;
 
             try {
                 await db.collection('exam_categories').add({
@@ -863,16 +1474,16 @@
                 document.getElementById('catName').value = '';
                 document.getElementById('catDesc').value = '';
                 toggleForm('categoryForm');
-                showToast("Folder created successfully!");
+                showToast('Folder created.');
             } catch (e) {
-                showToast("Folder create nahi hua. Connection check karein.", true);
+                showToast('Could not create folder. Check connection.', true);
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = `<i class="fa-solid fa-folder-plus"></i> Create Folder`;
             }
         }
 
-        // ================= SYLLABUS DOCUMENTS (No Listener Leak) =================
+        // ================= SYLLABUS DOCUMENTS =================
         function openCategoryByIndex(idx) {
             const cat = filteredCategories[idx];
             if (!cat) return;
@@ -886,7 +1497,7 @@
             document.getElementById('topBackBtn').classList.remove('hidden');
 
             document.getElementById('sylBreadcrumbText').innerHTML =
-                `<span onclick="switchView('syllabusList')" style="color:var(--primary); cursor:pointer;">Categories</span> <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i> ${escapeHTML(currentCategory)}`;
+                `<span onclick="switchView('syllabusList')" style="color:var(--accent); cursor:pointer;">Categories</span> <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i> ${escapeHTML(currentCategory)}`;
             document.getElementById('subjectsHeaderTitle').innerHTML =
                 `<i class="fa-solid fa-book"></i> ${escapeHTML(currentCategory)}`;
 
@@ -897,13 +1508,17 @@
 
         function loadSubjects() {
             const cont = document.getElementById('subjectsGridContainer');
-            cont.innerHTML = '<div class="no-data"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</div>';
+            cont.innerHTML = '<div class="no-data">Loading documents...</div>';
 
             if (unsubscribeSubjects) unsubscribeSubjects();
             unsubscribeSubjects = db.collection('exam_syllabus').where('category', '==', currentCategory).onSnapshot(snap => {
                 allSubjects = [];
                 snap.forEach(doc => allSubjects.push({ id: doc.id, ...doc.data() }));
-                allSubjects.sort((a, b) => (b.createdAt?.seconds || Infinity) - (a.createdAt?.seconds || Infinity));
+                allSubjects.sort((a, b) => {
+                    const tA = a.createdAt && typeof a.createdAt.seconds === 'number' ? a.createdAt.seconds : 9999999999;
+                    const tB = b.createdAt && typeof b.createdAt.seconds === 'number' ? b.createdAt.seconds : 9999999999;
+                    return tB - tA;
+                });
                 renderSubjects();
             }, () => {
                 cont.innerHTML = '<div class="no-data">Permission or connection error.</div>';
@@ -925,28 +1540,29 @@
                 cont.innerHTML = '<div class="no-data">No documents in this folder yet. Click "Upload Here" above to add one.</div>';
                 return;
             }
-            
+
             cont.innerHTML = '';
             filteredSubjects.forEach((sub, idx) => {
                 const safeName = escapeHTML(sub.name || 'Syllabus Document');
                 const safeClass = escapeHTML(sub.class || 'All');
                 const streamTxt = (sub.class === '11' || sub.class === '12') && sub.stream && sub.stream !== 'All'
-                    ? `(${escapeHTML(sub.stream)})` : '';
+                    ? ` (${escapeHTML(sub.stream)})` : '';
                 const hasSafeUrl = isSafeFileUrl(sub.fileUrl);
 
-                cont.innerHTML += `
-                    <div class="sub-card animated-btn">
-                        <div>
-                            <div class="sub-card-icon"><i class="fa-solid fa-file-pdf"></i></div>
-                            <div class="sub-card-title">${safeName}</div>
-                            <div class="sub-card-desc">Class: ${safeClass} ${streamTxt}</div>
-                        </div>
-                        <div class="card-actions">
-                            <button class="btn-action btn-view ${!hasSafeUrl ? 'hidden' : ''}" style="flex:1; justify-content:center;" onclick="viewSyllabusByIndex(${idx})"><i class="fa-solid fa-eye"></i> View</button>
-                            <button class="btn-action btn-delete" onclick="deleteSyllabusByIndex(${idx})"><i class="fa-solid fa-trash"></i></button>
-                        </div>
+                const card = document.createElement('div');
+                card.className = 'sub-card';
+                card.innerHTML = `
+                    <div>
+                        <div class="sub-card-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                        <div class="sub-card-title">${safeName}</div>
+                        <div class="sub-card-desc">Class ${safeClass}${streamTxt}</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-action ${!hasSafeUrl ? 'hidden' : ''}" style="flex:1; justify-content:center;" onclick="viewSyllabusByIndex(${idx})"><i class="fa-regular fa-eye"></i> View</button>
+                        <button class="btn-action delete" onclick="deleteSyllabusByIndex(${idx})"><i class="fa-regular fa-trash-can"></i></button>
                     </div>
                 `;
+                cont.appendChild(card);
             });
         }
 
@@ -960,13 +1576,13 @@
             const link = document.getElementById('sylLink').value.trim();
             const fileUrl = fileBuffers.syl || link;
 
-            if (!cat || !title || !fileUrl) return showToast("Category, Title aur File/Link zaroori hai!", true);
-            if (!isSafeFileUrl(fileUrl)) return showToast("Sirf http://, https:// ya valid PDF/Image allowed hai.", true);
+            if (!cat || !title || !fileUrl) return showToast('Category, Title, and File/Link are required.', true);
+            if (!isSafeFileUrl(fileUrl)) return showToast('Only https:// or valid PDF/Image files are allowed.', true);
 
             const btn = document.getElementById('btnSaveSyl');
             btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Uploading...`;
-            
+            btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Uploading...`;
+
             try {
                 await db.collection('exam_syllabus').add({
                     category: cat,
@@ -977,15 +1593,15 @@
                     fileUrl: fileUrl,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
-                
+
                 document.getElementById('sylTitle').value = '';
                 document.getElementById('sylDesc').value = '';
                 document.getElementById('sylLink').value = '';
                 clearAttachedFile('syl');
                 toggleForm('syllabusForm');
-                showToast("Syllabus Uploaded Successfully!");
+                showToast('Syllabus uploaded.');
             } catch (e) {
-                showToast("Upload failed. Permissions ya connection check karein.", true);
+                showToast('Upload failed. Check permissions or connection.', true);
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = `<i class="fa-solid fa-upload"></i> Upload Document`;
@@ -998,7 +1614,11 @@
             unsubscribeExams = db.collection('exams').onSnapshot(snap => {
                 allExams = [];
                 snap.forEach(doc => allExams.push({ id: doc.id, ...doc.data() }));
-                allExams.sort((a, b) => (b.createdAt?.seconds || Infinity) - (a.createdAt?.seconds || Infinity));
+                allExams.sort((a, b) => {
+                    const tA = a.createdAt && typeof a.createdAt.seconds === 'number' ? a.createdAt.seconds : 9999999999;
+                    const tB = b.createdAt && typeof b.createdAt.seconds === 'number' ? b.createdAt.seconds : 9999999999;
+                    return tB - tA;
+                });
                 renderExams();
             }, () => {
                 document.getElementById('examsListContainer').innerHTML = '<div class="no-data">Permission or connection error.</div>';
@@ -1021,13 +1641,9 @@
                 return;
             }
             cont.innerHTML = '';
-            
+
             filteredExams.forEach((exam, idx) => {
                 const isResc = exam.status === 'Rescheduled';
-                const bColor = isResc ? 'rgba(239,68,68,0.1)' : 'rgba(56, 189, 248, 0.1)';
-                const tColor = isResc ? '#ef4444' : 'var(--primary)';
-                const brColor = isResc ? 'rgba(239,68,68,0.3)' : 'var(--border)';
-
                 const safeTitle = escapeHTML(exam.title || 'Examination Timetable');
                 const safeDate = escapeHTML(exam.dateText || 'TBA');
                 const safeStatus = escapeHTML(exam.status || 'Upcoming');
@@ -1035,39 +1651,40 @@
                 const safeDesc = escapeHTML(exam.description || 'No specific instructions provided.');
                 const safeTime = escapeHTML(exam.timeText || 'TBA');
                 const streamTxt = (exam.class === '11' || exam.class === '12') && exam.stream && exam.stream !== 'All'
-                    ? `(${escapeHTML(exam.stream)})` : '';
+                    ? ` (${escapeHTML(exam.stream)})` : '';
                 const hasSafeUrl = isSafeFileUrl(exam.fileUrl);
 
-                cont.innerHTML += `
-                    <div class="exam-card fade-in">
-                        <div class="exam-header">
-                            <div class="exam-title">
-                                <h3><i class="fa-solid fa-file-signature"></i> ${safeTitle}</h3>
-                            </div>
-                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                                <span class="badge-date"><i class="fa-regular fa-calendar"></i> ${safeDate}</span>
-                                <span class="badge-status" style="background:${bColor}; color:${tColor}; border-color:${brColor};">${safeStatus}</span>
-                            </div>
+                const card = document.createElement('article');
+                card.className = `exam-card ${isResc ? 'rescheduled' : ''}`;
+                card.innerHTML = `
+                    <div class="exam-header">
+                        <div class="exam-title">
+                            <h3><i class="fa-solid fa-file-signature"></i> ${safeTitle}</h3>
                         </div>
-                        
-                        <div class="exam-desc-box">
-                            <div style="margin-bottom: 8px; color: var(--primary); font-weight: 600;">
-                                <i class="fa-solid fa-users"></i> Class: ${safeClass} ${streamTxt}
-                            </div>
-                            <div>${safeDesc}</div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <span class="badge-date"><i class="fa-regular fa-calendar"></i> ${safeDate}</span>
+                            <span class="badge-status ${isResc ? 'resc' : ''}">${safeStatus}</span>
                         </div>
-                        
-                        <div class="exam-footer">
-                            <div class="exam-time">
-                                <i class="fa-solid fa-clock" style="color:var(--primary);"></i> Timing: <strong>${safeTime}</strong>
-                            </div>
-                            <div class="card-actions" style="margin-top:0; border-top:none; padding-top:0;">
-                                <button class="btn-action btn-view ${!hasSafeUrl ? 'hidden' : ''}" onclick="viewExamByIndex(${idx})"><i class="fa-solid fa-eye"></i> View PDF</button>
-                                <button class="btn-action btn-delete" onclick="deleteExamByIndex(${idx})"><i class="fa-solid fa-trash"></i> Delete</button>
-                            </div>
+                    </div>
+
+                    <div class="exam-desc-box">
+                        <div style="margin-bottom: 6px; color: var(--accent); font-weight: 600;">
+                            <i class="fa-solid fa-users"></i> Class ${safeClass}${streamTxt}
+                        </div>
+                        <div>${safeDesc}</div>
+                    </div>
+
+                    <div class="exam-footer">
+                        <div class="exam-time">
+                            <i class="fa-regular fa-clock"></i> Timing: <strong>${safeTime}</strong>
+                        </div>
+                        <div class="card-actions" style="border-top:none; padding-top:0;">
+                            <button class="btn-action ${!hasSafeUrl ? 'hidden' : ''}" onclick="viewExamByIndex(${idx})"><i class="fa-regular fa-eye"></i> View PDF</button>
+                            <button class="btn-action delete" onclick="deleteExamByIndex(${idx})"><i class="fa-regular fa-trash-can"></i> Delete</button>
                         </div>
                     </div>
                 `;
+                cont.appendChild(card);
             });
         }
 
@@ -1075,14 +1692,14 @@
             if (!isAuthorized) return;
             const title = document.getElementById('exTitle').value.trim();
             const date = document.getElementById('exDate').value;
-            
+
             const startT = document.getElementById('exStartTime').value;
             const endT = document.getElementById('exEndTime').value;
-            let timeString = "TBA";
+            let timeString = 'TBA';
             if (startT && endT) {
                 timeString = `${formatAMPM(startT)} - ${formatAMPM(endT)}`;
             } else if (startT) {
-                timeString = formatAMPM(startT) + " Onwards";
+                timeString = formatAMPM(startT) + ' Onwards';
             }
 
             const cls = document.getElementById('exClass').value;
@@ -1092,13 +1709,13 @@
             const link = document.getElementById('exLink').value.trim();
             const fileUrl = fileBuffers.ex || link;
 
-            if (!title || !date || !fileUrl) return showToast("Title, Date aur File/Link zaroori hai!", true);
-            if (!isSafeFileUrl(fileUrl)) return showToast("Sirf http://, https:// ya valid PDF/Image allowed hai.", true);
+            if (!title || !date || !fileUrl) return showToast('Title, Date, and File/Link are required.', true);
+            if (!isSafeFileUrl(fileUrl)) return showToast('Only https:// or valid PDF/Image files are allowed.', true);
 
             const btn = document.getElementById('btnSaveEx');
             btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Publishing...`;
-            
+            btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Publishing...`;
+
             try {
                 await db.collection('exams').add({
                     title: title,
@@ -1111,15 +1728,15 @@
                     fileUrl: fileUrl,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
-                
+
                 document.getElementById('exTitle').value = '';
                 document.getElementById('exDesc').value = '';
                 document.getElementById('exLink').value = '';
                 clearAttachedFile('ex');
                 toggleForm('examForm');
-                showToast("Timetable Published Successfully!");
+                showToast('Timetable published.');
             } catch (e) {
-                showToast("Timetable publish nahi hua. Connection check karein.", true);
+                showToast('Could not publish timetable. Check connection.', true);
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Publish Timetable`;
@@ -1144,9 +1761,9 @@
             if (!confirm(`Delete folder "${cat.name || 'this folder'}" permanently?`)) return;
             try {
                 await db.collection('exam_categories').doc(cat.id).delete();
-                showToast("Folder deleted.");
+                showToast('Folder deleted.');
             } catch (e) {
-                showToast("Delete failed.", true);
+                showToast('Delete failed.', true);
             }
         }
 
@@ -1154,12 +1771,12 @@
             if (!isAuthorized) return;
             const sub = filteredSubjects[idx];
             if (!sub) return;
-            if (!confirm("Are you sure you want to delete this document permanently?")) return;
+            if (!confirm('Delete this syllabus document permanently?')) return;
             try {
                 await db.collection('exam_syllabus').doc(sub.id).delete();
-                showToast("Document deleted.");
+                showToast('Document deleted.');
             } catch (e) {
-                showToast("Delete failed.", true);
+                showToast('Delete failed.', true);
             }
         }
 
@@ -1167,12 +1784,12 @@
             if (!isAuthorized) return;
             const exam = filteredExams[idx];
             if (!exam) return;
-            if (!confirm("Are you sure you want to delete this timetable permanently?")) return;
+            if (!confirm('Delete this timetable permanently?')) return;
             try {
                 await db.collection('exams').doc(exam.id).delete();
-                showToast("Timetable deleted.");
+                showToast('Timetable deleted.');
             } catch (e) {
-                showToast("Delete failed.", true);
+                showToast('Delete failed.', true);
             }
         }
     </script>
