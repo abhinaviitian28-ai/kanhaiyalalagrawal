@@ -591,7 +591,7 @@
         <!-- 30-Day Update Notice -->
         <div class="alert-box">
             <i class="fa-solid fa-circle-info"></i>
-            <p><b>Note:</b> You can update your academic details once every 30 days. Ensure your Class, Section, and Stream match your actual classroom so assignments and attendance sync accurately.</p>
+            <p><b>Note:</b> You can set your academic details freely on your first update, and after that once every 30 days. Make sure your Class, Section, and Stream match your classroom so assignments and attendance sync accurately.</p>
         </div>
 
         <!-- Profile Card -->
@@ -938,7 +938,7 @@
 
             const subLine = cls
                 ? `Class ${cls} · Sec ${sec}${roll && roll !== 'Not Set' ? ' · Roll ' + roll : ''}`
-                : 'Complete your academic details below';
+                : 'Tap "Update Academic Details" to set your class';
             document.getElementById('displayHeaderSub').textContent = subLine;
 
             const avatarEl = document.getElementById('avatarInitial');
@@ -997,12 +997,14 @@
             errEl.classList.add('hidden');
 
             try {
-                // Only update `username` on `users/{uid}` to stay within strict `users` schema rules
                 await db.collection('users').doc(currentUid).set({
                     username: newName
                 }, { merge: true });
 
                 const studentUpdates = {
+                    uid: currentUid,
+                    email: currentEmail,
+                    role: 'student',
                     username: newName,
                     name: newName,
                     fullName: newName,
@@ -1027,7 +1029,7 @@
             }
         }
 
-        // ================= ACADEMIC DETAILS MODAL & 30-DAY COOLDOWN =================
+        // ================= ACADEMIC DETAILS MODAL (FREE 1ST UPDATE + 30-DAY RULE AFTER) =================
         function handleClassChange() {
             const cls = document.getElementById('inputClass').value;
             const streamSelect = document.getElementById('inputStream');
@@ -1053,7 +1055,7 @@
             const d = currentProfileData || {};
             const rollRaw = d.rollNo || d.roll || '';
             const genderRaw = d.gender || 'Male';
-            const clsRaw = normalizeClassValue(d.studentClass || d.class || d.className || '') || '10';
+            const clsRaw = normalizeClassValue(d.studentClass || d.class || d.className || '') || '1';
             const secRaw = normalizeSectionValue(d.section || d.sec || '');
             const streamRaw = d.stream || d.subject || 'General';
 
@@ -1100,16 +1102,22 @@
             btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Saving...`;
 
             try {
-                // Check 30-day cooldown from latest stored timestamp
+                // First academic update is always allowed; after that, once every 30 days
+                const hasUpdatedBefore = currentProfileData.profileUpdatedOnce === true;
                 let lastUpdateDate = null;
-                if (currentProfileData.lastProfileUpdate && currentProfileData.lastProfileUpdate.toDate) {
-                    lastUpdateDate = currentProfileData.lastProfileUpdate.toDate();
-                } else {
-                    const localTs = Number(localStorage.getItem(`sskl_last_prof_${currentUid}`) || 0);
-                    if (localTs > 0) lastUpdateDate = new Date(localTs);
+
+                if (hasUpdatedBefore) {
+                    if (currentProfileData.lastProfileUpdate && currentProfileData.lastProfileUpdate.toDate) {
+                        lastUpdateDate = currentProfileData.lastProfileUpdate.toDate();
+                    } else if (typeof currentProfileData.lastProfileUpdate === 'number') {
+                        lastUpdateDate = new Date(currentProfileData.lastProfileUpdate);
+                    } else {
+                        const localTs = Number(localStorage.getItem(`sskl_last_prof_${currentUid}`) || 0);
+                        if (localTs > 0) lastUpdateDate = new Date(localTs);
+                    }
                 }
 
-                if (lastUpdateDate && !isNaN(lastUpdateDate.getTime())) {
+                if (hasUpdatedBefore && lastUpdateDate && !isNaN(lastUpdateDate.getTime())) {
                     const daysDiff = Math.floor((Date.now() - lastUpdateDate.getTime()) / 86400000);
                     if (daysDiff < 30) {
                         const remaining = 30 - daysDiff;
@@ -1133,15 +1141,20 @@
                     section: sec,
                     sec: sec,
                     stream: stream,
+                    profileUpdatedOnce: true,
                     lastProfileUpdate: firebase.firestore.FieldValue.serverTimestamp(),
                     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                 };
 
-                const writePromises = [];
+                await db.collection('students').doc(currentUid).set(updates, { merge: true });
+
+                const extraPromises = [];
                 studentDocIds.forEach(sid => {
-                    writePromises.push(db.collection('students').doc(sid).set(updates, { merge: true }));
+                    if (sid !== currentUid) {
+                        extraPromises.push(db.collection('students').doc(sid).set(updates, { merge: true }).catch(() => {}));
+                    }
                 });
-                await Promise.all(writePromises);
+                await Promise.all(extraPromises);
 
                 localStorage.setItem(`sskl_last_prof_${currentUid}`, String(Date.now()));
                 currentProfileData = {
@@ -1154,6 +1167,7 @@
                     section: sec,
                     sec: sec,
                     stream: stream,
+                    profileUpdatedOnce: true,
                     lastProfileUpdate: { toDate: () => new Date() }
                 };
 
@@ -1161,7 +1175,7 @@
                 closeDetailsModal();
                 showToast('Academic details saved and synced.');
             } catch (err) {
-                showToast('Could not save academic details. Check permissions or network.', true);
+                showToast('Could not save academic details. Check Firestore rules or connection.', true);
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = `<i class="fa-solid fa-check"></i> Save & Sync`;
