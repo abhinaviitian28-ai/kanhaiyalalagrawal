@@ -3,414 +3,1106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Exam & Syllabus Hub - SS KanhaiyaLal Agrawal</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="no-referrer">
+    <title>Exams & Syllabus — SS KanhaiyaLal Agrawal</title>
+
+    <!-- Instant Theme Apply (No Flash) + Hide Until Firebase Auth Verifies + Clickjacking Block -->
+    <script>
+        (function () {
+            var saved = localStorage.getItem('sskl_theme');
+            if (saved === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+            document.documentElement.style.display = 'none';
+            if (window.top !== window.self) {
+                window.top.location = window.self.location;
+            }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
+        /* === WARM PAPER LIGHT THEME (DEFAULT — EYE-FRIENDLY, ZERO LAG) === */
         :root {
-            --bg: #070d19;
-            --card: #0f172a;
-            --primary: #38bdf8;
-            --text: #ffffff;
-            --subtext: #94a3b8;
-            --border: rgba(56, 189, 248, 0.25);
+            --bg: #f3efe6;
+            --dot: rgba(110, 98, 82, 0.22);
+            --surface: #fbf9f4;
+            --surface-hover: #ffffff;
+            --surface-muted: #efeae0;
+            --border: #dfd8ca;
+            --border-strong: #cbc2b0;
+            --text-main: #231f1b;
+            --text-muted: #61594f;
+            --text-subtle: #847b6f;
+            --accent: #274c77;
+            --accent-hover: #1e3b5c;
+            --accent-soft: #e6eef7;
+
+            --rose-bg: #f6e9ec;
+            --rose-fg: #96364c;
+            --amber-bg: #f7efe0;
+            --amber-fg: #9a5b13;
+            --amber-border: #e7cf9e;
+            --danger-bg: #fce8e8;
+            --danger-fg: #b42318;
+            --danger-border: #f3bdbd;
+        }
+
+        /* === MATTE DARK THEME === */
+        [data-theme="dark"] {
+            --bg: #121210;
+            --dot: rgba(255, 255, 255, 0.075);
+            --surface: #1b1a17;
+            --surface-hover: #22211d;
+            --surface-muted: #262420;
+            --border: #2d2b26;
+            --border-strong: #403d36;
+            --text-main: #f1eee8;
+            --text-muted: #a69f95;
+            --text-subtle: #7a746b;
+            --accent: #7aa7dc;
+            --accent-hover: #90b8e6;
+            --accent-soft: rgba(122, 167, 220, 0.14);
+
+            --rose-bg: rgba(244, 114, 182, 0.14);
+            --rose-fg: #f9a8d4;
+            --amber-bg: rgba(251, 191, 36, 0.14);
+            --amber-fg: #fcd34d;
+            --amber-border: rgba(251, 191, 36, 0.3);
+            --danger-bg: rgba(248, 113, 113, 0.14);
+            --danger-fg: #fca5a5;
+            --danger-border: rgba(248, 113, 113, 0.32);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
         body {
             background-color: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            padding: 15px;
-            position: relative;
+            background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-main);
+            min-height: 100dvh;
+            line-height: 1.5;
+            padding: 26px 20px 44px;
+            -webkit-font-smoothing: antialiased;
+            overscroll-behavior-y: none;
+            user-select: none;
+            transition: background-color 0.18s ease, color 0.18s ease;
         }
 
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 50% 0%, #1e293b 0%, #070d19 80%);
-            z-index: -1;
-        }
+        input { user-select: auto; }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.3); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+
+        /* === TOP-RIGHT CORNER THEME TOGGLE === */
+        .theme-toggle {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 900;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+        }
+        .theme-toggle:hover {
+            background: var(--surface-hover);
+            border-color: var(--accent);
+        }
+        .theme-toggle:active { transform: scale(0.93); }
 
         .container {
             width: 100%;
-            max-width: 950px;
-            padding-bottom: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
         }
 
-        /* --- ANIMATIONS --- */
-        .animated-btn { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; }
-        .animated-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(56, 189, 248, 0.2); }
-        .animated-btn:active { transform: scale(0.96); }
+        .hidden { display: none !important; }
 
-        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        /* === HEADER === */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
 
-        /* Running Announcement Bar */
-        .announcement-bar {
-            background: rgba(30, 41, 59, 0.6);
-            color: var(--text);
-            padding: 12px 16px;
-            border-radius: 12px;
-            font-size: 13px;
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 12.5px;
             font-weight: 500;
-            margin-bottom: 15px;
+            width: fit-content;
+            transition: color 0.15s ease;
+        }
+        .back-link:hover { color: var(--accent); }
+
+        .page-header h1 {
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .profile-chip {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .profile-chip i { color: var(--rose-fg); font-size: 12px; }
+        .profile-chip b { color: var(--text-main); font-weight: 600; }
+
+        .btn-step-back {
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-step-back:hover {
+            background: var(--surface-hover);
+            border-color: var(--accent);
+        }
+
+        /* === ANNOUNCEMENT STRIP (ZERO-LAG) === */
+        .announcement-bar {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: 10px;
+            padding: 10px 14px;
             display: flex;
             align-items: center;
             gap: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            overflow: hidden;
-            border: 1px solid var(--border);
-            backdrop-filter: blur(8px);
+            font-size: 13px;
+            color: var(--text-muted);
         }
-
-        .announcement-bar i {
-            color: var(--primary);
-            font-size: 16px;
-            animation: pulseIcon 1.5s infinite;
+        .announcement-tag {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 5px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            white-space: nowrap;
             flex-shrink: 0;
         }
-
-        @keyframes pulseIcon { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
-
-        .marquee-container { overflow: hidden; white-space: nowrap; width: 100%; }
-        .marquee-text { display: inline-block; padding-left: 100%; animation: marquee 22s linear infinite; }
-        @keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
-
-        /* Top Bar */
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(30, 41, 59, 0.5);
-            padding: 14px 20px;
-            border-radius: 14px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            margin-bottom: 20px;
-            border: 1px solid var(--border);
-            backdrop-filter: blur(8px);
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: var(--text); }
-        .brand i { background: rgba(56, 189, 248, 0.1); padding: 9px; border-radius: 10px; color: var(--primary); font-size: 16px; border: 1px solid rgba(56, 189, 248, 0.2); }
-
-        .header-right-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-        .profile-badge { background: var(--card); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; font-size: 12px; color: var(--primary); font-weight: 500; display: flex; align-items: center; gap: 6px; }
-        
-        .btn-dashboard {
-            background: rgba(56, 189, 248, 0.1);
-            color: var(--primary);
-            text-decoration: none;
-            padding: 8px 16px;
-            border-radius: 9px;
+        .announcement-text {
+            color: var(--text-main);
             font-size: 13px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            border: 1px solid var(--border);
+            line-height: 1.4;
         }
-        .btn-dashboard:hover { background: var(--primary); color: var(--bg); }
 
-        /* Countdown Widget */
+        /* === COUNTDOWN WIDGET === */
         .countdown-card {
-            background: rgba(30, 41, 59, 0.4);
+            background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 14px;
+            border-radius: 13px;
             padding: 16px 20px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-            margin-bottom: 20px;
+            gap: 16px;
             flex-wrap: wrap;
-            gap: 15px;
-            backdrop-filter: blur(5px);
         }
 
-        .countdown-info h4 { font-size: 12px; color: var(--primary); margin-bottom: 3px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
-        .countdown-info p { font-size: 15px; color: var(--text); font-weight: 600; }
+        .countdown-info h4 {
+            font-size: 11.5px;
+            color: var(--text-subtle);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .countdown-info h4 i { color: var(--rose-fg); }
+        .countdown-info p {
+            font-size: 15.5px;
+            color: var(--text-main);
+            font-weight: 600;
+        }
 
-        .timer-digits { display: flex; gap: 10px; text-align: center; }
-        .timer-box { background: var(--card); padding: 8px 12px; border-radius: 8px; min-width: 55px; border: 1px solid rgba(255,255,255,0.08); }
-        .timer-box span { display: block; font-size: 16px; font-weight: 700; color: var(--primary); }
-        .timer-box small { font-size: 9px; color: var(--subtext); text-transform: uppercase; }
+        .timer-digits {
+            display: flex;
+            gap: 8px;
+            text-align: center;
+        }
+        .timer-box {
+            background: var(--bg);
+            padding: 8px 12px;
+            border-radius: 9px;
+            min-width: 58px;
+            border: 1px solid var(--border);
+        }
+        .timer-box span {
+            display: block;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--accent);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.2;
+        }
+        .timer-box small {
+            font-size: 10px;
+            color: var(--text-subtle);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
 
-        /* Main Hub Cards */
-        .main-hubs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 25px; }
-        .hub-main-card { background: rgba(30, 41, 59, 0.4); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 15px; position: relative; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.2); backdrop-filter: blur(5px); }
-        .hub-main-card:hover { border-color: var(--primary); transform: translateY(-5px); background: rgba(30, 41, 59, 0.6); }
-        
-        .hub-main-icon { width: 50px; height: 50px; background: rgba(56, 189, 248, 0.1); color: var(--primary); border: 1px solid var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
-        .hub-main-content h3 { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
-        .hub-main-content p { font-size: 12px; color: var(--subtext); line-height: 1.5; }
-        .hub-main-footer { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--primary); font-weight: 600; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.05); }
+        /* === MAIN HUB CARDS === */
+        .main-hubs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
 
-        /* Section Header & Search */
-        .section-header { background: rgba(30, 41, 59, 0.4); padding: 14px 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; backdrop-filter: blur(5px); }
-        .section-title { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--primary); text-transform: uppercase; }
+        .hub-main-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+        }
+        .hub-main-card:hover {
+            background: var(--surface-hover);
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
+        }
+        .hub-main-card:active { transform: translateY(0); }
 
-        .search-bar-wrapper { position: relative; flex-grow: 1; max-width: 280px; }
-        .search-bar-wrapper i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--subtext); font-size: 13px; }
-        .search-input { width: 100%; background: var(--card); border: 1px solid rgba(255,255,255,0.1); border-radius: 9px; padding: 10px 14px 10px 36px; color: var(--text); font-size: 13px; outline: none; transition: 0.2s; }
-        .search-input:focus { border-color: var(--primary); box-shadow: 0 0 10px rgba(56, 189, 248, 0.2); }
+        .hub-main-icon {
+            width: 46px;
+            height: 46px;
+            background: var(--rose-bg);
+            color: var(--rose-fg);
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+        .hub-main-icon.cal {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        .hub-main-content h3 {
+            font-size: 16.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+        .hub-main-content p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        .hub-main-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 600;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
 
-        /* Breadcrumb */
-        .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--subtext); margin-bottom: 15px; flex-wrap: wrap; }
-        .breadcrumb span { color: var(--primary); cursor: pointer; font-weight: 500; }
+        /* === BREADCRUMB & SEARCH BAR === */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            color: var(--text-subtle);
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .breadcrumb span {
+            color: var(--accent);
+            cursor: pointer;
+            font-weight: 500;
+        }
         .breadcrumb span:hover { text-decoration: underline; }
+        .breadcrumb strong { color: var(--text-main); font-weight: 600; }
 
-        /* Grid Cards (Categories & Subjects) */
-        .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-        .sub-card { background: rgba(30, 41, 59, 0.4); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; transition: 0.2s; backdrop-filter: blur(4px); }
-        .sub-card:hover { border-color: var(--primary); background: rgba(30, 41, 59, 0.6); }
-        
-        .sub-card-icon { width: 40px; height: 40px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.2); color: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; margin-bottom: 12px; }
-        .sub-card-title { font-size: 14.5px; font-weight: 600; color: var(--text); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .sub-card-desc { font-size: 11.5px; color: var(--subtext); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        
-        .sub-card-footer { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--primary); font-weight: 500; }
-        
-        /* Exam List Strips */
-        .exams-list { display: flex; flex-direction: column; gap: 14px; }
-        .exam-card { background: rgba(30, 41, 59, 0.4); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 20px; box-shadow: 0 6px 20px rgba(0,0,0,0.2); position: relative; overflow: hidden; backdrop-filter: blur(5px); }
-        .exam-card::before { content: ''; position: absolute; left: 0; top: 0; width: 4px; height: 100%; background: var(--primary); }
-        
-        .exam-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
-        .exam-title h3 { font-size: 15.5px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 8px; }
-        .exam-title h3 i { color: var(--primary); }
-        
-        .badge-date { background: rgba(56, 189, 248, 0.1); color: var(--primary); border: 1px solid var(--border); padding: 5px 12px; border-radius: 7px; font-size: 11.5px; font-weight: 600; }
-        .badge-status { padding: 5px 12px; border-radius: 7px; font-size: 11.5px; font-weight: 600; border: 1px solid; }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        .section-title i { color: var(--accent); }
 
-        .exam-desc-box { background: var(--card); border: 1px solid rgba(255,255,255,0.05); padding: 14px; border-radius: 10px; font-size: 12.5px; color: #cbd5e1; margin-bottom: 14px; line-height: 1.5; }
-        .exam-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 14px; flex-wrap: wrap; gap: 10px; }
-        .exam-time { font-size: 12px; color: var(--subtext); display: flex; align-items: center; gap: 6px; }
-        .exam-time strong { color: var(--text); }
+        .search-bar-wrapper {
+            position: relative;
+            flex: 1;
+            max-width: 300px;
+            min-width: 200px;
+        }
+        .search-bar-wrapper i {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-subtle);
+            font-size: 13px;
+            pointer-events: none;
+        }
+        .search-input {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 9px 12px 9px 36px;
+            color: var(--text-main);
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+        .search-input::placeholder { color: var(--text-subtle); }
+        .search-input:focus { border-color: var(--accent); }
 
-        /* Action Buttons */
-        .action-btn { background: var(--card); border: 1px solid rgba(255,255,255,0.1); color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 6px; text-decoration: none; cursor: pointer; }
-        .action-btn:hover { background: rgba(56, 189, 248, 0.15); border-color: var(--primary); color: var(--primary); }
-        
-        .action-btn.download { background: rgba(56, 189, 248, 0.1); color: var(--primary); border-color: var(--border); }
-        .action-btn.download:hover { background: var(--primary); color: var(--bg); }
+        /* === SYLLABUS GRID CARDS === */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
 
-        /* Modal / Popups */
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(7, 13, 25, 0.85); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 15px; opacity: 0; pointer-events: none; transition: 0.2s; }
-        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .sub-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+        }
+        .sub-card:hover {
+            background: var(--surface-hover);
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
+        }
 
-        .modal-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 500px; padding: 24px; box-shadow: 0 15px 40px rgba(0,0,0,0.5); transform: scale(0.95); transition: 0.2s; }
-        .modal-overlay.active .modal-card { transform: scale(1); }
+        .sub-card-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--rose-bg);
+            color: var(--rose-fg);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+        .sub-card-title {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 3px;
+            line-height: 1.35;
+        }
+        .sub-card-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.45;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .sub-card-footer {
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .sub-card:hover .sub-card-footer { color: var(--accent); }
 
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 14px; }
-        .modal-header h3 { font-size: 16px; color: var(--primary); display: flex; align-items: center; gap: 8px; }
-        
-        .modal-close { background: transparent; border: none; color: var(--subtext); font-size: 22px; cursor: pointer; transition: 0.2s; }
-        .modal-close:hover { color: #ef4444; }
+        /* === EXAM TIMETABLE CARDS === */
+        .exams-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
 
-        .modal-body { display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px; }
-        .modal-field { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 14px; border-radius: 10px; }
-        .modal-field label { font-size: 11px; color: var(--subtext); text-transform: uppercase; font-weight: 600; display: block; margin-bottom: 6px; }
-        .modal-field .val { font-size: 13.5px; color: var(--text); font-weight: 500; line-height: 1.5; }
+        .exam-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: 12px;
+            padding: 18px;
+        }
+        .exam-card.rescheduled { border-left-color: var(--danger-fg); }
 
-        .no-data { color: var(--subtext); font-size: 13px; text-align: center; padding: 30px; background: rgba(30, 41, 59, 0.4); border: 1px dashed rgba(255,255,255,0.1); border-radius: 14px; width: 100%; }
-        .hidden { display: none !important; }
+        .exam-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .exam-title h3 {
+            font-size: 15.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .exam-title h3 i { color: var(--accent); font-size: 14px; }
 
-        /* Mobile Fixes */
-        @media (max-width: 650px) {
-            .top-bar { flex-direction: column; align-items: flex-start; gap: 12px; }
-            .header-right-group { width: 100%; justify-content: space-between; }
-            .profile-badge { font-size: 11px; max-width: 60%; overflow: hidden; text-overflow: ellipsis; }
-            .countdown-card { flex-direction: column; align-items: flex-start; }
-            .timer-digits { width: 100%; justify-content: space-between; }
+        .badges-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .badge-date {
+            background: var(--accent-soft);
+            color: var(--accent);
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+        .badge-status {
+            background: var(--amber-bg);
+            color: var(--amber-fg);
+            border: 1px solid var(--amber-border);
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+        .badge-status.resc {
+            background: var(--danger-bg);
+            color: var(--danger-fg);
+            border-color: var(--danger-border);
+        }
+
+        .exam-desc-box {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 12px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.55;
+            white-space: pre-line;
+        }
+
+        .exam-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .exam-time {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .exam-time strong { color: var(--text-main); }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 7px 13px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .action-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--surface-hover);
+        }
+        .action-btn.primary {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+        .action-btn.primary:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+            color: #ffffff;
+        }
+        [data-theme="dark"] .action-btn.primary,
+        [data-theme="dark"] .action-btn.primary:hover {
+            color: #121210;
+        }
+
+        .no-data {
+            color: var(--text-muted);
+            font-size: 13px;
+            text-align: center;
+            padding: 38px 20px;
+            background: var(--surface);
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+            width: 100%;
+            grid-column: 1 / -1;
+        }
+        .no-data i {
+            font-size: 24px;
+            color: var(--text-subtle);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .load-more-wrap {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        /* === SYLLABUS DETAIL MODAL (ZERO BLUR, CRISP) === */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.58);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 16px;
+        }
+        .modal-overlay.open { display: flex; }
+
+        .modal-card {
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 13px;
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            padding: 15px 18px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .modal-header h3 {
+            font-size: 15.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .modal-header h3 i { color: var(--rose-fg); }
+
+        .modal-close {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            width: 30px;
+            height: 30px;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .modal-close:hover {
+            background: var(--surface-muted);
+            color: var(--text-main);
+        }
+
+        .modal-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .modal-field {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 12px 14px;
+            border-radius: 9px;
+        }
+        .modal-field label {
+            font-size: 11px;
+            color: var(--text-subtle);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .modal-field .val {
+            font-size: 13px;
+            color: var(--text-main);
+            line-height: 1.55;
+            white-space: pre-line;
+        }
+
+        .modal-footer {
+            padding: 13px 18px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 1000px) {
+            body { padding-top: 56px; }
+        }
+
+        @media (max-width: 820px) {
+            .grid-cards { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 620px) {
+            body {
+                padding: 54px 12px 32px;
+                background-size: 18px 18px;
+            }
+            .page-header { align-items: flex-start; }
+            .page-header h1 { font-size: 18.5px; }
+            .header-right { width: 100%; justify-content: space-between; }
+            .profile-chip { flex: 1; }
+            .countdown-card { flex-direction: column; align-items: flex-start; padding: 14px; }
+            .timer-digits { width: 100%; }
             .timer-box { flex: 1; min-width: 0; }
-            .section-header { flex-direction: column; align-items: flex-start; }
-            .search-bar-wrapper { max-width: 100%; width: 100%; }
+            .main-hubs-grid { grid-template-columns: 1fr; gap: 12px; }
+            .hub-main-card { padding: 16px; }
+            .grid-cards { grid-template-columns: 1fr; gap: 10px; }
+            .section-header { flex-direction: column; align-items: stretch; }
+            .search-bar-wrapper { max-width: 100%; }
+            .exam-footer { flex-direction: column; align-items: flex-start; }
+            .btn-group { width: 100%; }
+            .btn-group .action-btn { flex: 1; justify-content: center; }
+            .modal-footer { flex-direction: column-reverse; }
+            .modal-footer button { width: 100%; justify-content: center; }
         }
     </style>
 </head>
 <body>
 
+    <!-- Small Top-Right Corner Moon / Sun Button -->
+    <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" title="Switch light or dark theme" aria-label="Toggle theme">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+    </button>
+
     <div class="container">
-        
-        <!-- Marquee Bar -->
-        <div class="announcement-bar animated-btn" id="announcementBar">
-            <i class="fa-solid fa-bullhorn"></i>
-            <div class="marquee-container">
-                <div class="marquee-text" id="marqueeTextContent">
-                    Loading latest exam announcements...
-                </div>
-            </div>
-        </div>
 
-        <!-- Top Bar -->
-        <div class="top-bar">
-            <div class="brand">
-                <i class="fa-solid fa-graduation-cap"></i>
-                <span>Exam & Syllabus Portal</span>
-            </div>
-            <div class="header-right-group">
-                <div class="profile-badge" id="userProfileBadge">
-                    <i class="fa-solid fa-user-graduate"></i> <span id="studentStreamDisplay">Loading Profile...</span>
-                </div>
-                <a href="database.html" class="btn-dashboard animated-btn">
-                    <i class="fa-solid fa-house"></i> Dashboard
+        <!-- Header -->
+        <header class="page-header">
+            <div class="header-left">
+                <a href="database.html" class="back-link">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
                 </a>
+                <h1>Exams & Syllabus</h1>
             </div>
+            <div class="header-right">
+                <button id="stepBackBtn" class="btn-step-back hidden" onclick="goBackOneStep()">
+                    <i class="fa-solid fa-arrow-left"></i> Back
+                </button>
+                <div class="profile-chip" id="userProfileBadge">
+                    <i class="fa-solid fa-user-graduate"></i> <span id="studentStreamDisplay">Syncing profile...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Announcement Strip -->
+        <div class="announcement-bar" id="announcementBar">
+            <span class="announcement-tag">Update</span>
+            <span class="announcement-text" id="marqueeTextContent">Welcome to the Official Exam Portal. Check datesheets and syllabus regularly.</span>
         </div>
 
-        <!-- Countdown -->
-        <div class="countdown-card fade-in">
+        <!-- Next Exam Countdown -->
+        <section class="countdown-card">
             <div class="countdown-info">
-                <h4><i class="fa-solid fa-hourglass-start"></i> Next Exam Countdown</h4>
-                <p id="countdownTitle">Searching Schedule...</p>
+                <h4><i class="fa-regular fa-hourglass-half"></i> Next Exam Countdown</h4>
+                <p id="countdownTitle">Checking schedule...</p>
             </div>
             <div class="timer-digits">
                 <div class="timer-box"><span id="daysCount">--</span><small>Days</small></div>
                 <div class="timer-box"><span id="hoursCount">--</span><small>Hrs</small></div>
                 <div class="timer-box"><span id="minsCount">--</span><small>Mins</small></div>
             </div>
-        </div>
+        </section>
 
         <!-- Main Hubs -->
-        <div id="mainHubsView" class="fade-in">
+        <main id="mainHubsView">
             <div class="main-hubs-grid">
-                <div class="hub-main-card animated-btn" onclick="openMainHub('syllabus')">
-                    <div class="hub-main-icon"><i class="fa-solid fa-book-bookmark"></i></div>
-                    <div class="hub-main-content">
-                        <h3>Syllabus Hub</h3>
-                        <p>Access subject-wise course syllabi categorized for unit tests and final exams.</p>
+                <div class="hub-main-card" onclick="openMainHub('syllabus')">
+                    <div>
+                        <div class="hub-main-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+                        <div class="hub-main-content">
+                            <h3>Syllabus Hub</h3>
+                            <p>Browse exam categories and download chapter-wise syllabus PDFs for your class.</p>
+                        </div>
                     </div>
                     <div class="hub-main-footer">
-                        <span>Explore Syllabus</span><i class="fa-solid fa-arrow-right"></i>
+                        <span>Explore syllabus</span>
+                        <i class="fa-solid fa-arrow-right"></i>
                     </div>
                 </div>
 
-                <div class="hub-main-card animated-btn" onclick="openMainHub('exams')">
-                    <div class="hub-main-icon"><i class="fa-solid fa-calendar-days"></i></div>
-                    <div class="hub-main-content">
-                        <h3>Exam Timetables</h3>
-                        <p>View upcoming examination dates, timings, instructions, and download PDFs.</p>
+                <div class="hub-main-card" onclick="openMainHub('exams')">
+                    <div>
+                        <div class="hub-main-icon cal"><i class="fa-solid fa-calendar-days"></i></div>
+                        <div class="hub-main-content">
+                            <h3>Exam Timetables</h3>
+                            <p>Check upcoming exam dates, timings, instructions, and download datesheets.</p>
+                        </div>
                     </div>
                     <div class="hub-main-footer">
-                        <span>View Timetable</span><i class="fa-solid fa-arrow-right"></i>
+                        <span>View timetables</span>
+                        <i class="fa-solid fa-arrow-right"></i>
                     </div>
                 </div>
             </div>
-        </div>
+        </main>
 
-        <!-- Syllabus View -->
-        <div id="syllabusView" class="hidden fade-in">
+        <!-- ================= SYLLABUS VIEW ================= -->
+        <section id="syllabusView" class="hidden">
             <div class="breadcrumb" id="syllabusBreadcrumb">
-                <span onclick="goToMainHubs()"><i class="fa-solid fa-house"></i> Portal Hub</span> 
-                <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i> 
-                <strong style="color:var(--text);">Syllabus Categories</strong>
+                <span onclick="goToMainHubs()">Portal Hub</span>
+                <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
+                <strong>Syllabus Categories</strong>
             </div>
 
+            <!-- Layer 1: Categories -->
             <div id="syllabusLayerCategories">
                 <div class="section-header">
                     <div class="section-title"><i class="fa-solid fa-folder-open"></i> Select Category</div>
                     <div class="search-bar-wrapper">
                         <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" id="categorySearchInput" class="search-input" placeholder="Search categories..." onkeyup="filterCategories()">
+                        <input type="text" id="categorySearchInput" class="search-input" placeholder="Search categories..." oninput="renderCategories()">
                     </div>
                 </div>
                 <div class="grid-cards" id="categoriesGridContainer">
-                    <div class="no-data"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</div>
+                    <div class="no-data"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading categories...</div>
                 </div>
             </div>
 
+            <!-- Layer 2: Documents inside Category -->
             <div id="syllabusLayerSubjects" class="hidden">
                 <div class="section-header">
                     <div class="section-title" id="subjectsHeaderTitle"><i class="fa-solid fa-book"></i> Syllabus Documents</div>
                     <div class="search-bar-wrapper">
                         <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" id="subjectSearchInput" class="search-input" placeholder="Search syllabus..." onkeyup="filterSubjects()">
+                        <input type="text" id="subjectSearchInput" class="search-input" placeholder="Search syllabus..." oninput="renderSubjects()">
                     </div>
                 </div>
                 <div class="grid-cards" id="subjectsGridContainer">
-                    <div class="no-data"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</div>
+                    <div class="no-data"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading documents...</div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- Exams View -->
-        <div id="examsView" class="hidden fade-in">
+        <!-- ================= EXAMS VIEW ================= -->
+        <section id="examsView" class="hidden">
             <div class="breadcrumb">
-                <span onclick="goToMainHubs()"><i class="fa-solid fa-house"></i> Portal Hub</span> 
-                <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i> 
-                <strong style="color:var(--text);">Exam Schedules</strong>
+                <span onclick="goToMainHubs()">Portal Hub</span>
+                <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
+                <strong>Exam Timetables</strong>
             </div>
 
             <div class="section-header">
-                <div class="section-title"><i class="fa-solid fa-clock"></i> Upcoming Examinations</div>
+                <div class="section-title"><i class="fa-regular fa-clock"></i> Exam Schedules</div>
                 <div class="search-bar-wrapper">
                     <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="examSearchInput" class="search-input" placeholder="Search exams..." onkeyup="filterExams()">
+                    <input type="text" id="examSearchInput" class="search-input" placeholder="Search exams..." oninput="handleExamSearch()">
                 </div>
             </div>
 
             <div class="exams-list" id="examsListContainer">
-                <div class="no-data"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</div>
+                <div class="no-data"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading timetables...</div>
             </div>
 
-            <div style="text-align: center; margin: 20px 0;">
-                <button id="seeMoreExamsBtn" class="action-btn" onclick="loadMoreExams()" style="display:none; justify-content:center; margin: 0 auto;">
-                    <i class="fa-solid fa-chevron-down"></i> See More
+            <div class="load-more-wrap">
+                <button id="seeMoreExamsBtn" class="action-btn hidden" onclick="loadMoreExams()">
+                    <i class="fa-solid fa-chevron-down"></i> Load more
                 </button>
             </div>
-        </div>
+        </section>
 
     </div>
 
-    <!-- Modal for Syllabus View -->
-    <div class="modal-overlay" id="subjectModal">
-        <div class="modal-card">
+    <!-- Syllabus Detail Modal -->
+    <div class="modal-overlay" id="subjectModal" onclick="handleModalBackdrop(event)">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalSubjectTitle">
             <div class="modal-header">
-                <h3 id="modalSubjectTitle"><i class="fa-solid fa-book"></i> Syllabus Details</h3>
-                <button class="modal-close animated-btn" onclick="closeSubjectModal()"><i class="fa-solid fa-xmark"></i></button>
+                <h3 id="modalSubjectTitle"><i class="fa-solid fa-file-pdf"></i> Syllabus Details</h3>
+                <button class="modal-close" onclick="closeSubjectModal()" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
             <div class="modal-body">
                 <div class="modal-field">
-                    <label>Description & Info</label>
-                    <div class="val" id="modalDesc">Loading...</div>
+                    <label>Description & Details</label>
+                    <div class="val" id="modalDesc">No description provided.</div>
                 </div>
-                <div class="modal-field" id="modalTeacherNoteField">
+                <div class="modal-field hidden" id="modalTeacherNoteField">
                     <label id="modalCustomHeading">Instructions</label>
-                    <div class="val" id="modalTeacherDescription">Loading...</div>
+                    <div class="val" id="modalTeacherDescription"></div>
                 </div>
             </div>
-            <div style="display: flex; gap: 12px;" id="modalActionButtons">
-                <!-- Buttons injected via JS -->
-            </div>
+            <div class="modal-footer" id="modalActionButtons"></div>
         </div>
     </div>
-        <!-- Firebase Scripts -->
+
+    <!-- Firebase SDKs (Auth included for strict Firestore Rules) -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
     <script>
+        // ================= THEME TOGGLE =================
+        function syncThemeIcon() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const icon = document.getElementById('themeIcon');
+            if (icon) icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('sskl_theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('sskl_theme', 'dark');
+            }
+            syncThemeIcon();
+        }
+        syncThemeIcon();
+
+        // ================= ANTI-INSPECT & SHORTCUT PROTECTION =================
+        (function enableAntiInspect() {
+            document.addEventListener('contextmenu', e => e.preventDefault());
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeSubjectModal();
+                const key = (e.key || '').toUpperCase();
+                if (
+                    e.keyCode === 123 || key === 'F12' ||
+                    ((e.ctrlKey || e.metaKey) && e.shiftKey && ['I', 'J', 'C', 'K'].includes(key)) ||
+                    ((e.ctrlKey || e.metaKey) && ['U', 'S', 'P'].includes(key)) ||
+                    (e.metaKey && e.altKey && ['I', 'J', 'C', 'U'].includes(key))
+                ) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }
+            }, true);
+        })();
+
+        // Back-button cache bypass blocker
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted) window.location.reload();
+        });
+
+        // ================= SANITIZERS & NORMALIZERS =================
+        function escapeHTML(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function sanitizeIconClass(icon) {
+            const safe = String(icon || '').trim();
+            return /^fa-[a-z0-9-]+$/i.test(safe) ? safe : '';
+        }
+
+        function isSafeFileUrl(url) {
+            if (!url) return false;
+            const trimmed = String(url).trim();
+            return /^https?:\/\//i.test(trimmed) ||
+                   /^data:(application\/pdf|image\/(png|jpeg|jpg|webp));base64,/i.test(trimmed);
+        }
+
+        function normalizeClass(raw) {
+            const val = String(raw || '').trim();
+            if (!val) return '';
+            const lower = val.toLowerCase();
+            if (lower === 'all' || lower === 'all classes' || lower === 'global') return 'ALL';
+            if (lower.includes('nursery')) return 'Nursery';
+            if (lower.includes('lkg')) return 'LKG';
+            if (lower.includes('ukg')) return 'UKG';
+            const match = lower.match(/\b(1[0-2]|[1-9])\b/) || lower.match(/(\d+)/);
+            return match ? match[1] : val;
+        }
+
+        function matchStreams(itemStream, stuStream, stuClass) {
+            if (stuClass !== '11' && stuClass !== '12') return true;
+            const a = String(itemStream || 'ALL').toUpperCase().trim();
+            const s = String(stuStream || 'GENERAL').toUpperCase().trim();
+            if (!a || a === 'ALL' || a === 'ALL STREAMS' || a === 'GENERAL') return true;
+            if (!s || s === 'ALL' || s === 'GENERAL') return true;
+            if (a === s) return true;
+            if ((a === 'PCM' || a === 'PCB') && s.includes('SCIENCE')) return true;
+            if ((s === 'PCM' || s === 'PCB') && a.includes('SCIENCE')) return true;
+            return a.includes(s) || s.includes(a);
+        }
+
+        function mergeNonEmpty(base, incoming) {
+            const out = { ...base };
+            if (!incoming) return out;
+            for (const [k, v] of Object.entries(incoming)) {
+                if (v !== undefined && v !== null && String(v).trim() !== '') {
+                    out[k] = v;
+                }
+            }
+            return out;
+        }
+
+        function formatDisplayDate(dateStr) {
+            if (!dateStr || dateStr === 'TBA') return 'TBA';
+            const parts = String(dateStr).split('-');
+            let d = null;
+            if (parts.length === 3) {
+                d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            } else {
+                d = new Date(dateStr);
+            }
+            if (!d || isNaN(d.getTime())) return String(dateStr);
+            return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        function clearSessionKeepingTheme() {
+            const theme = localStorage.getItem('sskl_theme');
+            localStorage.clear();
+            sessionStorage.clear();
+            if (theme) localStorage.setItem('sskl_theme', theme);
+        }
+
+        function showToast(msg, isError = false) {
+            const old = document.getElementById('app-toast');
+            if (old) old.remove();
+            const el = document.createElement('div');
+            el.id = 'app-toast';
+            el.textContent = msg;
+            const bg = isError ? '#b91c1c' : '#231f1b';
+            el.style.cssText = `position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:${bg}; color:#fbf9f4; padding:10px 18px; border-radius:8px; font-size:13px; font-weight:500; z-index:9999; box-shadow:0 8px 20px rgba(0,0,0,0.3); max-width:92%; text-align:center;`;
+            document.body.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => el.remove(), 250);
+            }, 2500);
+        }
+
+        // ================= FIREBASE INIT & STRICT STUDENT AUTH GUARD =================
         const firebaseConfig = {
             apiKey: "AIzaSyA1mrLB5XX6KgDTHyEDEoOhujQWcXHsbn4",
             authDomain: "ss-kanhaiyalal-agrawal.firebaseapp.com",
@@ -419,396 +1111,579 @@
             messagingSenderId: "776171239833",
             appId: "1:776171239833:web:39eea44420db97384b3b08"
         };
-        
+
         if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
         const db = firebase.firestore();
 
+        let studentClass = '';
+        let studentStream = 'General';
+        let isStaffPreview = false;
+
+        let currentView = 'main'; // 'main' | 'syllabusCats' | 'syllabusDocs' | 'exams'
         let currentCategoryName = null;
+
         let allCategoriesData = [];
+        let filteredCategories = [];
         let allSubjectsData = [];
+        let filteredSubjects = [];
         let allExamsData = [];
+        let filteredExams = [];
+        let visibleExamsCount = 6;
+        let currentModalSubject = null;
 
-        let visibleExamsCount = 5;
+        let unsubscribeCategories = null;
+        let unsubscribeSubjects = null;
+        let unsubscribeExams = null;
+        let timerInterval = null;
 
-        const loggedInUser = localStorage.getItem('loggedInUser') || '';
-        const userEmail = localStorage.getItem('user_email') || '';
-        let studentProfile = {};
-
-        async function initPortal() {
-            const badge = document.getElementById('studentStreamDisplay');
-            if (!loggedInUser && !userEmail) {
-                if (badge) badge.innerText = "Guest Mode";
-            } else {
-                try {
-                    let snap = await db.collection('students').where('name', '==', loggedInUser).get();
-                    if(snap.empty && userEmail) snap = await db.collection('students').where('email', '==', userEmail).get();
-                    
-                    if (!snap.empty) {
-                        studentProfile = snap.docs[0].data();
-                        let cls = studentProfile.class || studentProfile.classSection || "";
-                        let stm = studentProfile.stream || "General";
-                        if (badge) badge.innerText = `${cls} (${stm})`;
-                    } else {
-                        if (badge) badge.innerText = `${loggedInUser}`;
-                    }
-                } catch (err) { console.error(err); }
+        auth.onAuthStateChanged(async (user) => {
+            if (!user) {
+                clearSessionKeepingTheme();
+                window.location.replace('index.html');
+                return;
             }
 
-            loadAnnouncementBar();
-            loadCategoriesFromFirebase();
-            loadExamsFromFirebase();
-        }
+            try {
+                const userDoc = await db.collection('users').doc(user.uid).get();
+                if (!userDoc.exists) {
+                    await auth.signOut();
+                    clearSessionKeepingTheme();
+                    window.location.replace('index.html');
+                    return;
+                }
+
+                const userData = userDoc.data() || {};
+                const role = String(userData.role || 'student').toLowerCase();
+                isStaffPreview = (role === 'admin' || role === 'teacher');
+
+                if (!isStaffPreview && !user.emailVerified) {
+                    await auth.signOut();
+                    clearSessionKeepingTheme();
+                    window.location.replace('index.html');
+                    return;
+                }
+
+                let merged = { ...userData };
+                const emailLower = String(user.email || userData.email || '').toLowerCase().trim();
+
+                const [stuByUid, stuByEmail] = await Promise.all([
+                    db.collection('students').doc(user.uid).get().catch(() => null),
+                    emailLower ? db.collection('students').where('email', '==', emailLower).limit(1).get().catch(() => null) : Promise.resolve(null)
+                ]);
+
+                if (stuByUid && stuByUid.exists) {
+                    merged = mergeNonEmpty(merged, stuByUid.data());
+                } else if (stuByEmail && !stuByEmail.empty) {
+                    merged = mergeNonEmpty(merged, stuByEmail.docs[0].data());
+                }
+
+                studentClass = normalizeClass(merged.studentClass || merged.class || merged.className || merged.classSection || '');
+                studentStream = String(merged.stream || 'General').trim();
+
+                const badge = document.getElementById('studentStreamDisplay');
+                if (isStaffPreview && !studentClass) {
+                    badge.innerHTML = `Preview · <b>All Classes</b>`;
+                } else if (studentClass) {
+                    const stm = (studentClass === '11' || studentClass === '12') && studentStream && studentStream !== 'General' && studentStream !== 'All'
+                        ? ` · ${escapeHTML(studentStream)}` : '';
+                    badge.innerHTML = `<b>Class ${escapeHTML(studentClass)}</b>${stm}`;
+                } else {
+                    badge.textContent = merged.username || merged.name || 'Student';
+                }
+
+                document.documentElement.style.display = 'block';
+                loadAnnouncementBar();
+                listenCategories();
+                listenExams();
+            } catch (err) {
+                window.location.replace('index.html');
+            }
+        });
 
         async function loadAnnouncementBar() {
             try {
                 const noticeDoc = await db.collection('portal_settings').doc('exam_announcement').get();
                 if (noticeDoc.exists && noticeDoc.data().text) {
-                    document.getElementById('marqueeTextContent').innerText = noticeDoc.data().text;
-                } else {
-                    document.getElementById('marqueeTextContent').innerText = "Welcome to the Official Exam Portal. Check datesheets regularly.";
+                    document.getElementById('marqueeTextContent').textContent = noticeDoc.data().text;
                 }
             } catch (err) {}
         }
 
+        // ================= NAVIGATION =================
         function openMainHub(hubName) {
             document.getElementById('mainHubsView').classList.add('hidden');
+            document.getElementById('stepBackBtn').classList.remove('hidden');
+
             if (hubName === 'syllabus') {
+                currentView = 'syllabusCats';
                 document.getElementById('syllabusView').classList.remove('hidden');
                 document.getElementById('examsView').classList.add('hidden');
                 resetSyllabusView();
             } else {
+                currentView = 'exams';
                 document.getElementById('examsView').classList.remove('hidden');
                 document.getElementById('syllabusView').classList.add('hidden');
             }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function goToMainHubs() {
+            if (unsubscribeSubjects) {
+                unsubscribeSubjects();
+                unsubscribeSubjects = null;
+            }
+            currentView = 'main';
+            currentCategoryName = null;
             document.getElementById('mainHubsView').classList.remove('hidden');
             document.getElementById('syllabusView').classList.add('hidden');
             document.getElementById('examsView').classList.add('hidden');
+            document.getElementById('stepBackBtn').classList.add('hidden');
         }
 
-        // SYLLABUS LOGIC
-        async function loadCategoriesFromFirebase() {
-            const container = document.getElementById('categoriesGridContainer');
-            try {
-                const snapshot = await db.collection('exam_categories').orderBy('createdAt', 'desc').get();
-                if (snapshot.empty) {
-                    container.innerHTML = '<div class="no-data">No exam categories available yet.</div>';
-                    return;
-                }
+        function goBackOneStep() {
+            if (currentView === 'syllabusDocs') {
+                resetSyllabusView();
+            } else {
+                goToMainHubs();
+            }
+        }
+
+        // ================= SYLLABUS CATEGORIES & DOCUMENTS =================
+        function listenCategories() {
+            if (unsubscribeCategories) unsubscribeCategories();
+            unsubscribeCategories = db.collection('exam_categories').onSnapshot((snapshot) => {
                 allCategoriesData = [];
-                snapshot.forEach(doc => { allCategoriesData.push({ id: doc.id, ...doc.data() }); });
-                renderCategories(allCategoriesData);
-            } catch (err) { container.innerHTML = '<div class="no-data">Failed to load categories.</div>'; }
-        }
-
-        function renderCategories(list) {
-            const container = document.getElementById('categoriesGridContainer');
-            if (list.length === 0) { container.innerHTML = '<div class="no-data">No categories found.</div>'; return; }
-            container.innerHTML = '';
-            list.forEach(cat => {
-                const icon = cat.icon || 'fa-folder';
-                container.innerHTML += `
-                    <div class="sub-card animated-btn" onclick="openCategory('${cat.name.replace(/'/g, "\\'")}')">
-                        <div>
-                            <div class="sub-card-icon"><i class="fa-solid ${icon}"></i></div>
-                            <div class="sub-card-title">${cat.name}</div>
-                            <div class="sub-card-desc">${cat.description || 'View syllabus documents.'}</div>
-                        </div>
-                        <div class="sub-card-footer">
-                            <span><i class="fa-regular fa-folder-open"></i> Tap to open</span>
-                            <i class="fa-solid fa-chevron-right" style="font-size:11px;"></i>
-                        </div>
-                    </div>
-                `;
+                snapshot.forEach(doc => allCategoriesData.push({ id: doc.id, ...doc.data() }));
+                allCategoriesData.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+                renderCategories();
+            }, () => {
+                document.getElementById('categoriesGridContainer').innerHTML =
+                    '<div class="no-data"><i class="fa-solid fa-triangle-exclamation"></i>Could not load categories.</div>';
             });
         }
 
-        async function openCategory(categoryName) {
-            currentCategoryName = categoryName;
+        function renderCategories() {
+            const container = document.getElementById('categoriesGridContainer');
+            const q = (document.getElementById('categorySearchInput')?.value || '').toLowerCase().trim();
+
+            filteredCategories = allCategoriesData.filter(cat => {
+                const hay = [cat.name, cat.description].map(v => String(v || '').toLowerCase()).join(' ');
+                return hay.includes(q);
+            });
+
+            if (filteredCategories.length === 0) {
+                container.innerHTML = `<div class="no-data"><i class="fa-regular fa-folder-open"></i>${allCategoriesData.length === 0 ? 'No syllabus categories published yet.' : 'No categories match your search.'}</div>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            filteredCategories.forEach((cat, idx) => {
+                const safeName = escapeHTML(cat.name || 'Category');
+                const safeDesc = escapeHTML(cat.description || 'Tap to view syllabus documents.');
+                const icon = sanitizeIconClass(cat.icon) || 'fa-folder';
+
+                const card = document.createElement('div');
+                card.className = 'sub-card';
+                card.onclick = () => openCategoryByIndex(idx);
+                card.innerHTML = `
+                    <div>
+                        <div class="sub-card-icon"><i class="fa-solid ${icon}"></i></div>
+                        <div class="sub-card-title">${safeName}</div>
+                        <div class="sub-card-desc">${safeDesc}</div>
+                    </div>
+                    <div class="sub-card-footer">
+                        <span>Open folder</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function openCategoryByIndex(idx) {
+            const cat = filteredCategories[idx];
+            if (!cat) return;
+
+            currentCategoryName = cat.name || 'Category';
+            currentView = 'syllabusDocs';
             document.getElementById('syllabusLayerCategories').classList.add('hidden');
             document.getElementById('syllabusLayerSubjects').classList.remove('hidden');
-            
-            let cls = studentProfile.class || studentProfile.classSection || "All";
-            let stm = studentProfile.stream || "General";
+            document.getElementById('subjectSearchInput').value = '';
 
             document.getElementById('syllabusBreadcrumb').innerHTML = `
-                <span onclick="goToMainHubs()"><i class="fa-solid fa-house"></i> Portal Hub</span> 
-                <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i> 
+                <span onclick="goToMainHubs()">Portal Hub</span>
+                <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
                 <span onclick="resetSyllabusView()">Syllabus Categories</span>
-                <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i> 
-                <strong style="color:var(--text);">${categoryName}</strong>
+                <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
+                <strong>${escapeHTML(currentCategoryName)}</strong>
             `;
-            document.getElementById('subjectsHeaderTitle').innerHTML = `<i class="fa-solid fa-book-open"></i> Documents (${cls})`;
-            
+
+            const clsLabel = studentClass ? `Class ${escapeHTML(studentClass)}` : 'All Classes';
+            document.getElementById('subjectsHeaderTitle').innerHTML =
+                `<i class="fa-solid fa-book-open"></i> ${escapeHTML(currentCategoryName)} (${clsLabel})`;
+
             const container = document.getElementById('subjectsGridContainer');
-            container.innerHTML = '<div class="no-data"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</div>';
+            container.innerHTML = '<div class="no-data"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading documents...</div>';
 
-            try {
-                const snapshot = await db.collection('exam_syllabus').where('category', '==', categoryName).get();
-                if (snapshot.empty) { container.innerHTML = '<div class="no-data">No documents added for this category yet.</div>'; return; }
+            if (unsubscribeSubjects) unsubscribeSubjects();
+            unsubscribeSubjects = db.collection('exam_syllabus')
+                .where('category', '==', currentCategoryName)
+                .onSnapshot((snapshot) => {
+                    allSubjectsData = [];
+                    snapshot.forEach(doc => {
+                        const data = doc.data() || {};
+                        const docCls = normalizeClass(data.class || 'All');
 
-                let temp = [];
-                snapshot.forEach(doc => {
-                    const data = doc.data();
-                    let cMatch = !data.class || data.class === "All" || data.class === cls;
-                    let sMatch = !data.stream || data.stream === "All" || data.stream === "General" || data.stream === stm;
-                    if(cMatch && sMatch) temp.push({ id: doc.id, ...data });
+                        const cMatch = (isStaffPreview && !studentClass)
+                            || !docCls || docCls === 'ALL'
+                            || (studentClass && docCls.toLowerCase() === studentClass.toLowerCase());
+                        const sMatch = (isStaffPreview && !studentClass)
+                            || matchStreams(data.stream, studentStream, studentClass);
+
+                        if (cMatch && sMatch) {
+                            allSubjectsData.push({ id: doc.id, ...data });
+                        }
+                    });
+
+                    allSubjectsData.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+                    renderSubjects();
+                }, () => {
+                    container.innerHTML = '<div class="no-data"><i class="fa-solid fa-triangle-exclamation"></i> Could not load syllabus documents.</div>';
                 });
-
-                temp.sort((a,b) => (b.createdAt?.seconds||0) - (a.createdAt?.seconds||0));
-                allSubjectsData = temp;
-
-                if (allSubjectsData.length === 0) { container.innerHTML = `<div class="no-data">No specific documents found for your class/stream.</div>`; return; }
-                renderSubjects(allSubjectsData);
-            } catch (err) { container.innerHTML = '<div class="no-data">Failed to load syllabus.</div>'; }
         }
 
-        function renderSubjects(list) {
+        function renderSubjects() {
             const container = document.getElementById('subjectsGridContainer');
-            if (list.length === 0) { container.innerHTML = '<div class="no-data">No matches found.</div>'; return; }
+            const q = (document.getElementById('subjectSearchInput')?.value || '').toLowerCase().trim();
+
+            filteredSubjects = allSubjectsData.filter(sub => {
+                const hay = [sub.name, sub.description, sub.class, sub.stream]
+                    .map(v => String(v || '').toLowerCase()).join(' ');
+                return hay.includes(q);
+            });
+
+            if (filteredSubjects.length === 0) {
+                container.innerHTML = `<div class="no-data"><i class="fa-regular fa-file"></i>${allSubjectsData.length === 0 ? 'No syllabus documents available for your class in this folder.' : 'No matching documents found.'}</div>`;
+                return;
+            }
+
             container.innerHTML = '';
-            list.forEach(sub => {
-                const safeObj = encodeURIComponent(JSON.stringify(sub));
-                container.innerHTML += `
-                    <div class="sub-card animated-btn" onclick="openSubjectModalFromStr('${safeObj}')">
-                        <div>
-                            <div class="sub-card-icon"><i class="fa-solid fa-file-pdf"></i></div>
-                            <div class="sub-card-title">${sub.name}</div>
-                            <div class="sub-card-desc">${sub.description || 'Syllabus PDF document.'}</div>
-                        </div>
-                        <div class="sub-card-footer">
-                            <span><i class="fa-regular fa-clock"></i> ${sub.dateText || 'Recently Added'}</span>
-                            <span class="action-btn download" style="padding: 4px 10px; font-size: 11px;"><i class="fa-solid fa-eye"></i> View</span>
-                        </div>
+            filteredSubjects.forEach((sub, idx) => {
+                const safeName = escapeHTML(sub.name || 'Syllabus Document');
+                const safeDesc = escapeHTML(sub.description || 'Tap to view details and download PDF.');
+                const dateLabel = sub.dateText
+                    ? escapeHTML(sub.dateText)
+                    : (sub.createdAt && sub.createdAt.toDate ? escapeHTML(new Date(sub.createdAt.toDate()).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })) : 'Recent');
+
+                const card = document.createElement('div');
+                card.className = 'sub-card';
+                card.onclick = () => openSubjectModalByIndex(idx);
+                card.innerHTML = `
+                    <div>
+                        <div class="sub-card-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                        <div class="sub-card-title">${safeName}</div>
+                        <div class="sub-card-desc">${safeDesc}</div>
+                    </div>
+                    <div class="sub-card-footer">
+                        <span><i class="fa-regular fa-clock"></i> ${dateLabel}</span>
+                        <span style="color:var(--accent); font-weight:600;">View <i class="fa-solid fa-arrow-right"></i></span>
                     </div>
                 `;
+                container.appendChild(card);
             });
-        }
-
-              // ⚡ SAFE PDF HANDLING 
-        function generatePDFButtons(fileUrl, title) {
-            if(!fileUrl) return '';
-            const safeTitle = title ? title.replace(/'/g, "\\'") : 'Document';
-            if (fileUrl.startsWith('data:')) {
-                return `
-                    <button onclick="openSafePDF('${fileUrl}')" class="action-btn animated-btn" style="flex:1; justify-content:center; padding: 11px;">
-                        <i class="fa-solid fa-eye"></i> View PDF
-                    </button>
-                    <button onclick="downloadSafePDF('${fileUrl}', '${safeTitle}.pdf')" class="action-btn download animated-btn" style="flex:1; justify-content:center; padding: 11px;">
-                        <i class="fa-solid fa-download"></i> Download
-                    </button>
-                `;
-            } else {
-                return `
-                    <a href="${fileUrl}" target="_blank" class="action-btn animated-btn" style="flex:1; justify-content:center; padding: 11px;">
-                        <i class="fa-solid fa-eye"></i> View PDF
-                    </a>
-                    <a href="${fileUrl}" download class="action-btn download animated-btn" style="flex:1; justify-content:center; padding: 11px;">
-                        <i class="fa-solid fa-download"></i> Download
-                    </a>
-                `;
-            }
-        }
-
-        function openSubjectModalFromStr(encodedObj) {
-            const sub = JSON.parse(decodeURIComponent(encodedObj));
-            document.getElementById('modalSubjectTitle').innerHTML = `<i class="fa-solid fa-file-pdf"></i> ${sub.name}`;
-            document.getElementById('modalDesc').innerHTML = sub.description || 'No description provided.';
-            
-            const noteField = document.getElementById('modalTeacherNoteField');
-            if (sub.showNote && sub.teacherNote && sub.teacherNote.trim() !== '') {
-                noteField.classList.remove('hidden');
-                document.getElementById('modalCustomHeading').innerText = sub.teacherNoteHeading || "Instructions";
-                document.getElementById('modalTeacherDescription').innerText = sub.teacherNote;
-            } else {
-                noteField.classList.add('hidden');
-            }
-
-            document.getElementById('modalActionButtons').innerHTML = generatePDFButtons(sub.fileUrl, sub.name);
-            document.getElementById('subjectModal').classList.add('active');
         }
 
         function resetSyllabusView() {
+            if (unsubscribeSubjects) {
+                unsubscribeSubjects();
+                unsubscribeSubjects = null;
+            }
+            currentView = 'syllabusCats';
             currentCategoryName = null;
             document.getElementById('syllabusLayerCategories').classList.remove('hidden');
             document.getElementById('syllabusLayerSubjects').classList.add('hidden');
             document.getElementById('syllabusBreadcrumb').innerHTML = `
-                <span onclick="goToMainHubs()"><i class="fa-solid fa-house"></i> Portal Hub</span> 
-                <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i> 
-                <strong style="color:var(--text);">Syllabus Categories</strong>
+                <span onclick="goToMainHubs()">Portal Hub</span>
+                <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
+                <strong>Syllabus Categories</strong>
             `;
             document.getElementById('categorySearchInput').value = '';
-            renderCategories(allCategoriesData);
+            renderCategories();
         }
 
-        function closeSubjectModal() { document.getElementById('subjectModal').classList.remove('active'); }
+        // ================= SYLLABUS MODAL =================
+        function openSubjectModalByIndex(idx) {
+            const sub = filteredSubjects[idx];
+            if (!sub) return;
+            currentModalSubject = sub;
 
-        // EXAMS LOGIC (Firebase Crash Fix via JS Filter)
-        async function loadExamsFromFirebase() {
-            const container = document.getElementById('examsListContainer');
-            try {
-                const snapshot = await db.collection('exams').get();
-                let temp = [];
-                let cls = studentProfile.class || studentProfile.classSection || "";
-                let stm = studentProfile.stream || "General";
+            document.getElementById('modalSubjectTitle').innerHTML =
+                `<i class="fa-solid fa-file-pdf"></i> ${escapeHTML(sub.name || 'Syllabus Document')}`;
+            document.getElementById('modalDesc').textContent = sub.description || 'No description provided.';
 
+            const noteField = document.getElementById('modalTeacherNoteField');
+            if (sub.showNote && sub.teacherNote && String(sub.teacherNote).trim() !== '') {
+                noteField.classList.remove('hidden');
+                document.getElementById('modalCustomHeading').textContent = sub.teacherNoteHeading || 'Instructions';
+                document.getElementById('modalTeacherDescription').textContent = sub.teacherNote;
+            } else {
+                noteField.classList.add('hidden');
+            }
+
+            const btnContainer = document.getElementById('modalActionButtons');
+            btnContainer.innerHTML = '';
+
+            const closeBtn = document.createElement('button');
+            closeBtn.className = 'action-btn';
+            closeBtn.textContent = 'Close';
+            closeBtn.onclick = closeSubjectModal;
+            btnContainer.appendChild(closeBtn);
+
+            if (isSafeFileUrl(sub.fileUrl)) {
+                const viewBtn = document.createElement('button');
+                viewBtn.className = 'action-btn';
+                viewBtn.innerHTML = '<i class="fa-regular fa-eye"></i> View PDF';
+                viewBtn.onclick = () => openSafeAttachment(sub.fileUrl);
+                btnContainer.appendChild(viewBtn);
+
+                const dlBtn = document.createElement('button');
+                dlBtn.className = 'action-btn primary';
+                dlBtn.innerHTML = '<i class="fa-solid fa-download"></i> Download';
+                dlBtn.onclick = () => downloadSafeAttachment(sub.fileUrl, sub.name || 'Syllabus');
+                btnContainer.appendChild(dlBtn);
+            }
+
+            document.getElementById('subjectModal').classList.add('open');
+        }
+
+        function closeSubjectModal() {
+            document.getElementById('subjectModal').classList.remove('open');
+        }
+
+        function handleModalBackdrop(event) {
+            if (event.target && event.target.id === 'subjectModal') {
+                closeSubjectModal();
+            }
+        }
+
+        // ================= EXAM TIMETABLES & ACCURATE COUNTDOWN =================
+        function listenExams() {
+            if (unsubscribeExams) unsubscribeExams();
+            unsubscribeExams = db.collection('exams').onSnapshot((snapshot) => {
+                allExamsData = [];
                 snapshot.forEach(doc => {
-                    const data = doc.data();
-                    let cMatch = !data.class || data.class === "All" || data.class === cls;
-                    let sMatch = !data.stream || data.stream === "All" || data.stream === "General" || data.stream === stm;
-                    if (cMatch && sMatch) temp.push({ id: doc.id, ...data });
+                    const data = doc.data() || {};
+                    const docCls = normalizeClass(data.class || 'All');
+
+                    const cMatch = (isStaffPreview && !studentClass)
+                        || !docCls || docCls === 'ALL'
+                        || (studentClass && docCls.toLowerCase() === studentClass.toLowerCase());
+                    const sMatch = (isStaffPreview && !studentClass)
+                        || matchStreams(data.stream, studentStream, studentClass);
+
+                    if (cMatch && sMatch) {
+                        allExamsData.push({ id: doc.id, ...data });
+                    }
                 });
 
-                temp.sort((a,b) => (b.createdAt?.seconds||0) - (a.createdAt?.seconds||0));
-                allExamsData = temp;
-                visibleExamsCount = 5;
-
+                allExamsData.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+                visibleExamsCount = 6;
                 renderExams();
-                setupCountdown(); // Connect countdown
-            } catch (err) { container.innerHTML = '<div class="no-data">Error loading schedules.</div>'; }
+                setupCountdown();
+            }, () => {
+                document.getElementById('examsListContainer').innerHTML =
+                    '<div class="no-data"><i class="fa-solid fa-triangle-exclamation"></i> Could not load exam schedules.</div>';
+            });
+        }
+
+        function handleExamSearch() {
+            visibleExamsCount = 6;
+            renderExams();
+        }
+
+        function loadMoreExams() {
+            visibleExamsCount += 6;
+            renderExams();
         }
 
         function renderExams() {
             const container = document.getElementById('examsListContainer');
-            let q = document.getElementById('examSearchInput').value.toLowerCase();
-            let filtered = allExamsData.filter(e => e.title.toLowerCase().includes(q));
+            const seeMoreBtn = document.getElementById('seeMoreExamsBtn');
+            const q = (document.getElementById('examSearchInput')?.value || '').toLowerCase().trim();
 
-            if (filtered.length === 0) {
-                container.innerHTML = '<div class="no-data">No upcoming exams found.</div>';
-                document.getElementById('seeMoreExamsBtn').style.display = 'none';
+            filteredExams = allExamsData.filter(e => {
+                const hay = [e.title, e.description, e.status, e.dateText]
+                    .map(v => String(v || '').toLowerCase()).join(' ');
+                return hay.includes(q);
+            });
+
+            if (filteredExams.length === 0) {
+                container.innerHTML = `<div class="no-data"><i class="fa-regular fa-calendar"></i>${allExamsData.length === 0 ? 'No exam timetables published for your class yet.' : 'No matching timetables found.'}</div>`;
+                seeMoreBtn.classList.add('hidden');
                 return;
             }
 
             container.innerHTML = '';
-            let visibleList = filtered.slice(0, visibleExamsCount);
+            const visibleList = filteredExams.slice(0, visibleExamsCount);
 
-            visibleList.forEach(exam => {
-                const isResc = exam.isRescheduled || false;
-                const statusText = exam.status || (isResc ? 'Rescheduled' : 'Upcoming');
-                
-                let bColor = isResc ? 'rgba(239,68,68,0.1)' : 'rgba(56, 189, 248, 0.1)';
-                let tColor = isResc ? '#ef4444' : 'var(--primary)';
-                let brColor = isResc ? 'rgba(239,68,68,0.3)' : 'var(--border)';
+            visibleList.forEach((exam, idx) => {
+                const isResc = exam.isRescheduled === true || String(exam.status || '').toLowerCase() === 'rescheduled';
+                const statusText = escapeHTML(exam.status || (isResc ? 'Rescheduled' : 'Upcoming'));
+                const safeTitle = escapeHTML(exam.title || 'Examination');
+                const safeDate = escapeHTML(formatDisplayDate(exam.dateText));
+                const safeDesc = escapeHTML(exam.description || 'No additional instructions provided.');
+                const safeTime = escapeHTML(exam.timeText || 'TBA');
+                const fileUrl = exam.timetableUrl || exam.fileUrl || '';
+                const hasFile = isSafeFileUrl(fileUrl);
 
-                const buttonsHTML = generatePDFButtons(exam.timetableUrl || exam.fileUrl, exam.title);
-
-                container.innerHTML += `
-                    <div class="exam-card fade-in">
-                        <div class="exam-header">
-                            <div class="exam-title">
-                                <h3><i class="fa-solid fa-file-signature"></i> ${exam.title}</h3>
-                            </div>
-                            <div style="display:flex; gap:8px; align-items:center;">
-                                <span class="badge-date"><i class="fa-regular fa-calendar"></i> ${exam.dateText || 'TBA'}</span>
-                                <span class="badge-status" style="background:${bColor}; color:${tColor}; border-color:${brColor};">${statusText}</span>
-                            </div>
+                const card = document.createElement('article');
+                card.className = `exam-card ${isResc ? 'rescheduled' : ''}`;
+                card.innerHTML = `
+                    <div class="exam-header">
+                        <div class="exam-title">
+                            <h3><i class="fa-solid fa-file-signature"></i> ${safeTitle}</h3>
                         </div>
-                        <div class="exam-desc-box">
-                            ${exam.description || 'No additional instructions provided for this exam.'}
+                        <div class="badges-row">
+                            <span class="badge-date"><i class="fa-regular fa-calendar"></i> ${safeDate}</span>
+                            <span class="badge-status ${isResc ? 'resc' : ''}">${statusText}</span>
                         </div>
-                        <div class="exam-footer">
-                            <div class="exam-time">
-                                <i class="fa-regular fa-clock"></i> Timing: <strong>${exam.timeText || 'TBA'}</strong>
-                            </div>
-                            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                                ${buttonsHTML}
-                            </div>
+                    </div>
+                    <div class="exam-desc-box">${safeDesc}</div>
+                    <div class="exam-footer">
+                        <div class="exam-time">
+                            <i class="fa-regular fa-clock"></i> Timing: <strong>${safeTime}</strong>
+                        </div>
+                        <div class="btn-group">
+                            ${hasFile ? `
+                                <button class="action-btn" onclick="viewExamByIndex(${idx})"><i class="fa-regular fa-eye"></i> View PDF</button>
+                                <button class="action-btn primary" onclick="downloadExamByIndex(${idx})"><i class="fa-solid fa-download"></i> Download</button>
+                            ` : ''}
                         </div>
                     </div>
                 `;
+                container.appendChild(card);
             });
 
-            document.getElementById('seeMoreExamsBtn').style.display = (filtered.length > visibleExamsCount) ? 'flex' : 'none';
-        }
-
-        function loadMoreExams() {
-            visibleExamsCount += 5;
-            renderExams();
-        }
-
-        // Timer Logic
-        let timerInterval;
-        function setupCountdown() {
-            clearInterval(timerInterval);
-            let upcomingExam = null;
-            const now = new Date().getTime();
-
-            for (let i = allExamsData.length - 1; i >= 0; i--) {
-                const exam = allExamsData[i];
-                if (exam.dateText && exam.dateText !== 'TBA') {
-                    const examDate = new Date(exam.dateText).getTime();
-                    if (examDate > now) { upcomingExam = { title: exam.title, time: examDate }; break; }
-                }
+            if (filteredExams.length > visibleExamsCount) {
+                seeMoreBtn.classList.remove('hidden');
+                seeMoreBtn.innerHTML = `<i class="fa-solid fa-chevron-down"></i> Load more (${filteredExams.length - visibleExamsCount} remaining)`;
+            } else {
+                seeMoreBtn.classList.add('hidden');
             }
+        }
 
-            if (!upcomingExam) {
-                document.getElementById('countdownTitle').innerText = "No Upcoming Exams";
-                document.getElementById('daysCount').innerText = "00";
-                document.getElementById('hoursCount').innerText = "00";
-                document.getElementById('minsCount').innerText = "00";
+        function setupCountdown() {
+            if (timerInterval) clearInterval(timerInterval);
+            const now = Date.now();
+
+            const futureExams = allExamsData
+                .map(exam => {
+                    if (!exam.dateText || exam.dateText === 'TBA') return null;
+                    const parts = String(exam.dateText).split('-');
+                    let dt = null;
+                    if (parts.length === 3) {
+                        dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 9, 0, 0);
+                    } else {
+                        dt = new Date(exam.dateText);
+                    }
+                    if (!dt || isNaN(dt.getTime()) || dt.getTime() <= now) return null;
+                    return { title: exam.title || 'Upcoming Exam', time: dt.getTime() };
+                })
+                .filter(Boolean)
+                .sort((a, b) => a.time - b.time);
+
+            if (futureExams.length === 0) {
+                document.getElementById('countdownTitle').textContent = 'No upcoming exams scheduled';
+                document.getElementById('daysCount').textContent = '00';
+                document.getElementById('hoursCount').textContent = '00';
+                document.getElementById('minsCount').textContent = '00';
                 return;
             }
 
-            document.getElementById('countdownTitle').innerText = upcomingExam.title;
+            const nearest = futureExams[0];
+            document.getElementById('countdownTitle').textContent = nearest.title;
 
-            timerInterval = setInterval(() => {
-                const dist = upcomingExam.time - new Date().getTime();
-                if (dist < 0) { clearInterval(timerInterval); return; }
-                
-                const d = Math.floor(dist / (1000 * 60 * 60 * 24));
-                const h = Math.floor((dist % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const m = Math.floor((dist % (1000 * 60 * 60)) / (1000 * 60));
-                
-                document.getElementById('daysCount').innerText = d < 10 ? '0'+d : d;
-                document.getElementById('hoursCount').innerText = h < 10 ? '0'+h : h;
-                document.getElementById('minsCount').innerText = m < 10 ? '0'+m : m;
-            }, 1000);
+            const updateDigits = () => {
+                const dist = nearest.time - Date.now();
+                if (dist <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('daysCount').textContent = '00';
+                    document.getElementById('hoursCount').textContent = '00';
+                    document.getElementById('minsCount').textContent = '00';
+                    return;
+                }
+                const d = Math.floor(dist / 86400000);
+                const h = Math.floor((dist % 86400000) / 3600000);
+                const m = Math.floor((dist % 3600000) / 60000);
+                document.getElementById('daysCount').textContent = String(d).padStart(2, '0');
+                document.getElementById('hoursCount').textContent = String(h).padStart(2, '0');
+                document.getElementById('minsCount').textContent = String(m).padStart(2, '0');
+            };
+
+            updateDigits();
+            timerInterval = setInterval(updateDigits, 30000);
         }
 
-        // Base64 Safe Handlers
-        function openSafePDF(base64Data) {
-            try {
-                const parts = base64Data.split(',');
-                const mime = parts[0].match(/:(.*?);/)[1];
-                const bstr = atob(parts[1]);
-                let n = bstr.length; const u8arr = new Uint8Array(n);
-                while (n--) { u8arr[n] = bstr.charCodeAt(n); }
-                const blob = new Blob([u8arr], { type: mime });
-                window.open(URL.createObjectURL(blob), '_blank');
-            } catch(e) { window.open(base64Data, '_blank'); }
+        // ================= SAFE BLOB VIEW & DOWNLOAD =================
+        function base64ToBlobInfo(dataUrl) {
+            const parts = dataUrl.split(',');
+            const mimeMatch = parts[0].match(/:(.*?);/);
+            const mime = mimeMatch ? mimeMatch[1] : 'application/pdf';
+            const ext = mime.includes('pdf') ? 'pdf' : (mime.split('/')[1] || 'file');
+            const binary = atob(parts[1]);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            return { blobUrl: URL.createObjectURL(new Blob([bytes], { type: mime })), ext };
         }
 
-        function downloadSafePDF(base64Data, fileName) {
+        function openSafeAttachment(url) {
+            if (!isSafeFileUrl(url)) return showToast('Invalid file link.', true);
+            const trimmed = url.trim();
+            if (/^https?:\/\//i.test(trimmed)) {
+                window.open(trimmed, '_blank', 'noopener,noreferrer');
+                return;
+            }
             try {
-                const parts = base64Data.split(',');
-                const mime = parts[0].match(/:(.*?);/)[1];
-                const bstr = atob(parts[1]);
-                let n = bstr.length; const u8arr = new Uint8Array(n);
-                while (n--) { u8arr[n] = bstr.charCodeAt(n); }
-                const blob = new Blob([u8arr], { type: mime });
+                const { blobUrl } = base64ToBlobInfo(trimmed);
+                window.open(blobUrl, '_blank', 'noopener,noreferrer');
+            } catch (e) {
+                showToast('Could not open file. Try downloading instead.', true);
+            }
+        }
+
+        function downloadSafeAttachment(url, title) {
+            if (!isSafeFileUrl(url)) return showToast('Invalid file link.', true);
+            const trimmed = url.trim();
+            const safeName = String(title || 'Document').replace(/[^a-zA-Z0-9_-]/g, '_');
+            if (/^https?:\/\//i.test(trimmed)) {
+                window.open(trimmed, '_blank', 'noopener,noreferrer');
+                return;
+            }
+            try {
+                const { blobUrl, ext } = base64ToBlobInfo(trimmed);
                 const a = document.createElement('a');
-                a.href = URL.createObjectURL(blob);
-                a.download = fileName;
-                document.body.appendChild(a); a.click(); document.body.removeChild(a);
-            } catch(e) { alert("Download failed."); }
+                a.href = blobUrl;
+                a.download = `${safeName}.${ext}`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            } catch (e) {
+                showToast('Download failed. Try viewing instead.', true);
+            }
         }
 
-        function filterCategories() {
-            const q = document.getElementById('categorySearchInput').value.toLowerCase();
-            renderCategories(allCategoriesData.filter(c => c.name.toLowerCase().includes(q)));
-        }
-        function filterSubjects() {
-            const q = document.getElementById('subjectSearchInput').value.toLowerCase();
-            renderSubjects(allSubjectsData.filter(s => s.name.toLowerCase().includes(q)));
-        }
-        function filterExams() {
-            visibleExamsCount = 5;
-            renderExams();
+        function viewExamByIndex(idx) {
+            const exam = filteredExams[idx];
+            if (exam) openSafeAttachment(exam.timetableUrl || exam.fileUrl || '');
         }
 
-        window.onload = initPortal;
+        function downloadExamByIndex(idx) {
+            const exam = filteredExams[idx];
+            if (exam) downloadSafeAttachment(exam.timetableUrl || exam.fileUrl || '', exam.title || 'Timetable');
+        }
     </script>
 </body>
 </html>
