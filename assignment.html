@@ -2,195 +2,275 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Assignments - SS KanhaiyaLal Agrawal</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="no-referrer">
+    <title>Assignments — SS KanhaiyaLal Agrawal</title>
+
+    <!-- Instant Theme Apply (No Flash) + Hide Until Firebase Auth Verifies + Clickjacking Block -->
+    <script>
+        (function () {
+            var saved = localStorage.getItem('sskl_theme');
+            if (saved === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+            document.documentElement.style.display = 'none';
+            if (window.top !== window.self) {
+                window.top.location = window.self.location;
+            }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
+        /* === WARM PAPER LIGHT THEME (DEFAULT — EYE-FRIENDLY, ZERO LAG) === */
+        :root {
+            --bg: #f3efe6;
+            --dot: rgba(110, 98, 82, 0.22);
+            --surface: #fbf9f4;
+            --surface-hover: #ffffff;
+            --surface-muted: #efeae0;
+            --input-bg: #f8f5ee;
+            --border: #dfd8ca;
+            --border-strong: #cbc2b0;
+            --text-main: #231f1b;
+            --text-muted: #61594f;
+            --text-subtle: #847b6f;
+            --accent: #274c77;
+            --accent-hover: #1e3b5c;
+            --accent-soft: #e6eef7;
+            --teal-bg: #e4f2ef;
+            --teal-fg: #1d6b5e;
+            --amber-bg: #f7efe0;
+            --amber-fg: #9a5b13;
+            --amber-border: #e7cf9e;
+            --danger-bg: #fee2e2;
+            --danger-fg: #b91c1c;
+            --danger-border: #fca5a5;
+        }
+
+        /* === MATTE DARK THEME === */
+        [data-theme="dark"] {
+            --bg: #121210;
+            --dot: rgba(255, 255, 255, 0.075);
+            --surface: #1b1a17;
+            --surface-hover: #22211d;
+            --surface-muted: #262420;
+            --input-bg: #161513;
+            --border: #2d2b26;
+            --border-strong: #403d36;
+            --text-main: #f1eee8;
+            --text-muted: #a69f95;
+            --text-subtle: #7a746b;
+            --accent: #7aa7dc;
+            --accent-hover: #90b8e6;
+            --accent-soft: rgba(122, 167, 220, 0.14);
+            --teal-bg: rgba(45, 212, 191, 0.14);
+            --teal-fg: #5eead4;
+            --amber-bg: rgba(251, 191, 36, 0.14);
+            --amber-fg: #fcd34d;
+            --amber-border: rgba(251, 191, 36, 0.3);
+            --danger-bg: rgba(248, 113, 113, 0.14);
+            --danger-fg: #fca5a5;
+            --danger-border: rgba(248, 113, 113, 0.3);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            background-color: #070d19;
-            color: #f8fafc;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            padding: 16px 12px;
-            position: relative;
+            background-color: var(--bg);
+            background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-main);
+            min-height: 100dvh;
+            line-height: 1.5;
+            padding: 26px 20px 44px;
+            -webkit-font-smoothing: antialiased;
+            overscroll-behavior-y: none;
+            user-select: none;
+            transition: background-color 0.18s ease, color 0.18s ease;
         }
 
-        body::before {
-            content: '';
+        input { user-select: auto; }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+
+        /* === TOP-RIGHT CORNER THEME TOGGLE === */
+        .theme-toggle {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 50% 0%, #1e293b 0%, #070d19 75%);
-            z-index: -1;
+            top: 12px;
+            right: 12px;
+            z-index: 900;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
         }
+        .theme-toggle:hover {
+            background: var(--surface-hover);
+            border-color: var(--accent);
+        }
+        .theme-toggle:active { transform: scale(0.93); }
 
         .container {
             width: 100%;
-            max-width: 800px;
-            animation: fadeInContainer 0.35s ease-out;
+            max-width: 840px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
         }
 
-        @keyframes fadeInContainer {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Top Bar */
-        .top-bar {
+        /* === HEADER === */
+        .page-header {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            background: rgba(30, 41, 59, 0.75);
-            padding: 12px 16px;
-            border-radius: 14px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-            margin-bottom: 16px;
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            backdrop-filter: blur(10px);
+            align-items: flex-end;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
         }
 
-        .brand {
+        .header-left {
             display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 16px;
-            font-weight: 700;
-            color: #38bdf8;
-            letter-spacing: 0.3px;
+            flex-direction: column;
+            gap: 4px;
         }
 
-        .brand i {
-            background: rgba(56, 189, 248, 0.15);
-            padding: 8px 10px;
-            border-radius: 9px;
-            color: #38bdf8;
-            font-size: 15px;
-            border: 1px solid rgba(56, 189, 248, 0.3);
-        }
-
-        .btn-dashboard {
-            background: rgba(56, 189, 248, 0.12);
-            color: #38bdf8;
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            text-decoration: none;
-            padding: 7px 13px;
-            border-radius: 9px;
-            font-size: 12.5px;
-            font-weight: 600;
-            display: flex;
+        .back-link {
+            display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: all 0.25s ease;
-            cursor: pointer;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 500;
+            width: fit-content;
+            transition: color 0.15s ease;
         }
+        .back-link:hover { color: var(--accent); }
 
-        .btn-dashboard:hover {
-            background: rgba(56, 189, 248, 0.25);
-            transform: translateY(-1px);
-        }
-
-        /* Info Badge Bar */
-        .student-info-bar {
-            background: rgba(15, 23, 42, 0.75);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            padding: 10px 14px;
-            font-size: 12px;
-            color: #94a3b8;
-            margin-bottom: 16px;
+        .page-heading {
             display: flex;
-            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .page-heading h1 {
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+        }
+        .count-badge {
+            font-size: 12.5px;
+            color: var(--text-subtle);
+            font-weight: 500;
+        }
+
+        .profile-chip {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            display: inline-flex;
             align-items: center;
-            backdrop-filter: blur(8px);
+            gap: 7px;
         }
+        .profile-chip i { color: var(--teal-fg); font-size: 12px; }
+        .profile-chip b { color: var(--text-main); font-weight: 600; }
 
-        .student-info-bar b {
-            color: #38bdf8;
-            font-weight: 600;
-        }
-
-        /* Search Bar */
-        .controls-card {
-            background: rgba(30, 41, 59, 0.65);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 14px;
-            padding: 12px;
-            margin-bottom: 16px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-            backdrop-filter: blur(8px);
+        /* === SEARCH & SUBJECT TABS === */
+        .toolbar {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
 
         .search-box {
             position: relative;
+            width: 100%;
         }
-
         .search-box i {
             position: absolute;
             left: 14px;
             top: 50%;
             transform: translateY(-50%);
-            color: #64748b;
+            color: var(--text-subtle);
             font-size: 13px;
+            pointer-events: none;
         }
-
         .search-box input {
             width: 100%;
-            background: #0f172a;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: #f8fafc;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
             padding: 10px 14px 10px 38px;
-            border-radius: 10px;
-            font-size: 12.5px;
+            border-radius: 9px;
+            font-size: 13.5px;
             outline: none;
-            transition: all 0.25s ease;
+            transition: border-color 0.15s ease;
         }
+        .search-box input::placeholder { color: var(--text-subtle); }
+        .search-box input:focus { border-color: var(--accent); }
 
-        .search-box input:focus {
-            border-color: #38bdf8;
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+        .subject-tabs {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 2px;
         }
-
-        /* Empty State */
-        .empty-state {
-            text-align: center;
-            padding: 45px 20px;
-            background: rgba(30, 41, 59, 0.4);
-            border: 1px dashed rgba(255, 255, 255, 0.15);
-            border-radius: 14px;
-        }
-
-        .empty-state i {
-            font-size: 38px;
-            color: #38bdf8;
-            margin-bottom: 12px;
-            opacity: 0.85;
-        }
-
-        .empty-state h3 {
-            font-size: 15px;
-            font-weight: 600;
-            margin-bottom: 5px;
-        }
-
-        .empty-state p {
+        .sub-tab {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 6px 12px;
+            border-radius: 7px;
             font-size: 12px;
-            color: #94a3b8;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s ease;
         }
+        .sub-tab:hover {
+            color: var(--text-main);
+            border-color: var(--border-strong);
+        }
+        .sub-tab.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+            font-weight: 600;
+        }
+        [data-theme="dark"] .sub-tab.active { color: #121210; }
 
-        /* Assignment Cards List */
+        /* === ASSIGNMENT CARDS === */
         .list-container {
             display: flex;
             flex-direction: column;
@@ -198,343 +278,570 @@
         }
 
         .card {
-            background: rgba(30, 41, 59, 0.65);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 14px;
-            padding: 16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 18px;
             cursor: pointer;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            backdrop-filter: blur(8px);
-            animation: cardEntrance 0.3s ease-out;
+            transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
         }
-
-        @keyframes cardEntrance {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
         .card:hover {
-            transform: translateY(-2px);
-            border-color: rgba(56, 189, 248, 0.4);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+            background: var(--surface-hover);
+            border-color: var(--border-strong);
+            transform: translateY(-1px);
         }
+        .card:active { transform: translateY(0); }
 
         .card-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
+            gap: 12px;
             margin-bottom: 10px;
-            gap: 8px;
         }
 
         .card-title-group {
             display: flex;
-            align-items: center;
-            gap: 10px;
+            align-items: flex-start;
+            gap: 12px;
+            min-width: 0;
+            flex: 1;
         }
 
         .card-icon {
-            width: 36px;
-            height: 36px;
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid rgba(56, 189, 248, 0.25);
+            width: 38px;
+            height: 38px;
+            background: var(--teal-bg);
+            color: var(--teal-fg);
             border-radius: 9px;
             display: flex;
             justify-content: center;
             align-items: center;
             font-size: 15px;
-            color: #38bdf8;
             flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .card-title-wrap { min-width: 0; }
+        .pills-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
         }
 
         .sub-pill {
-            font-size: 10px;
-            font-weight: 700;
-            color: #38bdf8;
-            background: rgba(56, 189, 248, 0.15);
-            border: 1px solid rgba(56, 189, 248, 0.3);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--teal-fg);
+            background: var(--teal-bg);
+            padding: 2px 8px;
+            border-radius: 5px;
+            letter-spacing: 0.01em;
+        }
+
+        .attach-pill {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--accent);
+            background: var(--accent-soft);
             padding: 2px 7px;
             border-radius: 5px;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
         }
 
         .card-title {
-            font-size: 14px;
+            font-size: 15px;
             font-weight: 600;
-            color: #f8fafc;
-            margin-top: 3px;
-            line-height: 1.3;
+            color: var(--text-main);
+            line-height: 1.35;
         }
 
-        .card-date {
-            background: rgba(234, 179, 8, 0.15);
-            border: 1px solid rgba(234, 179, 8, 0.3);
-            padding: 4px 8px;
-            border-radius: 7px;
-            font-size: 11px;
-            color: #fbbf24;
+        .due-badge {
+            background: var(--amber-bg);
+            border: 1px solid var(--amber-border);
+            color: var(--amber-fg);
+            padding: 4px 9px;
+            border-radius: 6px;
+            font-size: 11.5px;
             font-weight: 600;
             white-space: nowrap;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 5px;
+            flex-shrink: 0;
+            font-variant-numeric: tabular-nums;
+        }
+        .due-badge.overdue {
+            background: var(--danger-bg);
+            border-color: var(--danger-border);
+            color: var(--danger-fg);
+        }
+        .due-badge.neutral {
+            background: var(--surface-muted);
+            border-color: var(--border);
+            color: var(--text-muted);
         }
 
         .card-preview {
-            font-size: 12.5px;
-            color: #cbd5e1;
-            line-height: 1.5;
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.55;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
             margin-bottom: 12px;
-            padding-left: 2px;
         }
 
         .card-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            gap: 10px;
+            border-top: 1px solid var(--border);
             padding-top: 10px;
-            font-size: 11.5px;
-            color: #94a3b8;
+            font-size: 12px;
+            color: var(--text-subtle);
+            flex-wrap: wrap;
         }
 
         .publisher-info {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 6px;
         }
 
-        .publisher-info i {
-            color: #38bdf8;
-        }
-
         .read-more {
-            color: #38bdf8;
+            color: var(--accent);
             font-weight: 600;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 4px;
-            font-size: 11.5px;
+            gap: 5px;
         }
 
-        /* Modal Overlay */
+        .empty-state {
+            text-align: center;
+            padding: 46px 20px;
+            background: var(--surface);
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+            color: var(--text-muted);
+        }
+        .empty-state i {
+            font-size: 26px;
+            color: var(--text-subtle);
+            margin-bottom: 10px;
+            display: block;
+        }
+        .empty-state h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+        .empty-state p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .load-more-wrap {
+            text-align: center;
+            margin-top: 6px;
+        }
+        .btn-load-more {
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            color: var(--text-main);
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: background-color 0.15s ease;
+        }
+        .btn-load-more:hover { background: var(--surface-hover); }
+
+        /* === DETAIL MODAL (ZERO BLUR, CRISP) === */
         .modal-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(7, 13, 25, 0.85);
-            backdrop-filter: blur(8px);
+            inset: 0;
+            background: rgba(0, 0, 0, 0.58);
             display: none;
             justify-content: center;
             align-items: center;
             z-index: 1000;
-            padding: 14px;
-            animation: modalFadeIn 0.25s ease-out;
+            padding: 16px;
         }
-
-        @keyframes modalFadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
+        .modal-overlay.open { display: flex; }
 
         .modal-content {
-            background: #0f172a;
-            border: 1px solid rgba(56, 189, 248, 0.35);
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
             width: 100%;
-            max-width: 520px;
-            border-radius: 16px;
+            max-width: 540px;
+            border-radius: 13px;
             overflow: hidden;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
-            position: relative;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
         }
 
         .modal-header {
             padding: 16px 18px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid var(--border);
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            background: rgba(30, 41, 59, 0.5);
+            gap: 12px;
         }
-
         .modal-title-area h2 {
             font-size: 16px;
-            color: #f8fafc;
-            margin-bottom: 4px;
-            font-weight: 700;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.35;
+            margin-bottom: 6px;
         }
-
         .modal-meta-area {
             display: flex;
-            gap: 12px;
-            font-size: 11.5px;
-            color: #94a3b8;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 12px;
+            color: var(--text-muted);
         }
 
         .close-btn {
-            background: rgba(15, 23, 42, 0.9);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: #cbd5e1;
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            width: 30px;
+            height: 30px;
+            border-radius: 7px;
             display: flex;
             justify-content: center;
             align-items: center;
             cursor: pointer;
-            transition: all 0.2s ease;
+            flex-shrink: 0;
         }
-
         .close-btn:hover {
-            background: #ef4444;
-            color: white;
-            border-color: #ef4444;
+            background: var(--surface-muted);
+            color: var(--text-main);
         }
 
         .modal-body {
             padding: 18px;
-            font-size: 13px;
-            color: #e2e8f0;
-            line-height: 1.6;
-            max-height: 55vh;
+            font-size: 13.5px;
+            color: var(--text-main);
+            line-height: 1.65;
+            max-height: 58vh;
             overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
         }
-        
-        .modal-body::-webkit-scrollbar { width: 4px; }
-        .modal-body::-webkit-scrollbar-track { background: #0f172a; }
-        .modal-body::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
 
         .modal-footer {
-            padding: 14px 18px;
-            background: rgba(15, 23, 42, 0.95);
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 13px 18px;
+            border-top: 1px solid var(--border);
             display: flex;
             justify-content: flex-end;
-            gap: 8px;
+            gap: 10px;
+        }
+
+        .btn-close-footer {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .btn-close-footer:hover {
+            background: var(--surface-muted);
+            color: var(--text-main);
         }
 
         .btn-action {
-            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            background: var(--accent);
             color: #ffffff;
-            border: 1px solid rgba(56, 189, 248, 0.4);
+            border: none;
             padding: 8px 16px;
-            border-radius: 9px;
-            font-size: 12px;
+            border-radius: 8px;
+            font-size: 12.5px;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            transition: all 0.25s ease;
+            gap: 7px;
+            transition: background-color 0.15s ease;
         }
+        .btn-action:hover { background: var(--accent-hover); }
+        [data-theme="dark"] .btn-action { color: #121210; }
 
-        .btn-action:hover {
-            background: #0284c7;
-            transform: translateY(-1px);
+        .hidden { display: none !important; }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 960px) {
+            body { padding-top: 56px; }
         }
 
         @media (max-width: 600px) {
+            body {
+                padding: 54px 12px 32px;
+                background-size: 18px 18px;
+            }
+            .page-header { align-items: flex-start; }
+            .page-heading h1 { font-size: 18.5px; }
+            .profile-chip { width: 100%; justify-content: flex-start; }
+            .card { padding: 14px; }
             .card-header {
                 flex-direction: column;
-                gap: 8px;
                 align-items: flex-start;
+                gap: 8px;
             }
-            .brand { font-size: 14.5px; }
-            .btn-dashboard { font-size: 11.5px; padding: 6px 10px; }
+            .modal-footer { flex-direction: column-reverse; }
+            .modal-footer button { width: 100%; justify-content: center; }
         }
     </style>
 </head>
 <body>
 
+    <!-- Small Top-Right Corner Moon / Sun Button -->
+    <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" title="Switch light or dark theme" aria-label="Toggle theme">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+    </button>
+
     <div class="container">
-        <!-- Top Bar -->
-        <div class="top-bar">
-            <div class="brand">
-                <i class="fa-solid fa-book-open"></i>
-                <span>Assignments</span>
+
+        <!-- Header -->
+        <header class="page-header">
+            <div class="header-left">
+                <a href="database.html" class="back-link">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+                </a>
+                <div class="page-heading">
+                    <h1>Assignments</h1>
+                    <span class="count-badge" id="stCountText">Loading...</span>
+                </div>
             </div>
-            <a href="database.html" class="btn-dashboard">
-                <i class="fa-solid fa-house"></i> Dashboard
-            </a>
-        </div>
+            <div class="profile-chip" id="stInfoText">
+                <i class="fa-solid fa-circle-notch fa-spin"></i> Syncing profile...
+            </div>
+        </header>
 
-        <!-- Student Profile Status Pill -->
-        <div class="student-info-bar">
-            <span id="stInfoText"><i class="fa-solid fa-spinner fa-spin"></i> Detecting Profile...</span>
-            <span id="stCountText"><b>0</b> Assignments</span>
-        </div>
-
-        <!-- Search Box -->
-        <div class="controls-card">
+        <!-- Search & Subject Filter Tabs -->
+        <section class="toolbar">
             <div class="search-box">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="searchInput" placeholder="Search assignments by title, subject or teacher..." onkeyup="handleSearch()">
+                <input type="text" id="searchInput" placeholder="Search by title, subject, instructions or teacher..." oninput="handleSearch()">
             </div>
-        </div>
+            <div class="subject-tabs hidden" id="subjectTabs"></div>
+        </section>
 
-        <!-- Assignments Container -->
-        <div class="list-container" id="assignmentsContainer">
+        <!-- Assignments List -->
+        <main class="list-container" id="assignmentsContainer">
             <div class="empty-state">
-                <i class="fa-solid fa-spinner fa-spin"></i>
-                <h3>Loading Assignments...</h3>
-                <p>Fetching your classroom updates.</p>
+                <i class="fa-solid fa-circle-notch fa-spin"></i>
+                <h3>Loading assignments...</h3>
+                <p>Fetching updates for your class.</p>
             </div>
-        </div>
+        </main>
 
-        <!-- See More Button -->
-        <div style="text-align: center; margin: 20px 0;">
-            <button id="seeMoreAssignmentsBtn" onclick="loadMoreAssignments()" style="display: none; padding: 10px 22px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #38bdf8; border-radius: 25px; font-weight: 600; cursor: pointer; transition: 0.25s; font-size: 12.5px;">
-                <i class="fa-solid fa-chevron-down"></i> See More Assignments
+        <!-- Load More -->
+        <div class="load-more-wrap">
+            <button id="seeMoreAssignmentsBtn" class="btn-load-more hidden" onclick="loadMoreAssignments()">
+                <i class="fa-solid fa-chevron-down"></i> Load more
             </button>
         </div>
+
     </div>
 
-    <!-- Modal Overlay -->
-    <div class="modal-overlay" id="assignmentModal">
-        <div class="modal-content">
+    <!-- Detail Modal -->
+    <div class="modal-overlay" id="assignmentModal" onclick="handleModalBackdrop(event)">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
             <div class="modal-header">
                 <div class="modal-title-area">
                     <h2 id="modalTitle">Assignment Title</h2>
-                    <div class="modal-meta-area">
-                        <span><i class="fa-solid fa-calendar"></i> Due: <span id="modalDate">Date</span></span>
-                    </div>
+                    <div class="modal-meta-area" id="modalMeta"></div>
                 </div>
-                <button class="close-btn" onclick="closeModal()">
+                <button class="close-btn" onclick="closeModal()" aria-label="Close">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <div class="modal-body" id="modalContent">
-                Instructions and details will appear here...
-            </div>
+            <div class="modal-body" id="modalContent"></div>
             <div class="modal-footer">
-                <button class="btn-action" id="btnDownload" onclick="downloadAttachment()">
+                <button class="btn-close-footer" onclick="closeModal()">Close</button>
+                <button class="btn-action" id="btnDownload" onclick="openCurrentAttachment()" style="display:none;">
                     <i class="fa-solid fa-paperclip"></i> Open Attachment
                 </button>
             </div>
         </div>
     </div>
 
+    <!-- Firebase SDKs (Auth included for strict Firestore Rules) -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
     <script>
-        const rawUser = localStorage.getItem('loggedInUser') || localStorage.getItem('username') || '';
-        const rawEmail = localStorage.getItem('user_email') || localStorage.getItem('loggedInEmail') || localStorage.getItem('userEmail') || '';
-
-        const loggedInUser = rawUser.trim().toLowerCase();
-        const userEmail = rawEmail.trim().toLowerCase();
-
-        if (!loggedInUser && !userEmail) {
-            window.location.href = 'index.html';
+        // ================= THEME TOGGLE =================
+        function syncThemeIcon() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const icon = document.getElementById('themeIcon');
+            if (icon) icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
         }
 
+        function toggleTheme() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('sskl_theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('sskl_theme', 'dark');
+            }
+            syncThemeIcon();
+        }
+        syncThemeIcon();
+
+        // ================= ANTI-INSPECT & SHORTCUT PROTECTION =================
+        (function enableAntiInspect() {
+            document.addEventListener('contextmenu', e => e.preventDefault());
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeModal();
+                const key = (e.key || '').toUpperCase();
+                if (
+                    e.keyCode === 123 || key === 'F12' ||
+                    ((e.ctrlKey || e.metaKey) && e.shiftKey && ['I', 'J', 'C', 'K'].includes(key)) ||
+                    ((e.ctrlKey || e.metaKey) && ['U', 'S', 'P'].includes(key)) ||
+                    (e.metaKey && e.altKey && ['I', 'J', 'C', 'U'].includes(key))
+                ) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }
+            }, true);
+        })();
+
+        // Back-button cache bypass blocker
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted) window.location.reload();
+        });
+
+        // ================= SANITIZERS & CLASS/SECTION NORMALIZERS =================
+        function escapeHTML(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function isSafeAttachmentUrl(url) {
+            if (!url) return false;
+            const trimmed = String(url).trim();
+            return /^https?:\/\//i.test(trimmed) ||
+                   /^data:(application\/pdf|image\/(png|jpeg|jpg|webp));base64,/i.test(trimmed);
+        }
+
+        function normalizeClass(raw) {
+            const val = String(raw || '').trim();
+            if (!val) return '';
+            const lower = val.toLowerCase();
+            if (lower === 'all' || lower === 'all classes' || lower === 'global') return 'ALL';
+            if (lower.includes('nursery')) return 'Nursery';
+            if (lower.includes('lkg')) return 'LKG';
+            if (lower.includes('ukg')) return 'UKG';
+            const match = lower.match(/\b(1[0-2]|[1-9])\b/) || lower.match(/(\d+)/);
+            return match ? match[1] : val;
+        }
+
+        function normalizeSection(raw) {
+            const val = String(raw || '').toUpperCase().trim();
+            if (!val || val === 'ALL' || val === 'ALL SECTIONS') return 'ALL';
+            const match = val.match(/\b([A-D])\b/);
+            return match ? match[1] : val;
+        }
+
+        function matchStreams(asStream, stuStream, stuClass) {
+            // Stream filter only applies to Class 11 & 12
+            if (stuClass !== '11' && stuClass !== '12') return true;
+            const a = String(asStream || 'ALL').toUpperCase().trim();
+            const s = String(stuStream || 'GENERAL').toUpperCase().trim();
+            if (!a || a === 'ALL' || a === 'ALL STREAMS' || a === 'GENERAL') return true;
+            if (!s || s === 'ALL' || s === 'GENERAL') return true;
+            if (a === s) return true;
+            if ((a === 'PCM' || a === 'PCB') && s.includes('SCIENCE')) return true;
+            if ((s === 'PCM' || s === 'PCB') && a.includes('SCIENCE')) return true;
+            return a.includes(s) || s.includes(a);
+        }
+
+        function mergeNonEmpty(base, incoming) {
+            const out = { ...base };
+            if (!incoming) return out;
+            for (const [k, v] of Object.entries(incoming)) {
+                if (v !== undefined && v !== null && String(v).trim() !== '') {
+                    out[k] = v;
+                }
+            }
+            return out;
+        }
+
+        function getDueInfo(dateStr) {
+            if (!dateStr || dateStr === 'N/A') {
+                return { text: 'No due date', cls: 'neutral' };
+            }
+            const parts = String(dateStr).split('-');
+            let dueDateObj = null;
+            if (parts.length === 3) {
+                dueDateObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            } else {
+                dueDateObj = new Date(dateStr);
+            }
+            if (!dueDateObj || isNaN(dueDateObj.getTime())) {
+                return { text: 'Due: ' + String(dateStr), cls: '' };
+            }
+            const formatted = dueDateObj.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+            const now = new Date();
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const diffDays = Math.round((dueDateObj - today) / 86400000);
+
+            if (diffDays < 0) return { text: `Overdue · ${formatted}`, cls: 'overdue' };
+            if (diffDays === 0) return { text: `Due Today`, cls: '' };
+            return { text: `Due ${formatted}`, cls: '' };
+        }
+
+        function clearSessionKeepingTheme() {
+            const theme = localStorage.getItem('sskl_theme');
+            localStorage.clear();
+            sessionStorage.clear();
+            if (theme) localStorage.setItem('sskl_theme', theme);
+        }
+
+        function showToast(msg, isError = false) {
+            const old = document.getElementById('app-toast');
+            if (old) old.remove();
+            const el = document.createElement('div');
+            el.id = 'app-toast';
+            el.textContent = msg;
+            const bg = isError ? '#b91c1c' : '#231f1b';
+            el.style.cssText = `position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:${bg}; color:#fbf9f4; padding:10px 18px; border-radius:8px; font-size:13px; font-weight:500; z-index:9999; box-shadow:0 8px 20px rgba(0,0,0,0.3); max-width:92%; text-align:center;`;
+            document.body.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => el.remove(), 250);
+            }, 2600);
+        }
+
+        // ================= FIREBASE INIT & STRICT AUTH GUARD =================
         const firebaseConfig = {
             apiKey: "AIzaSyA1mrLB5XX6KgDTHyEDEoOhujQWcXHsbn4",
             authDomain: "ss-kanhaiyalal-agrawal.firebaseapp.com",
@@ -544,109 +851,123 @@
             appId: "1:776171239833:web:39eea44420db97384b3b08",
             measurementId: "G-TQKTRTKBEJ"
         };
-        
-        if (!firebase.apps.length) {
-            firebase.initializeApp(firebaseConfig);
-        }
+
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
         const db = firebase.firestore();
 
-        let studentProfile = {
-            class: "11",
-            section: "B",
-            stream: "PCM"
-        };
+        let studentProfile = { class: '', section: '', stream: 'General' };
+        let isStaffPreview = false;
 
         let allMatchedAssignments = [];
-        let displayedAssignments = [];
-        let searchQuery = "";
-        let currentAttachmentUrl = "";
-        let visibleCount = 5;
+        let activeSubject = 'ALL';
+        let searchQuery = '';
+        let visibleCount = 10;
+        let currentModalItem = null;
+        let unsubscribeAssignments = null;
 
-        const container = document.getElementById('assignmentsContainer');
-
-        function cleanClassNum(val) {
-            if (!val) return '11';
-            const m = String(val).match(/\d+/);
-            return m ? m[0] : String(val).trim();
-        }
-
-        function cleanSecName(val) {
-            if (!val) return 'B';
-            const raw = String(val).toUpperCase().trim();
-            const m = raw.match(/\b([A-D])\b/);
-            return m ? m[1] : (raw === 'ALL' ? 'ALL' : 'B');
-        }
-
-        function matchStreams(asStream, stuStream) {
-            const a = (asStream || 'GENERAL').toUpperCase().trim();
-            const s = (stuStream || 'PCM').toUpperCase().trim();
-
-            if (a === 'ALL' || a === 'GENERAL' || s === 'ALL' || s === 'GENERAL') return true;
-            if (a === s) return true;
-            if ((a === 'PCM' || a === 'PCB') && s.includes('SCIENCE')) return true;
-            if ((s === 'PCM' || s === 'PCB') && a.includes('SCIENCE')) return true;
-            return a.includes(s) || s.includes(a);
-        }
-
-        async function initAssignmentPortal() {
-            await fetchStudentProfile();
-            listenAssignmentsLive();
-        }
-async function fetchStudentProfile() {
-            try {
-                let found = false;
-                const usersSnap = await db.collection('users').get();
-                usersSnap.forEach(doc => {
-                    const data = doc.data();
-                    const dEmail = (data.email || '').toLowerCase().trim();
-                    const dName = (data.username || data.name || data.fullName || '').toLowerCase().trim();
-
-                    if ((userEmail && (dEmail === userEmail || doc.id.toLowerCase() === userEmail)) || 
-                        (loggedInUser && dName === loggedInUser)) {
-                        studentProfile.class = cleanClassNum(data.studentClass || data.class || data.className || '11');
-                        studentProfile.section = cleanSecName(data.section || data.sec || data.studentClass || 'B');
-                        studentProfile.stream = (data.stream || data.curriculum || data.subject || 'PCM').toUpperCase();
-                        found = true;
-                    }
-                });
-
-                if (!found) {
-                    const stuSnap = await db.collection('students').where('name', '==', rawUser).get();
-                    if (!stuSnap.empty) {
-                        const d = stuSnap.docs[0].data();
-                        studentProfile.class = cleanClassNum(d.class || d.classSection || '11');
-                        studentProfile.section = cleanSecName(d.section || d.sec || 'B');
-                        studentProfile.stream = (d.stream || 'PCM').toUpperCase();
-                    }
-                }
-            } catch (err) {
-                console.warn("Using default profile fallback:", err);
+        auth.onAuthStateChanged(async (user) => {
+            if (!user) {
+                clearSessionKeepingTheme();
+                window.location.replace('index.html');
+                return;
             }
 
-            document.getElementById('stInfoText').innerHTML = `<i class="fa-solid fa-circle-check" style="color:#38bdf8"></i> Class <b>${studentProfile.class}th (Sec ${studentProfile.section})</b> • ${studentProfile.stream}`;
-        }
-
-        function listenAssignmentsLive() {
-            db.collection("assignments").onSnapshot((snapshot) => {
-                allMatchedAssignments = [];
-
-                if (snapshot.empty) {
-                    renderList();
+            try {
+                const userDoc = await db.collection('users').doc(user.uid).get();
+                if (!userDoc.exists) {
+                    await auth.signOut();
+                    clearSessionKeepingTheme();
+                    window.location.replace('index.html');
                     return;
                 }
 
+                const userData = userDoc.data() || {};
+                const role = String(userData.role || 'student').toLowerCase();
+                isStaffPreview = (role === 'admin' || role === 'teacher');
+
+                if (!isStaffPreview && !user.emailVerified) {
+                    await auth.signOut();
+                    clearSessionKeepingTheme();
+                    window.location.replace('index.html');
+                    return;
+                }
+
+                // Merge student record securely from `users/{uid}` and `students`
+                let merged = { ...userData };
+                const emailLower = String(user.email || userData.email || '').toLowerCase().trim();
+
+                const [stuByUid, stuByEmail] = await Promise.all([
+                    db.collection('students').doc(user.uid).get().catch(() => null),
+                    emailLower ? db.collection('students').where('email', '==', emailLower).limit(1).get().catch(() => null) : Promise.resolve(null)
+                ]);
+
+                if (stuByUid && stuByUid.exists) {
+                    merged = mergeNonEmpty(merged, stuByUid.data());
+                } else if (stuByEmail && !stuByEmail.empty) {
+                    merged = mergeNonEmpty(merged, stuByEmail.docs[0].data());
+                }
+
+                studentProfile.class = normalizeClass(merged.studentClass || merged.class || merged.className || '');
+                studentProfile.section = normalizeSection(merged.section || merged.sec || '');
+                studentProfile.stream = String(merged.stream || merged.curriculum || 'General').trim();
+
+                updateProfileChip();
+                document.documentElement.style.display = 'block';
+                listenAssignmentsLive();
+            } catch (err) {
+                window.location.replace('index.html');
+            }
+        });
+
+        function updateProfileChip() {
+            const infoEl = document.getElementById('stInfoText');
+            if (isStaffPreview && !studentProfile.class) {
+                infoEl.innerHTML = `<i class="fa-solid fa-eye"></i> Preview Mode · <b>All Classes</b>`;
+                return;
+            }
+            if (studentProfile.class) {
+                const secTxt = studentProfile.section && studentProfile.section !== 'ALL' ? ` · Sec ${escapeHTML(studentProfile.section)}` : '';
+                const stmTxt = (studentProfile.class === '11' || studentProfile.class === '12') && studentProfile.stream && studentProfile.stream !== 'General' && studentProfile.stream !== 'All'
+                    ? ` · ${escapeHTML(studentProfile.stream)}` : '';
+                infoEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> <b>Class ${escapeHTML(studentProfile.class)}${secTxt}</b>${stmTxt}`;
+            } else {
+                infoEl.innerHTML = `<i class="fa-solid fa-circle-info"></i> Class not assigned · Showing general tasks`;
+            }
+        }
+
+        // ================= FIXED LIVE ASSIGNMENT LISTENER =================
+        function listenAssignmentsLive() {
+            if (unsubscribeAssignments) unsubscribeAssignments();
+
+            unsubscribeAssignments = db.collection('assignments').onSnapshot((snapshot) => {
+                allMatchedAssignments = [];
+
                 snapshot.forEach(doc => {
-                    const d = doc.data();
+                    const d = doc.data() || {};
 
-                    const asClass = cleanClassNum(d.classNum || d.class);
-                    const myClass = cleanClassNum(studentProfile.class);
+                    const asClass = normalizeClass(d.classNum || d.class || d.targetClass || 'All');
+                    const myClass = studentProfile.class;
 
-                    const asSec = cleanSecName(d.section || d.sec);
-                    const mySec = cleanSecName(studentProfile.section);
+                    const asSec = normalizeSection(d.section || d.sec || d.targetSection || 'All');
+                    const mySec = studentProfile.section;
 
-                    const isClassMatch = (!asClass || asClass === 'ALL' || asClass === myClass);
-                    const isSecMatch = (!asSec || asSec === 'ALL' || mySec === 'ALL' || asSec === mySec);
-                    const isStreamMatch = matchStreams(d.stream, studentProfile.stream);
+                    let isClassMatch = false;
+                    if (isStaffPreview && !myClass) {
+                        isClassMatch = true;
+                    } else if (!asClass || asClass === 'ALL') {
+                        isClassMatch = true;
+                    } else if (myClass && asClass.toLowerCase() === myClass.toLowerCase()) {
+                        isClassMatch = true;
+                    }
+
+                    const isSecMatch = (isStaffPreview && !myClass)
+                        || !asSec || asSec === 'ALL'
+                        || !mySec || mySec === 'ALL'
+                        || asSec === mySec;
+
+                    const isStreamMatch = (isStaffPreview && !myClass)
+                        || matchStreams(d.stream || d.targetStream, studentProfile.stream, myClass);
 
                     if (isClassMatch && isSecMatch && isStreamMatch) {
                         allMatchedAssignments.push({
@@ -655,89 +976,142 @@ async function fetchStudentProfile() {
                             subject: d.subject || 'General',
                             description: d.description || d.instructions || d.desc || d.content || 'No extra instructions provided.',
                             dueDate: d.dueDate || d.date || 'N/A',
-                            teacherName: d.teacherName || d.teacher || 'Teacher',
+                            teacherName: d.teacherName || d.teacher || 'Faculty',
                             link: d.link || d.attachmentUrl || d.fileUrl || '',
-                            createdAt: d.createdAt
+                            targetClass: asClass === 'ALL' ? 'All Classes' : `Class ${asClass}`,
+                            createdAt: d.createdAt || d.timestamp || null
                         });
                     }
                 });
 
-                // Safe Sorting by creation date
+                // Sort newest first safely
                 allMatchedAssignments.sort((a, b) => {
-                    let timeA = a.createdAt ? (a.createdAt.seconds ? a.createdAt.seconds * 1000 : new Date(a.createdAt).getTime()) : 0;
-                    let timeB = b.createdAt ? (b.createdAt.seconds ? b.createdAt.seconds * 1000 : new Date(b.createdAt).getTime()) : 0;
-                    return timeB - timeA;
+                    const tA = a.createdAt ? (a.createdAt.seconds ? a.createdAt.seconds * 1000 : new Date(a.createdAt).getTime()) : 0;
+                    const tB = b.createdAt ? (b.createdAt.seconds ? b.createdAt.seconds * 1000 : new Date(b.createdAt).getTime()) : 0;
+                    return tB - tA;
                 });
 
-                document.getElementById('stCountText').innerHTML = `<b>${allMatchedAssignments.length}</b> Assignments`;
-                applyPaginationAndRender();
-            }, (error) => {
-                console.error("Firestore read error:", error);
+                buildSubjectTabs();
                 renderList();
+            }, () => {
+                document.getElementById('assignmentsContainer').innerHTML = `
+                    <div class="empty-state">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <h3>Could not load assignments</h3>
+                        <p>Check your internet connection and try refreshing.</p>
+                    </div>
+                `;
             });
         }
 
-        function applyPaginationAndRender() {
-            displayedAssignments = allMatchedAssignments.slice(0, visibleCount);
-            renderList();
-            updateSeeMoreButton();
-        }
+        // ================= DYNAMIC SUBJECT FILTER TABS =================
+        function buildSubjectTabs() {
+            const tabsEl = document.getElementById('subjectTabs');
+            const subjectsMap = new Map();
 
-        function loadMoreAssignments() {
-            visibleCount += 5;
-            applyPaginationAndRender();
-        }
+            allMatchedAssignments.forEach(item => {
+                const key = String(item.subject || 'General').trim().toLowerCase();
+                if (!subjectsMap.has(key)) {
+                    subjectsMap.set(key, String(item.subject || 'General').trim());
+                }
+            });
 
-        function updateSeeMoreButton() {
-            const btn = document.getElementById('seeMoreAssignmentsBtn');
-            if (!btn) return;
-
-            if (allMatchedAssignments.length > visibleCount && searchQuery === '') {
-                btn.style.display = 'inline-block';
-                btn.innerHTML = `<i class="fa-solid fa-chevron-down"></i> See More (${allMatchedAssignments.length - visibleCount} remaining)`;
-            } else {
-                btn.style.display = 'none';
+            if (subjectsMap.size <= 1) {
+                tabsEl.classList.add('hidden');
+                activeSubject = 'ALL';
+                return;
             }
+
+            if (activeSubject !== 'ALL' && !subjectsMap.has(activeSubject)) {
+                activeSubject = 'ALL';
+            }
+
+            tabsEl.innerHTML = '';
+            tabsEl.classList.remove('hidden');
+
+            const allBtn = document.createElement('button');
+            allBtn.className = `sub-tab ${activeSubject === 'ALL' ? 'active' : ''}`;
+            allBtn.textContent = `All (${allMatchedAssignments.length})`;
+            allBtn.onclick = () => selectSubject('ALL');
+            tabsEl.appendChild(allBtn);
+
+            subjectsMap.forEach((label, key) => {
+                const btn = document.createElement('button');
+                btn.className = `sub-tab ${activeSubject === key ? 'active' : ''}`;
+                btn.textContent = label;
+                btn.onclick = () => selectSubject(key);
+                tabsEl.appendChild(btn);
+            });
+        }
+
+        function selectSubject(subKey) {
+            activeSubject = subKey;
+            visibleCount = 10;
+            buildSubjectTabs();
+            renderList();
         }
 
         function handleSearch() {
             searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+            visibleCount = 10;
             renderList();
-            updateSeeMoreButton();
         }
 
+        function loadMoreAssignments() {
+            visibleCount += 10;
+            renderList();
+        }
+
+        // ================= XSS-SAFE LIST RENDERING =================
         function renderList() {
-            container.innerHTML = "";
+            const container = document.getElementById('assignmentsContainer');
+            const countEl = document.getElementById('stCountText');
+            const seeMoreBtn = document.getElementById('seeMoreAssignmentsBtn');
 
-            let source = (searchQuery === '') ? displayedAssignments : allMatchedAssignments;
-
-            let filtered = source.filter(item => {
-                let textToSearch = `${item.title} ${item.subject} ${item.description} ${item.teacherName}`.toLowerCase();
-                return textToSearch.includes(searchQuery);
+            const filtered = allMatchedAssignments.filter(item => {
+                if (activeSubject !== 'ALL') {
+                    if (String(item.subject || 'General').trim().toLowerCase() !== activeSubject) return false;
+                }
+                if (searchQuery) {
+                    const hay = [item.title, item.subject, item.description, item.teacherName]
+                        .map(v => String(v || '').toLowerCase())
+                        .join(' ');
+                    if (!hay.includes(searchQuery)) return false;
+                }
+                return true;
             });
+
+            countEl.textContent = filtered.length === 1
+                ? '1 assignment'
+                : `${filtered.length} assignments`;
 
             if (filtered.length === 0) {
                 container.innerHTML = `
                     <div class="empty-state">
-                        <i class="fa-solid fa-bell-slash"></i>
-                        <h3>No Assignments Published Yet</h3>
-                        <p>Aapki Class ke liye abhi koi assignment upload nahi hai.</p>
+                        <i class="fa-regular fa-folder-open"></i>
+                        <h3>${allMatchedAssignments.length === 0 ? 'No assignments yet' : 'No matching assignments'}</h3>
+                        <p>${allMatchedAssignments.length === 0 ? 'Your teachers have not posted any assignments for your class yet.' : 'Try clearing your search or choosing another subject.'}</p>
                     </div>
                 `;
+                seeMoreBtn.classList.add('hidden');
                 return;
             }
 
-            filtered.forEach(item => {
-                let displayDate = item.dueDate;
-                try { 
-                    if(displayDate && displayDate !== "N/A") {
-                        displayDate = new Date(displayDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); 
-                    }
-                } catch(e){}
+            container.innerHTML = '';
+            const visibleItems = filtered.slice(0, visibleCount);
 
-                const card = document.createElement('div');
-                card.className = "card";
-                card.onclick = () => openModal(item.id);
+            visibleItems.forEach(item => {
+                const due = getDueInfo(item.dueDate);
+                const hasAttachment = isSafeAttachmentUrl(item.link);
+
+                const safeSub = escapeHTML(item.subject);
+                const safeTitle = escapeHTML(item.title);
+                const safeDesc = escapeHTML(item.description);
+                const safeTeacher = escapeHTML(item.teacherName);
+
+                const card = document.createElement('article');
+                card.className = 'card';
+                card.onclick = () => openModal(item);
 
                 card.innerHTML = `
                     <div class="card-header">
@@ -745,85 +1119,110 @@ async function fetchStudentProfile() {
                             <div class="card-icon">
                                 <i class="fa-solid fa-file-lines"></i>
                             </div>
-                            <div>
-                                <span class="sub-pill">${item.subject}</span>
-                                <h3 class="card-title">${item.title}</h3>
+                            <div class="card-title-wrap">
+                                <div class="pills-row">
+                                    <span class="sub-pill">${safeSub}</span>
+                                    ${hasAttachment ? `<span class="attach-pill"><i class="fa-solid fa-paperclip"></i> File attached</span>` : ''}
+                                </div>
+                                <h3 class="card-title">${safeTitle}</h3>
                             </div>
                         </div>
-                        <div class="card-date">
-                            <i class="fa-solid fa-hourglass-half"></i> Due: ${displayDate}
-                        </div>
+                        <span class="due-badge ${due.cls}">
+                            <i class="fa-regular fa-clock"></i> ${escapeHTML(due.text)}
+                        </span>
                     </div>
-                    <div class="card-preview">
-                        ${item.description}
-                    </div>
+                    <p class="card-preview">${safeDesc}</p>
                     <div class="card-footer">
-                        <div class="publisher-info">
-                            <i class="fa-solid fa-user-pen"></i>
-                            <span>${item.teacherName}</span>
-                        </div>
-                        <div class="read-more">
-                            View Details <i class="fa-solid fa-arrow-right"></i>
-                        </div>
+                        <span class="publisher-info">
+                            <i class="fa-regular fa-user"></i> ${safeTeacher}
+                        </span>
+                        <span class="read-more">
+                            View details <i class="fa-solid fa-arrow-right"></i>
+                        </span>
                     </div>
                 `;
                 container.appendChild(card);
             });
+
+            if (filtered.length > visibleCount) {
+                seeMoreBtn.classList.remove('hidden');
+                seeMoreBtn.innerHTML = `<i class="fa-solid fa-chevron-down"></i> Load more (${filtered.length - visibleCount} remaining)`;
+            } else {
+                seeMoreBtn.classList.add('hidden');
+            }
         }
 
-        function openModal(id) {
-            const item = allMatchedAssignments.find(a => a.id === id);
+        // ================= DETAIL MODAL & SAFE BLOB/DRIVE VIEWER =================
+        function openModal(item) {
             if (!item) return;
+            currentModalItem = item;
 
-            let displayDate = item.dueDate;
-            try { 
-                if(displayDate && displayDate !== "N/A") {
-                    displayDate = new Date(displayDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); 
-                }
-            } catch(e){}
-
-            document.getElementById('modalTitle').innerText = item.title;
-            document.getElementById('modalDate').innerText = displayDate;
-            document.getElementById('modalContent').innerHTML = `
-                <div style="margin-bottom: 12px; display:flex; gap:8px; align-items:center;">
-                    <span class="sub-pill">${item.subject}</span>
-                    <span style="font-size: 11.5px; color: #94a3b8;"><i class="fa-solid fa-user-pen"></i> ${item.teacherName}</span>
-                </div>
-                <div style="line-height:1.6; white-space: pre-wrap;">${item.description}</div>
+            const due = getDueInfo(item.dueDate);
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalMeta').innerHTML = `
+                <span class="sub-pill">${escapeHTML(item.subject)}</span>
+                <span><i class="fa-regular fa-user"></i> ${escapeHTML(item.teacherName)}</span>
+                <span><i class="fa-regular fa-clock"></i> ${escapeHTML(due.text)}</span>
             `;
-            
-            currentAttachmentUrl = item.link || "";
-            
+            document.getElementById('modalContent').textContent = item.description;
+
             const btnDownload = document.getElementById('btnDownload');
-            if (currentAttachmentUrl && currentAttachmentUrl.trim() !== "" && currentAttachmentUrl !== "#") {
+            if (isSafeAttachmentUrl(item.link)) {
                 btnDownload.style.display = 'inline-flex';
             } else {
                 btnDownload.style.display = 'none';
             }
 
-            document.getElementById('assignmentModal').style.display = 'flex';
+            document.getElementById('assignmentModal').classList.add('open');
         }
 
         function closeModal() {
-            document.getElementById('assignmentModal').style.display = 'none';
+            document.getElementById('assignmentModal').classList.remove('open');
         }
 
-        window.onclick = function(event) {
-            const modal = document.getElementById('assignmentModal');
-            if (event.target === modal) {
+        function handleModalBackdrop(event) {
+            if (event.target && event.target.id === 'assignmentModal') {
                 closeModal();
             }
         }
 
-        function downloadAttachment() {
-            if (currentAttachmentUrl && currentAttachmentUrl.trim() !== "" && currentAttachmentUrl !== "#") {
-                window.open(currentAttachmentUrl, '_blank');
-            } else {
-                alert("No attachment file was provided by the teacher for this assignment.");
+        function openCurrentAttachment() {
+            if (!currentModalItem || !isSafeAttachmentUrl(currentModalItem.link)) {
+                showToast("No valid attachment is available for this assignment.", true);
+                return;
+            }
+
+            const link = currentModalItem.link.trim();
+            if (/^https?:\/\//i.test(link)) {
+                window.open(link, '_blank', 'noopener,noreferrer');
+                return;
+            }
+
+            // Convert base64 data URI to Blob so Chrome & mobile browsers open it cleanly
+            try {
+                const parts = link.split(',');
+                const mimeMatch = parts[0].match(/:(.*?);/);
+                const mime = mimeMatch ? mimeMatch[1] : 'application/pdf';
+                const ext = mime.includes('pdf') ? 'pdf' : (mime.split('/')[1] || 'file');
+                const binary = atob(parts[1]);
+                const bytes = new Uint8Array(binary.length);
+                for (let i = 0; i < binary.length; i++) {
+                    bytes[i] = binary.charCodeAt(i);
+                }
+                const blobUrl = URL.createObjectURL(new Blob([bytes], { type: mime }));
+                const win = window.open(blobUrl, '_blank', 'noopener,noreferrer');
+                if (!win) {
+                    const a = document.createElement('a');
+                    a.href = blobUrl;
+                    a.download = `${(currentModalItem.title || 'Assignment').replace(/[^a-zA-Z0-9_-]/g, '_')}.${ext}`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                }
+            } catch (e) {
+                showToast("Could not open attachment file.", true);
             }
         }
-
-        document.addEventListener("DOMContentLoaded", initAssignmentPortal);
     </script>
 </body>
 </html>
