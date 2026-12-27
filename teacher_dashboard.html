@@ -3,9 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="no-referrer">
     <title>Teacher Dashboard - SS KanhaiyaLal Agrawal</title>
-    <!-- Jab tak Firebase server verify na kar de, page bilkul nahi dikhega -->
-    <script>document.documentElement.style.display = 'none';</script>
+    <!-- Hide page until Firebase server verifies Admin/Teacher + Block iframe clickjacking -->
+    <script>
+        document.documentElement.style.display = 'none';
+        if (window.top !== window.self) {
+            window.top.location = window.self.location;
+        }
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -44,7 +51,6 @@
             z-index: -1;
         }
 
-        /* 950px Exact Student Reference Width */
         .container { width: 100%; max-width: 950px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 18px; }
 
         /* --- LAG-FREE ANIMATIONS --- */
@@ -279,8 +285,31 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
-    <!-- Real Firebase Security Guard & Logout -->
+    <!-- Strict Security Guard, Anti-Inspect & Real Logout -->
     <script>
+        // Anti-Inspect & Shortcut Block
+        (function enableAntiInspect() {
+            document.addEventListener('contextmenu', e => e.preventDefault());
+            document.addEventListener('keydown', function(e) {
+                const key = (e.key || '').toUpperCase();
+                if (
+                    e.keyCode === 123 || key === 'F12' ||
+                    ((e.ctrlKey || e.metaKey) && e.shiftKey && ['I', 'J', 'C', 'K'].includes(key)) ||
+                    ((e.ctrlKey || e.metaKey) && ['U', 'S', 'P'].includes(key)) ||
+                    (e.metaKey && e.altKey && ['I', 'J', 'C', 'U'].includes(key))
+                ) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }
+            }, true);
+        })();
+
+        // Back-button cache bypass protection
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) window.location.reload();
+        });
+
         const firebaseConfig = {
             apiKey: "AIzaSyA1mrLB5XX6KgDTHyEDEoOhujQWcXHsbn4",
             authDomain: "ss-kanhaiyalal-agrawal.firebaseapp.com",
@@ -297,17 +326,11 @@
         const auth = firebase.auth();
         const db = firebase.firestore();
 
-        // Back button cache bypass rokne ke liye
-        window.addEventListener('pageshow', function(event) {
-            if (event.persisted) {
-                window.location.reload();
-            }
-        });
-
         // Strict Server-Side Role Guard
         auth.onAuthStateChanged(async (user) => {
             if (!user) {
                 localStorage.clear();
+                sessionStorage.clear();
                 window.location.replace('index.html');
                 return;
             }
@@ -316,23 +339,27 @@
                 if (!doc.exists) {
                     await auth.signOut();
                     localStorage.clear();
+                    sessionStorage.clear();
                     window.location.replace('index.html');
                     return;
                 }
                 const data = doc.data();
-                const role = (data.role || '').toLowerCase();
+                const role = String(data.role || '').toLowerCase();
 
                 if (role === 'admin' || role === 'teacher') {
+                    const name = data.username || data.name || 'Faculty Member';
+                    localStorage.setItem('loggedInTeacher', name);
+                    localStorage.setItem('loggedInUser', name);
+
                     const greetingEl = document.getElementById('welcomeGreeting');
                     if (greetingEl) {
-                        greetingEl.textContent = `Welcome, ${data.username || 'Faculty Member'}`;
+                        greetingEl.textContent = `Welcome, ${name}`;
                     }
                     document.documentElement.style.display = 'block';
                 } else {
                     window.location.replace('database.html');
                 }
             } catch (err) {
-                console.error('Auth verification failed:', err);
                 window.location.replace('index.html');
             }
         });
@@ -345,16 +372,9 @@
                 console.error('Logout error:', e);
             }
             localStorage.clear();
+            sessionStorage.clear();
             window.location.replace('index.html');
         }
-
-        // Right-click / basic shortcut block (optional UI layer)
-        document.addEventListener('contextmenu', event => event.preventDefault());
-        document.onkeydown = function(e) {
-            if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 67 || e.keyCode == 74)) || (e.ctrlKey && e.keyCode == 85)) {
-                return false;
-            }
-        };
     </script>
 </body>
 </html>
