@@ -3,288 +3,617 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Student Directory - SS KanhaiyaLal Agrawal</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="no-referrer">
+    <title>Student Directory — SS KanhaiyaLal Agrawal</title>
+    <!-- Hide page until Firebase server verifies Admin/Teacher + Block iframe clickjacking -->
+    <script>
+        document.documentElement.style.display = 'none';
+        if (window.top !== window.self) {
+            window.top.location = window.self.location;
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
-        /* === CORE SOBER LIGHT THEME === */
+        :root {
+            --canvas: #101216;
+            --surface: #171a21;
+            --surface-hover: #1d212a;
+            --input-bg: #12141a;
+            --border: #262a34;
+            --border-strong: #353b48;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --text-subtle: #6b7280;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --danger: #ef4444;
+        }
+
         * {
-            margin: 0; padding: 0; box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             -webkit-tap-highlight-color: transparent;
-            user-select: none; -webkit-user-drag: none;
-            scrollbar-width: none; -ms-overflow-style: none;
+        }
+
+        body {
+            background-color: var(--canvas);
+            color: var(--text-main);
+            min-height: 100dvh;
+            line-height: 1.5;
+            padding: 20px 16px 48px;
+            -webkit-font-smoothing: antialiased;
+            overscroll-behavior-y: none;
+            user-select: none;
         }
 
         input, textarea, select { user-select: auto; }
-        ::-webkit-scrollbar { display: none; width: 0; background: transparent; }
 
-        :root {
-            --bg: #f8fafc;         /* Very Light Slate (Soothing for eyes) */
-            --card: #ffffff;       /* Pure White Cards */
-            --primary: #0284c7;    /* Professional Deep Blue */
-            --primary-light: #e0f2fe; 
-            --text: #1e293b;       /* Dark Slate for readability */
-            --subtext: #64748b;    /* Gray for secondary text */
-            --border: #e2e8f0;     /* Soft border color */
-            --danger: #ef4444;     /* Red for delete actions */
-            --danger-light: #fee2e2;
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #2d323e; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f4656; }
+
+        .wrapper {
+            width: 100%;
+            max-width: 860px;
+            margin: 0 auto;
         }
 
-        /* 100dvh & Mobile Scroll Glitch Fix */
-        body {
-            background-color: var(--bg); color: var(--text);
-            min-height: 100dvh; display: flex; justify-content: center;
-            padding: 15px; position: relative; overscroll-behavior-y: none;
+        /* === HEADER === */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            padding-bottom: 18px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
         }
 
-        body::before {
-            content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
-            z-index: -1;
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
         }
 
-        /* Reference Sizing: Perfect Laptop Width (760px) to match other portals */
-        .container {
-            width: 100%; max-width: 760px; padding-bottom: 30px;
-            display: flex; flex-direction: column; gap: 14px;
-            animation: fadeIn 0.3s ease-out;
+        .breadcrumb-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 500;
+            width: fit-content;
+            transition: color 0.15s ease;
+        }
+        .breadcrumb-link:hover { color: var(--text-main); }
+
+        .page-heading {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .page-heading h1 {
+            font-size: 21px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+        }
+        .count-summary {
+            font-size: 12.5px;
+            color: var(--text-subtle);
+            font-weight: 500;
         }
 
-        /* --- ANIMATIONS --- */
-        .animated-btn { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; }
-        .animated-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15); }
-        .animated-btn:active { transform: scale(0.97); }
-
-        .fade-in { animation: fadeIn 0.3s ease-out forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* Top Bar */
-        .top-bar {
-            display: flex; justify-content: space-between; align-items: center;
-            background: var(--card); padding: 12px 18px;
-            border-radius: 12px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        .btn-refresh {
+            background: var(--surface);
+            color: var(--text-muted);
             border: 1px solid var(--border);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.15s ease;
+        }
+        .btn-refresh:hover {
+            background: var(--surface-hover);
+            color: var(--text-main);
+            border-color: var(--border-strong);
         }
 
-        .brand { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 700; color: var(--text); }
-        .brand i { background: var(--primary-light); padding: 8px 10px; border-radius: 8px; color: var(--primary); font-size: 16px; }
-
-        .btn-dashboard {
-            background: var(--primary-light); color: var(--primary);
-            text-decoration: none; padding: 8px 14px; border-radius: 8px;
-            font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px;
-            border: 1px solid rgba(2, 132, 199, 0.2); transition: 0.2s;
-        }
-        .btn-dashboard:hover { background: var(--primary); color: #fff; }
-
-        /* Main Directory Card */
-        .directory-card {
-            background: var(--card); border: 1px solid var(--border);
-            border-radius: 14px; padding: 18px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        /* === FILTER TOOLBAR === */
+        .toolbar {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 10px;
+            margin-bottom: 18px;
         }
 
-        .section-title {
-            font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 15px;
-            display: flex; align-items: center; gap: 8px; text-transform: uppercase;
-            border-bottom: 1px solid var(--border); padding-bottom: 10px; letter-spacing: 0.5px;
+        .search-wrap {
+            position: relative;
+            width: 100%;
+        }
+        .search-wrap i {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-subtle);
+            font-size: 13px;
+            pointer-events: none;
         }
 
-        /* Filter Row */
-        .filter-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; margin-bottom: 18px; }
-
-        .search-bar-wrapper { position: relative; width: 100%; }
-        .search-bar-wrapper i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--subtext); font-size: 13px; }
-
-        .input-box {
-            width: 100%; background: #f8fafc; border: 1px solid #cbd5e1;
-            color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 13px;
-            outline: none; transition: 0.2s;
+        .ctrl {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            outline: none;
+            transition: border-color 0.15s ease;
+            color-scheme: dark;
         }
-        .search-input { padding-left: 38px; }
-        .input-box:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); background: #ffffff; }
+        .ctrl:focus { border-color: var(--accent); }
+        .ctrl::placeholder { color: var(--text-subtle); }
+        .search-input { padding-left: 36px; }
 
-        /* Student List */
-        .student-list { display: flex; flex-direction: column; gap: 10px; }
-
-        .student-item {
-            background: #ffffff; border: 1px solid var(--border); border-left: 4px solid var(--primary);
-            border-radius: 10px; padding: 14px 16px; display: flex; justify-content: space-between;
-            align-items: center; gap: 15px; transition: all 0.2s ease;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        .btn-reset {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 0 13px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s ease;
         }
-        .student-item:hover { border-color: #93c5fd; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-
-        .student-info { flex: 1; min-width: 0; }
-        .student-info h4 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .student-info h4 span { font-size: 10.5px; color: var(--primary); background: var(--primary-light); padding: 2px 8px; border-radius: 5px; font-weight: 600; }
-        .student-info p { font-size: 11.5px; color: var(--subtext); line-height: 1.5; }
-
-        .student-actions { display: flex; gap: 8px; flex-shrink: 0; }
-
-        .action-btn {
-            background: #f8fafc; color: var(--text); border: 1px solid var(--border);
-            padding: 6px 12px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
-            display: flex; align-items: center; gap: 5px; transition: 0.2s ease;
+        .btn-reset:hover {
+            background: var(--surface);
+            color: var(--text-main);
+            border-color: var(--border-strong);
         }
-        .action-btn.edit:hover { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
-        .action-btn.delete { color: var(--danger); border-color: var(--danger-light); }
-        .action-btn.delete:hover { background: var(--danger); color: #fff; border-color: var(--danger); }
 
-        .no-data { text-align: center; padding: 30px; color: var(--subtext); font-size: 13px; border: 1px dashed #cbd5e1; border-radius: 10px; background: #f8fafc; }
-
-        /* See More Button */
-        .see-more-container { text-align: center; margin-top: 15px; }
-        .see-more-btn {
-            background: #ffffff; border: 1px solid var(--primary); color: var(--primary);
-            padding: 8px 20px; border-radius: 20px; font-size: 12.5px; font-weight: 600;
-            display: inline-flex; align-items: center; gap: 6px;
+        /* === DIRECTORY LIST === */
+        .directory-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
         }
-        .see-more-btn:hover { background: var(--primary-light); }
 
-        /* Modal Overlay & Card (Sober Light Theme) */
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px);
-            display: flex; align-items: center; justify-content: center;
-            z-index: 1000; padding: 15px; opacity: 0; pointer-events: none; transition: 0.3s ease;
+        .student-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s ease;
         }
-        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .student-row:last-child { border-bottom: none; }
+        .student-row:hover { background: var(--surface-hover); }
 
-        .modal-card {
-            background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-            width: 100%; max-width: 450px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-            transform: scale(0.95); transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        .student-main {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-width: 0;
+            flex: 1;
         }
-        .modal-overlay.active .modal-card { transform: scale(1); }
 
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
-        .modal-header h3 { font-size: 15px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 8px; }
-        .modal-close { background: transparent; border: none; color: var(--subtext); font-size: 18px; cursor: pointer; transition: 0.2s; }
-        .modal-close:hover { color: var(--danger); }
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: #222733;
+            border: 1px solid var(--border-strong);
+            color: #d1d5db;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            letter-spacing: 0.02em;
+        }
 
-        .modal-body { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
-        .modal-body label { font-size: 11px; color: var(--subtext); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 4px; }
-        
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .student-meta {
+            min-width: 0;
+            flex: 1;
+        }
 
+        .student-top-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 3px;
+        }
+
+        .student-name {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+
+        .pill {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 4px;
+            background: rgba(59, 130, 246, 0.14);
+            color: #93c5fd;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+        .pill-muted {
+            background: rgba(156, 163, 175, 0.12);
+            color: #d1d5db;
+        }
+        .pill-warn {
+            background: rgba(234, 179, 8, 0.14);
+            color: #fde047;
+        }
+
+        .student-sub-line {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .student-sub-line span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            word-break: break-all;
+        }
+
+        .row-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .btn-row {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 6px 11px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.15s ease;
+        }
+        .btn-row:hover {
+            background: #232834;
+            color: var(--text-main);
+            border-color: var(--border-strong);
+        }
+        .btn-row.btn-del:hover {
+            background: rgba(239, 68, 68, 0.14);
+            color: #fca5a5;
+            border-color: rgba(239, 68, 68, 0.35);
+        }
+
+        .empty-box {
+            text-align: center;
+            padding: 46px 20px;
+            color: var(--text-muted);
+        }
+        .empty-box i {
+            font-size: 24px;
+            color: var(--text-subtle);
+            margin-bottom: 10px;
+            display: block;
+        }
+        .empty-box p { font-size: 13.5px; }
+
+        .load-more-wrap {
+            text-align: center;
+            margin-top: 16px;
+        }
+        .btn-load-more {
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            color: var(--text-main);
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: background 0.15s ease;
+        }
+        .btn-load-more:hover { background: var(--surface-hover); }
+
+        /* === EDIT MODAL === */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 16px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.18s ease;
+        }
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-dialog {
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+            transform: translateY(8px);
+            transition: transform 0.18s ease;
+        }
+        .modal-backdrop.open .modal-dialog { transform: translateY(0); }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        .modal-head h2 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .btn-icon-close {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-icon-close:hover {
+            background: #252a36;
+            color: var(--text-main);
+        }
+
+        .modal-content {
+            padding: 18px 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .field { display: flex; flex-direction: column; gap: 6px; }
+        .field label {
+            font-size: 12.5px;
+            font-weight: 500;
+            color: #d1d5db;
+        }
+        .field label span {
+            color: var(--text-subtle);
+            font-weight: 400;
+            font-size: 11.5px;
+        }
+        .modal-content .ctrl { background: var(--input-bg); }
+        .ctrl[readonly] {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .modal-foot {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 14px 20px;
+            border-top: 1px solid var(--border);
+        }
+        .btn-cancel {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .btn-cancel:hover {
+            background: #222733;
+            color: var(--text-main);
+        }
         .btn-save {
-            background: var(--primary); color: #fff; border: none; padding: 12px;
-            border-radius: 8px; font-size: 13px; font-weight: 600; width: 100%;
-            display: flex; justify-content: center; align-items: center; gap: 6px; transition: 0.2s ease;
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
         }
-        .btn-save:hover { background: #0369a1; transform: translateY(-2px); box-shadow: 0 4px 12px var(--primary-glow); }
+        .btn-save:hover { background: var(--accent-hover); }
+        .btn-save:disabled { opacity: 0.55; cursor: not-allowed; }
 
-        /* Mobile View Responsiveness */
-        @media (max-width: 550px) {
-            .filter-row { grid-template-columns: 1fr; gap: 10px; }
-            .student-item { flex-direction: column; align-items: flex-start; gap: 12px; }
-            .student-actions { width: 100%; justify-content: flex-end; border-top: 1px solid var(--border); padding-top: 10px; }
-            .form-row { grid-template-columns: 1fr; }
+        .hidden { display: none !important; }
+
+        @media (max-width: 680px) {
+            body { padding: 14px 12px 36px; }
+            .toolbar { grid-template-columns: 1fr 1fr; }
+            .search-wrap { grid-column: 1 / -1; }
+            .btn-reset { grid-column: 1 / -1; padding: 9px; }
+            .student-row { flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px; }
+            .row-actions { width: 100%; justify-content: flex-end; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+            .form-grid-2 { grid-template-columns: 1fr; }
+            .modal-foot { flex-direction: column-reverse; }
+            .modal-foot button { width: 100%; justify-content: center; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Security Guard -->
-    <script>
-        document.addEventListener('contextmenu', event => event.preventDefault());
-        document.onkeydown = function(e) {
-            if(e.keyCode == 123) return false; 
-            if(e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) return false; 
-            if(e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) return false; 
-            if(e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) return false; 
-            if(e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) return false; 
-        }
-    </script>
+    <div class="wrapper">
 
-    <div class="container fade-in">
-        
-        <!-- Top Bar -->
-        <div class="top-bar">
-            <div class="brand">
-                <i class="fa-solid fa-users-viewfinder"></i>
-                <span>Student Directory</span>
-            </div>
-            <a href="teacher_dashboard.html" class="btn-dashboard animated-btn">
-                <i class="fa-solid fa-house"></i> Dashboard
-            </a>
-        </div>
-
-        <!-- Directory Main Card -->
-        <div class="directory-card">
-            <div class="section-title">
-                <i class="fa-solid fa-address-book"></i> Enrolled Students Database
-            </div>
-
-            <!-- Search and Filter Row -->
-            <div class="filter-row">
-                <div class="search-bar-wrapper">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="searchBox" class="input-box search-input" placeholder="Search by name, ID, email or phone..." onkeyup="filterStudents()">
+        <!-- Header -->
+        <header class="page-header">
+            <div class="header-left">
+                <a href="teacher_dashboard.html" class="breadcrumb-link">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+                </a>
+                <div class="page-heading">
+                    <h1>Student Directory</h1>
+                    <span class="count-summary" id="studentCountText">Loading...</span>
                 </div>
-                <select id="filterClass" class="input-box" onchange="filterStudents()">
-                    <option value="ALL">All Classes</option>
-                    <option value="Nursery">Nursery</option>
-                    <option value="LKG">LKG</option>
-                    <option value="UKG">UKG</option>
-                    <option value="1">Class 1st</option><option value="2">Class 2nd</option><option value="3">Class 3rd</option>
-                    <option value="4">Class 4th</option><option value="5">Class 5th</option><option value="6">Class 6th</option>
-                    <option value="7">Class 7th</option><option value="8">Class 8th</option><option value="9">Class 9th</option>
-                    <option value="10">Class 10th</option><option value="11">Class 11th</option><option value="12">Class 12th</option>
-                </select>
-                <select id="filterSec" class="input-box" onchange="filterStudents()">
-                    <option value="ALL">All Sections</option>
-                    <option value="A">Section A</option>
-                    <option value="B">Section B</option>
-                    <option value="C">Section C</option>
-                    <option value="D">Section D</option>
-                </select>
             </div>
+            <button class="btn-refresh" id="btnRefresh" onclick="loadStudents()">
+                <i class="fa-solid fa-rotate-right"></i> Refresh
+            </button>
+        </header>
 
-            <!-- Student List Container -->
-            <div id="studentListContainer" class="student-list">
-                <div class="no-data"><i class="fa-solid fa-spinner fa-spin"></i> Fetching records securely...</div>
+        <!-- Search & Filter Toolbar -->
+        <section class="toolbar">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchBox" class="ctrl search-input" placeholder="Search by name, roll no, email or phone..." oninput="filterStudents()">
             </div>
+            <select id="filterClass" class="ctrl" onchange="filterStudents()">
+                <option value="ALL">All classes</option>
+                <option value="Nursery">Nursery</option>
+                <option value="LKG">LKG</option>
+                <option value="UKG">UKG</option>
+                <option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option>
+                <option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option>
+                <option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option>
+                <option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option>
+            </select>
+            <select id="filterSec" class="ctrl" onchange="filterStudents()">
+                <option value="ALL">All sections</option>
+                <option value="A">Section A</option>
+                <option value="B">Section B</option>
+                <option value="C">Section C</option>
+                <option value="D">Section D</option>
+            </select>
+            <button class="btn-reset" onclick="resetFilters()">Reset</button>
+        </section>
 
-            <!-- See More Button -->
-            <div class="see-more-container">
-                <button id="seeMoreBtn" class="see-more-btn animated-btn" onclick="loadMoreStudents()" style="display:none;">
-                    <i class="fa-solid fa-chevron-down"></i> See More
-                </button>
+        <!-- Directory List Panel -->
+        <main class="directory-panel" id="studentListContainer">
+            <div class="empty-box">
+                <i class="fa-solid fa-circle-notch fa-spin"></i>
+                <p>Loading enrolled students...</p>
             </div>
+        </main>
+
+        <!-- Load More -->
+        <div class="load-more-wrap">
+            <button id="seeMoreBtn" class="btn-load-more hidden" onclick="loadMoreStudents()">
+                <i class="fa-solid fa-chevron-down"></i> Load more
+            </button>
         </div>
 
     </div>
 
     <!-- Edit Student Modal -->
-    <div class="modal-overlay" id="editStudentModal">
-        <div class="modal-card">
-            <div class="modal-header">
-                <h3><i class="fa-solid fa-user-pen"></i> Edit Profile Data</h3>
-                <button class="modal-close animated-btn" onclick="closeModal('editStudentModal')"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-backdrop" id="editStudentModal" onclick="handleBackdropClick(event)">
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="editModalHeading">
+            <div class="modal-head">
+                <h2 id="editModalHeading">Edit student profile</h2>
+                <button class="btn-icon-close" onclick="closeEditModal()" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
-            <div class="modal-body">
-                <input type="hidden" id="editDocId">
-                <input type="hidden" id="editDocEmail">
-                <div>
-                    <label>Full Name</label>
-                    <input type="text" id="editName" class="input-box">
+
+            <div class="modal-content">
+                <input type="hidden" id="editStudentIndex">
+
+                <div class="field">
+                    <label for="editName">Full name</label>
+                    <input type="text" id="editName" class="ctrl" placeholder="Student full name">
                 </div>
-                <div>
-                    <label>Registered Login ID (Email/Phone - Read Only)</label>
-                    <input type="text" id="editContact" class="input-box" readonly style="background: #f1f5f9; color: #64748b; cursor: not-allowed;">
-                </div>
-                <div class="form-row">
-                    <div>
-                        <label>Roll Number</label>
-                        <input type="number" id="editRoll" class="input-box">
+
+                <div class="form-grid-2">
+                    <div class="field">
+                        <label for="editContact">Login email <span>(Read only)</span></label>
+                        <input type="text" id="editContact" class="ctrl" readonly>
                     </div>
-                    <div>
-                        <label>Section</label>
-                        <select id="editSec" class="input-box">
+                    <div class="field">
+                        <label for="editPhone">Phone number</label>
+                        <input type="tel" id="editPhone" class="ctrl" placeholder="Optional phone">
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="field">
+                        <label for="editClass">Class</label>
+                        <select id="editClass" class="ctrl" onchange="toggleEditStream()">
+                            <option value="">Not assigned</option>
+                            <option value="Nursery">Nursery</option>
+                            <option value="LKG">LKG</option>
+                            <option value="UKG">UKG</option>
+                            <option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option>
+                            <option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option>
+                            <option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option>
+                            <option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="editSec">Section</label>
+                        <select id="editSec" class="ctrl">
                             <option value="A">Section A</option>
                             <option value="B">Section B</option>
                             <option value="C">Section C</option>
@@ -292,18 +621,111 @@
                         </select>
                     </div>
                 </div>
+
+                <div class="form-grid-2">
+                    <div class="field">
+                        <label for="editRoll">Roll number</label>
+                        <input type="number" id="editRoll" class="ctrl" placeholder="e.g. 12" min="1">
+                    </div>
+                    <div class="field hidden" id="editStreamGroup">
+                        <label for="editStream">Stream</label>
+                        <select id="editStream" class="ctrl">
+                            <option value="General">General</option>
+                            <option value="PCM">Science (PCM)</option>
+                            <option value="PCB">Science (PCB)</option>
+                            <option value="Commerce">Commerce</option>
+                            <option value="Arts">Humanities / Arts</option>
+                        </select>
+                    </div>
+                </div>
             </div>
-            <button class="btn-save animated-btn" id="btnSaveData" onclick="updateStudentProfile()">
-                <i class="fa-solid fa-cloud-arrow-up"></i> Save & Sync Changes
-            </button>
+
+            <div class="modal-foot">
+                <button class="btn-cancel" onclick="closeEditModal()">Cancel</button>
+                <button class="btn-save" id="btnSaveData" onclick="updateStudentProfile()">
+                    <i class="fa-solid fa-check"></i> Save changes
+                </button>
+            </div>
         </div>
     </div>
 
-    <!-- Firebase Scripts -->
+    <!-- Firebase SDKs (Auth included for strict Firestore Rules) -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
     <script>
+        // ================= ANTI-INSPECT & SHORTCUT PROTECTION =================
+        (function enableAntiInspect() {
+            document.addEventListener('contextmenu', e => e.preventDefault());
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closeEditModal();
+                const key = (e.key || '').toUpperCase();
+                if (
+                    e.keyCode === 123 || key === 'F12' ||
+                    ((e.ctrlKey || e.metaKey) && e.shiftKey && ['I', 'J', 'C', 'K'].includes(key)) ||
+                    ((e.ctrlKey || e.metaKey) && ['U', 'S', 'P'].includes(key)) ||
+                    (e.metaKey && e.altKey && ['I', 'J', 'C', 'U'].includes(key))
+                ) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }
+            }, true);
+        })();
+
+        // Back-button cache bypass blocker
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) window.location.reload();
+        });
+
+        // ================= SANITIZERS & HELPERS =================
+        function escapeHTML(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function normalizeClassValue(raw) {
+            const val = String(raw || '').trim();
+            if (!val) return '';
+            const lower = val.toLowerCase();
+            if (lower.includes('nursery')) return 'Nursery';
+            if (lower.includes('lkg')) return 'LKG';
+            if (lower.includes('ukg')) return 'UKG';
+            const numMatch = lower.match(/\b(1[0-2]|[1-9])\b/) || lower.match(/(\d+)/);
+            if (numMatch) return numMatch[1];
+            return val;
+        }
+
+        function getInitials(name) {
+            const parts = String(name || 'S').trim().split(/\s+/).filter(Boolean);
+            if (parts.length === 0) return 'S';
+            if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+            return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        }
+
+        function showToast(msg, isError = false) {
+            const old = document.getElementById('app-toast');
+            if (old) old.remove();
+            const el = document.createElement('div');
+            el.id = 'app-toast';
+            el.textContent = msg;
+            const bg = isError ? '#dc2626' : '#1f2937';
+            const border = isError ? '#ef4444' : '#374151';
+            el.style.cssText = `position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:${bg}; color:#f9fafb; border:1px solid ${border}; padding:10px 18px; border-radius:8px; font-size:13px; font-weight:500; z-index:9999; box-shadow:0 10px 25px rgba(0,0,0,0.45); max-width:92%; text-align:center;`;
+            document.body.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => el.remove(), 250);
+            }, 2600);
+        }
+
+        // ================= FIREBASE INIT & STRICT AUTH GUARD =================
         const firebaseConfig = {
             apiKey: "AIzaSyA1mrLB5XX6KgDTHyEDEoOhujQWcXHsbn4",
             authDomain: "ss-kanhaiyalal-agrawal.firebaseapp.com",
@@ -312,249 +734,439 @@
             messagingSenderId: "776171239833",
             appId: "1:776171239833:web:39eea44420db97384b3b08"
         };
-        
+
         if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
         const db = firebase.firestore();
 
+        let isAuthorized = false;
         let allStudents = [];
-        let visibleCount = 5;
+        let filteredStudents = [];
+        let visibleCount = 15;
 
-        window.onload = function() {
-            loadStudents();
-        };
-
-        function openModal(id) { document.getElementById(id).classList.add('active'); }
-        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
-
-        // ================= DUAL-FETCH LOGIC (DEDUPLICATED) =================
-        async function loadStudents() {
-            const container = document.getElementById('studentListContainer');
+        auth.onAuthStateChanged(async (user) => {
+            if (!user) {
+                localStorage.clear();
+                sessionStorage.clear();
+                window.location.replace('index.html');
+                return;
+            }
             try {
-                // Fetch from BOTH collections to ensure no one is missed
+                const doc = await db.collection('users').doc(user.uid).get();
+                if (!doc.exists) {
+                    await auth.signOut();
+                    localStorage.clear();
+                    window.location.replace('index.html');
+                    return;
+                }
+                const data = doc.data();
+                const role = String(data.role || '').toLowerCase();
+
+                if (role === 'admin' || role === 'teacher') {
+                    isAuthorized = true;
+                    document.documentElement.style.display = 'block';
+                    loadStudents();
+                } else {
+                    window.location.replace('database.html');
+                }
+            } catch (err) {
+                window.location.replace('index.html');
+            }
+        });
+
+        // ================= DUAL-FETCH WITH EXACT UID & STUDENT ID TRACKING =================
+        async function loadStudents() {
+            if (!isAuthorized) return;
+            const container = document.getElementById('studentListContainer');
+            const refreshBtn = document.getElementById('btnRefresh');
+            refreshBtn.disabled = true;
+
+            container.innerHTML = `
+                <div class="empty-box">
+                    <i class="fa-solid fa-circle-notch fa-spin"></i>
+                    <p>Loading enrolled students...</p>
+                </div>
+            `;
+
+            try {
                 const [usersSnap, studentsSnap] = await Promise.all([
                     db.collection('users').get().catch(() => ({ docs: [] })),
                     db.collection('students').get().catch(() => ({ docs: [] }))
                 ]);
 
-                let studentMap = new Map();
-                
-                const processDoc = (doc) => {
-                    const data = doc.data();
-                    const role = String(data.role || data.user_role || 'student').toLowerCase();
-                    if (role === 'teacher' || role === 'admin') return; // Filter out staff
+                const studentMap = new Map();
 
-                    // Deduplication logic using email/phone as the reliable key
+                const mergeNonEmpty = (base, incoming) => {
+                    const merged = { ...base };
+                    for (const [k, v] of Object.entries(incoming)) {
+                        if (v !== undefined && v !== null && String(v).trim() !== '') {
+                            merged[k] = v;
+                        }
+                    }
+                    return merged;
+                };
+
+                const processDoc = (doc, source) => {
+                    const data = doc.data() || {};
+                    const role = String(data.role || data.user_role || 'student').toLowerCase();
+                    if (role === 'teacher' || role === 'admin') return;
+
                     const uniqueKey = String(data.email || data.phone || doc.id).toLowerCase().trim();
 
-                    if(studentMap.has(uniqueKey)) {
-                        // Merge to get the most updated fields if found in both
-                        studentMap.set(uniqueKey, { ...studentMap.get(uniqueKey), ...data });
+                    if (studentMap.has(uniqueKey)) {
+                        const existing = studentMap.get(uniqueKey);
+                        const merged = mergeNonEmpty(existing, data);
+                        merged.userDocIds = existing.userDocIds;
+                        merged.studentDocIds = existing.studentDocIds;
+                        if (source === 'users') merged.userDocIds.add(doc.id);
+                        if (source === 'students') merged.studentDocIds.add(doc.id);
+                        studentMap.set(uniqueKey, merged);
                     } else {
-                        studentMap.set(uniqueKey, { 
-                            id: doc.id, // Original ID fallback
-                            docEmail: uniqueKey, // Reliable sync reference
-                            ...data 
+                        const userDocIds = new Set();
+                        const studentDocIds = new Set();
+                        if (source === 'users') userDocIds.add(doc.id);
+                        if (source === 'students') studentDocIds.add(doc.id);
+
+                        studentMap.set(uniqueKey, {
+                            ...data,
+                            id: doc.id,
+                            docEmail: uniqueKey,
+                            userDocIds,
+                            studentDocIds
                         });
                     }
                 };
 
-                if(usersSnap.forEach) usersSnap.forEach(processDoc);
-                if(studentsSnap.forEach) studentsSnap.forEach(processDoc);
+                if (usersSnap.forEach) usersSnap.forEach(doc => processDoc(doc, 'users'));
+                if (studentsSnap.forEach) studentsSnap.forEach(doc => processDoc(doc, 'students'));
 
                 allStudents = Array.from(studentMap.values());
-                
-                // Sort by Roll Number
-                allStudents.sort((a,b) => (parseInt(a.rollNo || a.roll) || 999) - (parseInt(b.rollNo || b.roll) || 999));
-                
-                visibleCount = 5;
-                renderStudents();
+                sortStudents();
 
+                visibleCount = 15;
+                renderStudents();
             } catch (err) {
-                container.innerHTML = `<div class="no-data"><i class="fa-solid fa-triangle-exclamation"></i> Error loading database.</div>`;
+                container.innerHTML = `
+                    <div class="empty-box">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <p>Could not load student directory. Check permissions or connection.</p>
+                    </div>
+                `;
+            } finally {
+                refreshBtn.disabled = false;
             }
         }
 
+        function sortStudents() {
+            allStudents.sort((a, b) => {
+                const rollA = parseInt(a.rollNo || a.roll, 10) || 9999;
+                const rollB = parseInt(b.rollNo || b.roll, 10) || 9999;
+                if (rollA !== rollB) return rollA - rollB;
+                const nameA = String(a.username || a.fullName || a.name || '').toLowerCase();
+                const nameB = String(b.username || b.fullName || b.name || '').toLowerCase();
+                return nameA.localeCompare(nameB);
+            });
+        }
+
         function filterStudents() {
-            visibleCount = 5; 
+            visibleCount = 15;
+            renderStudents();
+        }
+
+        function resetFilters() {
+            document.getElementById('searchBox').value = '';
+            document.getElementById('filterClass').value = 'ALL';
+            document.getElementById('filterSec').value = 'ALL';
+            visibleCount = 15;
             renderStudents();
         }
 
         function loadMoreStudents() {
-            visibleCount += 5;
+            visibleCount += 15;
             renderStudents();
         }
 
+        // ================= EXACT CLASS FILTER & XSS-SAFE RENDER =================
         function renderStudents() {
             const container = document.getElementById('studentListContainer');
             const searchVal = document.getElementById('searchBox').value.toLowerCase().trim();
             const classVal = document.getElementById('filterClass').value;
             const secVal = document.getElementById('filterSec').value;
 
-            const filtered = allStudents.filter(s => {
-                // Crash-Proof Safe Search
-                let textArray = [
+            filteredStudents = allStudents.filter(s => {
+                const hay = [
                     s.name, s.username, s.fullName,
-                    s.email, s.phone, s.id, s.studentId,
-                    s.rollNo, s.roll
-                ].map(v => String(v || '').toLowerCase());
-                
-                const matchesSearch = textArray.join(' ').includes(searchVal);
-                
-                // Class & Section Match
-                const cls = String(s.studentClass || s.class || s.className || '').toLowerCase();
-                const sec = String(s.section || s.sec || '').toUpperCase();
+                    s.email, s.phone, s.phoneNumber, s.id, s.studentId,
+                    s.rollNo, s.roll, s.stream
+                ].map(v => String(v || '').toLowerCase()).join(' ');
 
-                const matchesClass = (classVal === 'ALL' || cls === classVal.toLowerCase() || cls.includes(classVal.toLowerCase()));
-                const matchesSec = (secVal === 'ALL' || sec === secVal);
+                if (searchVal && !hay.includes(searchVal)) return false;
 
-                return matchesSearch && matchesClass && matchesSec;
+                const normCls = normalizeClassValue(s.studentClass || s.class || s.className || '');
+                const normSec = String(s.section || s.sec || '').toUpperCase().trim();
+
+                const matchesClass = (classVal === 'ALL') || (normCls.toLowerCase() === classVal.toLowerCase());
+                const matchesSec = (secVal === 'ALL') || (normSec === secVal.toUpperCase());
+
+                return matchesClass && matchesSec;
             });
 
-            if (filtered.length === 0) {
-                container.innerHTML = `<div class="no-data"><i class="fa-solid fa-user-slash" style="font-size:20px; color:var(--subtext); margin-bottom:10px; display:block;"></i>No students match your search criteria.</div>`;
-                document.getElementById('seeMoreBtn').style.display = 'none';
+            // Update count summary
+            const total = allStudents.length;
+            const shown = filteredStudents.length;
+            const countText = shown === total
+                ? `${total} enrolled ${total === 1 ? 'student' : 'students'}`
+                : `Showing ${shown} of ${total} students`;
+            document.getElementById('studentCountText').textContent = countText;
+
+            if (filteredStudents.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-box">
+                        <i class="fa-regular fa-user"></i>
+                        <p>${total === 0 ? 'No students enrolled yet.' : 'No students match your current filter.'}</p>
+                    </div>
+                `;
+                document.getElementById('seeMoreBtn').classList.add('hidden');
                 return;
             }
 
             container.innerHTML = '';
-            let visibleList = filtered.slice(0, visibleCount);
+            const visibleList = filteredStudents.slice(0, visibleCount);
 
-            visibleList.forEach(s => {
-                const name = s.username || s.fullName || s.name || 'Unnamed Student';
-                const contactInfo = s.phone || s.email || s.id || 'No Contact Info';
-                const roll = s.rollNo || s.roll || 'N/A';
-                const cls = s.studentClass || s.class || 'N/A';
-                const sec = s.section || s.sec || 'N/A';
+            visibleList.forEach((s, idx) => {
+                const rawName = s.username || s.fullName || s.name || 'Unnamed Student';
+                const safeName = escapeHTML(rawName);
+                const initials = escapeHTML(getInitials(rawName));
+                const safeEmail = escapeHTML(s.email || s.id || 'No email');
+                const safePhone = escapeHTML(s.phone || s.phoneNumber || '');
+                const roll = s.rollNo || s.roll || '';
+                const normCls = normalizeClassValue(s.studentClass || s.class || s.className || '');
+                const sec = String(s.section || s.sec || '').toUpperCase().trim();
+                const stream = (normCls === '11' || normCls === '12') && s.stream && s.stream !== 'General' && s.stream !== 'All'
+                    ? ` · ${escapeHTML(s.stream)}` : '';
 
-                container.innerHTML += `
-                    <div class="student-item fade-in">
-                        <div class="student-info">
-                            <h4><i class="fa-solid fa-user" style="color:var(--subtext);"></i> ${name} <span>Roll: ${roll}</span></h4>
-                            <p>ID: ${contactInfo} &nbsp;•&nbsp; Class: ${cls} (Sec ${sec})</p>
-                        </div>
-                        <div class="student-actions">
-                            <button class="action-btn edit animated-btn" onclick="openEditModal('${s.id}', '${name.replace(/'/g, "\\'")}', '${contactInfo}', '${roll}', '${sec}', '${s.docEmail || ''}')">
-                                <i class="fa-solid fa-pen"></i> Edit
-                            </button>
-                            <button class="action-btn delete animated-btn" onclick="deleteStudent('${s.id}', '${s.docEmail || ''}')">
-                                <i class="fa-solid fa-trash"></i> Delete
-                            </button>
+                const classBadge = normCls
+                    ? `<span class="pill pill-muted">Class ${escapeHTML(normCls)}${sec ? ' - ' + escapeHTML(sec) : ''}${stream}</span>`
+                    : `<span class="pill pill-warn">Class not set</span>`;
+
+                const rollBadge = roll
+                    ? `<span class="pill">Roll ${escapeHTML(roll)}</span>`
+                    : '';
+
+                const row = document.createElement('div');
+                row.className = 'student-row';
+                row.innerHTML = `
+                    <div class="student-main">
+                        <div class="avatar">${initials}</div>
+                        <div class="student-meta">
+                            <div class="student-top-line">
+                                <span class="student-name">${safeName}</span>
+                                ${rollBadge}
+                                ${classBadge}
+                            </div>
+                            <div class="student-sub-line">
+                                <span><i class="fa-regular fa-envelope"></i> ${safeEmail}</span>
+                                ${safePhone ? `<span><i class="fa-solid fa-phone" style="font-size:10.5px;"></i> ${safePhone}</span>` : ''}
+                            </div>
                         </div>
                     </div>
+                    <div class="row-actions">
+                        <button class="btn-row" onclick="openEditByIndex(${idx})">
+                            <i class="fa-regular fa-pen-to-square"></i> Edit
+                        </button>
+                        <button class="btn-row btn-del" onclick="deleteStudentByIndex(${idx})">
+                            <i class="fa-regular fa-trash-can"></i> Delete
+                        </button>
+                    </div>
                 `;
+                container.appendChild(row);
             });
 
-            const btn = document.getElementById('seeMoreBtn');
-            if(filtered.length > visibleCount) {
-                btn.style.display = 'inline-flex';
-                btn.innerHTML = `<i class="fa-solid fa-chevron-down"></i> Load More (${filtered.length - visibleCount})`;
+            const seeMoreBtn = document.getElementById('seeMoreBtn');
+            if (filteredStudents.length > visibleCount) {
+                seeMoreBtn.classList.remove('hidden');
+                seeMoreBtn.innerHTML = `<i class="fa-solid fa-chevron-down"></i> Load more (${filteredStudents.length - visibleCount} remaining)`;
             } else {
-                btn.style.display = 'none';
+                seeMoreBtn.classList.add('hidden');
             }
         }
 
-        function openEditModal(id, name, contact, roll, sec, email) {
-            document.getElementById('editDocId').value = id;
-            document.getElementById('editDocEmail').value = email || id; // Bulletproof sync reference
-            document.getElementById('editName').value = name;
-            document.getElementById('editContact').value = contact;
-            document.getElementById('editRoll').value = roll !== 'N/A' ? roll : '';
-            document.getElementById('editSec').value = sec || 'A';
-            openModal('editStudentModal');
+        // ================= EDIT MODAL CONTROLS =================
+        function toggleEditStream() {
+            const cls = document.getElementById('editClass').value;
+            const grp = document.getElementById('editStreamGroup');
+            if (cls === '11' || cls === '12') {
+                grp.classList.remove('hidden');
+            } else {
+                grp.classList.add('hidden');
+                document.getElementById('editStream').value = 'General';
+            }
         }
 
-        // ================= DUAL-WRITE FIX (BULLETPROOF SYNC) =================
-        async function updateStudentProfile() {
-            const docId = document.getElementById('editDocId').value;
-            const docEmail = document.getElementById('editDocEmail').value.toLowerCase();
-            const name = document.getElementById('editName').value.trim();
-            const roll = document.getElementById('editRoll').value.trim();
-            const sec = document.getElementById('editSec').value;
+        function openEditByIndex(idx) {
+            const s = filteredStudents[idx];
+            if (!s) return;
 
-            if (!name) return alert("Student name is required!");
+            document.getElementById('editStudentIndex').value = String(idx);
+            document.getElementById('editName').value = s.username || s.fullName || s.name || '';
+            document.getElementById('editContact').value = s.email || s.id || '';
+            document.getElementById('editPhone').value = s.phone || s.phoneNumber || '';
+            document.getElementById('editRoll').value = s.rollNo || s.roll || '';
+
+            const normCls = normalizeClassValue(s.studentClass || s.class || s.className || '');
+            document.getElementById('editClass').value = normCls || '';
+            document.getElementById('editSec').value = String(s.section || s.sec || 'A').toUpperCase();
+            document.getElementById('editStream').value = s.stream || 'General';
+            toggleEditStream();
+
+            document.getElementById('editStudentModal').classList.add('open');
+            setTimeout(() => document.getElementById('editName').focus(), 100);
+        }
+
+        function closeEditModal() {
+            document.getElementById('editStudentModal').classList.remove('open');
+        }
+
+        function handleBackdropClick(e) {
+            if (e.target && e.target.id === 'editStudentModal') {
+                closeEditModal();
+            }
+        }
+
+        // ================= BULLETPROOF DUAL-COLLECTION SYNC (UID + STUDENTS) =================
+        async function updateStudentProfile() {
+            if (!isAuthorized) return;
+            const idx = parseInt(document.getElementById('editStudentIndex').value, 10);
+            const student = filteredStudents[idx];
+            if (!student) return;
+
+            const name = document.getElementById('editName').value.trim();
+            const phone = document.getElementById('editPhone').value.trim();
+            const cls = document.getElementById('editClass').value;
+            const sec = document.getElementById('editSec').value;
+            const roll = document.getElementById('editRoll').value.trim();
+            const stm = (cls === '11' || cls === '12') ? document.getElementById('editStream').value : 'General';
+
+            if (!name) {
+                showToast("Student name is required.", true);
+                return;
+            }
 
             const btn = document.getElementById('btnSaveData');
-            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Saving...`;
             btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Saving...`;
 
             try {
                 const updates = {
-                    username: name, name: name, fullName: name,
-                    rollNo: roll, roll: roll,
-                    section: sec, sec: sec,
+                    username: name,
+                    name: name,
+                    fullName: name,
+                    phone: phone,
+                    studentClass: cls,
+                    class: cls,
+                    section: sec,
+                    sec: sec,
+                    stream: stm,
+                    rollNo: roll,
+                    roll: roll,
                     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                 };
+                if (student.email) updates.email = String(student.email).toLowerCase().trim();
 
-                let promises = [];
-                
-                // 1. Force update the 'users' collection (which uses email as ID)
-                if (docEmail && docEmail.includes('@')) {
-                    promises.push(db.collection('users').doc(docEmail).set(updates, {merge: true}).catch(()=>{}));
-                } else {
-                    promises.push(db.collection('users').doc(docId).set(updates, {merge: true}).catch(()=>{}));
+                const promises = [];
+
+                // 1. Update every exact doc in `users` (preserves real Firebase UID & role)
+                if (student.userDocIds && student.userDocIds.size > 0) {
+                    student.userDocIds.forEach(uid => {
+                        promises.push(db.collection('users').doc(uid).set(updates, { merge: true }));
+                    });
                 }
 
-                // 2. Force update the 'students' collection (which uses Auto-ID, we query by email)
-                const studentQuery = await db.collection('students').where('email', '==', docEmail).get();
-                if (!studentQuery.empty) {
-                    studentQuery.forEach(doc => {
-                        promises.push(db.collection('students').doc(doc.id).set(updates, {merge: true}).catch(()=>{}));
+                // 2. Update every exact doc in `students` (or create one linked to UID so Attendance/Assignments match)
+                if (student.studentDocIds && student.studentDocIds.size > 0) {
+                    student.studentDocIds.forEach(sid => {
+                        promises.push(db.collection('students').doc(sid).set(updates, { merge: true }));
                     });
                 } else {
-                    // Fallback to original ID just in case
-                    promises.push(db.collection('students').doc(docId).set(updates, {merge: true}).catch(()=>{}));
+                    const primaryId = (student.userDocIds && student.userDocIds.size > 0)
+                        ? Array.from(student.userDocIds)[0]
+                        : student.id;
+                    const studentPayload = { ...updates, role: 'student', uid: primaryId };
+                    promises.push(db.collection('students').doc(primaryId).set(studentPayload, { merge: true }));
+                    student.studentDocIds.add(primaryId);
                 }
-                
+
                 await Promise.all(promises);
 
-                // LOCAL ARRAY UPDATE: Instant UI Change without refresh
-                const idx = allStudents.findIndex(s => s.docEmail === docEmail || s.id === docId);
-                if(idx > -1) {
-                    allStudents[idx].username = name;
-                    allStudents[idx].name = name;
-                    allStudents[idx].rollNo = roll;
-                    allStudents[idx].section = sec;
-                    allStudents[idx].sec = sec;
-                }
-
-                alert("✅ Profile updated and synced perfectly.");
-                closeModal('editStudentModal');
-                renderStudents(); // Re-render instantly
-
-            } catch (e) {
-                alert("Failed to update profile.");
-            }
-
-            btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Save & Sync Changes`;
-            btn.disabled = false;
-        }
-
-        // ================= BULLETPROOF DELETE =================
-        async function deleteStudent(id, docEmail) {
-            if (!confirm("Are you sure you want to delete this student account permanently from the entire database?")) return;
-            try {
-                let promises = [];
-                // Delete from users collection
-                if (docEmail && docEmail.includes('@')) {
-                    promises.push(db.collection('users').doc(docEmail).delete().catch(()=>{}));
-                }
-                promises.push(db.collection('users').doc(id).delete().catch(()=>{}));
-                
-                // Delete from students collection
-                promises.push(db.collection('students').doc(id).delete().catch(()=>{}));
-                const studentQuery = await db.collection('students').where('email', '==', docEmail).get();
-                studentQuery.forEach(doc => {
-                    promises.push(db.collection('students').doc(doc.id).delete().catch(()=>{}));
+                // Update local state immediately
+                Object.assign(student, {
+                    username: name,
+                    name: name,
+                    fullName: name,
+                    phone: phone,
+                    studentClass: cls,
+                    class: cls,
+                    section: sec,
+                    sec: sec,
+                    stream: stm,
+                    rollNo: roll,
+                    roll: roll
                 });
 
-                await Promise.all(promises);
-                
-                // Remove from local array instantly
-                allStudents = allStudents.filter(s => s.id !== id && s.docEmail !== docEmail);
-                renderStudents(); 
-                alert("🗑️ Student removed securely from all databases.");
+                sortStudents();
+                closeEditModal();
+                renderStudents();
+                showToast("Student profile saved and synced.");
             } catch (e) {
-                alert("Failed to delete user account.");
+                showToast("Could not update profile. Check permissions or network.", true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-check"></i> Save changes`;
+            }
+        }
+
+        // ================= BULLETPROOF DELETE (ALL TRACKED DOCS) =================
+        async function deleteStudentByIndex(idx) {
+            if (!isAuthorized) return;
+            const student = filteredStudents[idx];
+            if (!student) return;
+
+            const name = student.username || student.fullName || student.name || 'this student';
+            if (!confirm(`Remove "${name}" permanently from the school database? They will no longer be able to access the portal.`)) {
+                return;
+            }
+
+            try {
+                const promises = [];
+
+                if (student.userDocIds) {
+                    student.userDocIds.forEach(uid => {
+                        promises.push(db.collection('users').doc(uid).delete().catch(() => {}));
+                    });
+                }
+                if (student.studentDocIds) {
+                    student.studentDocIds.forEach(sid => {
+                        promises.push(db.collection('students').doc(sid).delete().catch(() => {}));
+                    });
+                }
+
+                // Cleanup any remaining email-matched docs in `students`
+                if (student.email) {
+                    const emailSnap = await db.collection('students').where('email', '==', student.email).get().catch(() => null);
+                    if (emailSnap) {
+                        emailSnap.forEach(doc => {
+                            promises.push(db.collection('students').doc(doc.id).delete().catch(() => {}));
+                        });
+                    }
+                }
+
+                await Promise.all(promises);
+
+                allStudents = allStudents.filter(s => s !== student);
+                renderStudents();
+                showToast("Student removed from database.");
+            } catch (e) {
+                showToast("Failed to delete student record.", true);
             }
         }
     </script>
