@@ -3,7 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="no-referrer">
     <title>E-Library Manager - SS KanhaiyaLal Agrawal</title>
+    <!-- Hide page until Firebase server verifies Admin/Teacher + Block iframe clickjacking -->
+    <script>
+        document.documentElement.style.display = 'none';
+        if (window.top !== window.self) {
+            window.top.location = window.self.location;
+        }
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -32,7 +42,6 @@
             z-index: -1;
         }
 
-        /* 900px Exact Sizing from Student Reference */
         .container { width: 100%; max-width: 900px; padding-bottom: 40px; }
 
         .animated-btn { transition: all 0.25s ease; cursor: pointer; will-change: transform; }
@@ -57,7 +66,7 @@
         .view-title { font-size: 15px; font-weight: 600; color: #eab308; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 12px 16px; border-radius: 10px; border: 1px solid #334155; }
         .view-title-left { display: flex; align-items: center; gap: 8px; }
 
-        /* === ENGINE FIX: SEARCH BAR UI === */
+        /* === SEARCH BAR UI === */
         .search-wrapper { position: relative; width: 100%; margin-bottom: 16px; }
         .search-wrapper i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 13px; }
         .search-wrapper .input-box { padding-left: 38px; }
@@ -75,7 +84,7 @@
         .strip-arrow { color: #64748b; font-size: 14px; transition: transform 0.3s; }
         .strip:hover .strip-arrow { transform: translateX(5px); color: #38bdf8; }
 
-        /* === INLINE FORM CARDS (No Popups) === */
+        /* === INLINE FORM CARDS === */
         .form-card { background: #1e293b; border: 1px solid rgba(56,189,248,0.3); border-radius: 14px; padding: 22px; margin-bottom: 25px; box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
         .form-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 15px; margin-bottom: 18px; }
         .form-header h3 { font-size: 15.5px; font-weight: 600; color: #38bdf8; display: flex; align-items: center; gap: 8px; }
@@ -98,6 +107,7 @@
 
         .btn-submit { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff; border: 1px solid #0369a1; padding: 12px; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px; transition: 0.2s; box-shadow: 0 4px 10px rgba(2, 132, 199, 0.2); }
         .btn-submit:hover { background: #0369a1; transform: translateY(-1px); }
+        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
 
         /* === CATEGORIES GRID === */
         .categories-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 15px; }
@@ -118,7 +128,7 @@
         .file-meta { font-size: 11px; color: #64748b; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 
         /* === ACTION BUTTONS === */
-        .card-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+        .card-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 8px; }
         .btn-action { background: #0f172a; border: 1px solid #334155; color: #cbd5e1; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: 0.3s; text-decoration: none; }
         .btn-action:hover { background: #334155; color: #ffffff; border-color: #475569; }
         
@@ -130,20 +140,13 @@
         @media (max-width: 600px) {
             .top-bar { flex-direction: column; align-items: flex-start; gap: 12px; }
             .header-actions { width: 100%; justify-content: space-between; }
-            .form-row { grid-template-columns: 1fr; gap: 14px; margin-bottom: 0;}
+            .form-row { grid-template-columns: 1fr; gap: 14px; margin-bottom: 0; }
             .file-card { flex-direction: column; align-items: flex-start; gap: 14px; }
             .card-actions { width: 100%; }
         }
     </style>
 </head>
 <body>
-
-    <script>
-        document.addEventListener('contextmenu', event => event.preventDefault());
-        document.onkeydown = function(e) {
-            if(e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 'I'.charCodeAt(0) || e.keyCode == 'C'.charCodeAt(0) || e.keyCode == 'J'.charCodeAt(0))) || (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0))) return false; 
-        }
-    </script>
 
     <div class="container fade-in">
         
@@ -163,7 +166,7 @@
             </div>
         </div>
 
-        <!-- ================= CATEGORIES VIEW (Main Hub) ================= -->
+        <!-- ================= CATEGORIES VIEW ================= -->
         <div id="categoriesView" class="fade-in">
             
             <!-- Action Strips -->
@@ -207,7 +210,6 @@
                         <input type="text" id="catDesc" class="input-box" placeholder="Folder details...">
                     </div>
                 </div>
-                <!-- Class & Stream logic for Folders -->
                 <div class="form-row">
                     <div class="form-field">
                         <label>Target Class (Visibility)</label>
@@ -234,7 +236,7 @@
                     </div>
                 </div>
 
-                <button class="btn-submit" onclick="saveCategory()"><i class="fa-solid fa-folder-open"></i> Create Folder</button>
+                <button class="btn-submit" id="btnSaveCat" onclick="saveCategory()"><i class="fa-solid fa-folder-open"></i> Create Folder</button>
             </div>
 
             <!-- INLINE FORM: Upload Material -->
@@ -287,10 +289,9 @@
                 </div>
 
                 <div class="form-field">
-                    <!-- ENGINE FIX: 700KB LIMIT -->
-                    <label>PDF Attachment (Max 700KB) OR Link</label>
+                    <label>PDF/Image Attachment (Max 700KB) OR Link</label>
                     <div class="file-box">
-                        <input type="file" accept="application/pdf,image/*" onchange="handleFileUpload(event, 'docFileStatus')">
+                        <input type="file" id="docFile" accept="application/pdf,image/png,image/jpeg,image/webp" onchange="handleFileUpload(event, 'docFileStatus')">
                         <div class="file-msg" id="docFileStatus"><i class="fa-solid fa-paperclip"></i> Tap to attach PDF file</div>
                     </div>
                     <input type="url" id="docLink" class="input-box" placeholder="Or paste Google Drive link here..." style="margin-top: 10px;">
@@ -306,7 +307,6 @@
                 </div>
             </div>
             
-            <!-- ENGINE FIX: ADDED CATEGORY SEARCH -->
             <div class="search-wrapper">
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <input type="text" id="searchCategory" class="input-box search-input" placeholder="Search folders by name or class..." onkeyup="renderCategories()">
@@ -317,7 +317,7 @@
             </div>
         </div>
 
-        <!-- ================= FILES VIEW (Inside a Category) ================= -->
+        <!-- ================= FILES VIEW ================= -->
         <div id="filesView" class="hidden fade-in">
             <div class="view-title">
                 <div class="view-title-left" id="currentCategoryTitle">
@@ -325,7 +325,6 @@
                 </div>
             </div>
 
-            <!-- ENGINE FIX: ADDED FILES SEARCH -->
             <div class="search-wrapper">
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <input type="text" id="searchFile" class="input-box search-input" placeholder="Search files by title or class..." onkeyup="renderFilesList()">
@@ -338,273 +337,11 @@
 
     </div>
 
-    <!-- Firebase Scripts -->
+    <!-- Firebase Scripts (Auth included for strict rules) -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
     <script>
-        const firebaseConfig = {
-            apiKey: "AIzaSyA1mrLB5XX6KgDTHyEDEoOhujQWcXHsbn4",
-            authDomain: "ss-kanhaiyalal-agrawal.firebaseapp.com",
-            projectId: "ss-kanhaiyalal-agrawal",
-            storageBucket: "ss-kanhaiyalal-agrawal.firebasestorage.app",
-            messagingSenderId: "776171239833",
-            appId: "1:776171239833:web:39eea44420db97384b3b08"
-        };
-        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-        const db = firebase.firestore();
-
-        let allCategories = [];
-        let allFiles = [];
-        let activeCategoryName = "";
-        let uploadedFileBase64 = '';
-
-        window.onload = function() {
-            setupRealtimeCategories();
-        };
-
-        // --- VIEW MANAGEMENT ---
-        function toggleForm(formId) {
-            const form = document.getElementById(formId);
-            if (form.classList.contains('hidden')) {
-                uploadedFileBase64 = '';
-                document.querySelectorAll('.file-msg').forEach(el => el.innerHTML = '<i class="fa-solid fa-paperclip"></i> Tap to attach file');
-                
-                if(formId === 'categoryForm') document.getElementById('uploadForm').classList.add('hidden');
-                if(formId === 'uploadForm') document.getElementById('categoryForm').classList.add('hidden');
-
-                form.classList.remove('hidden');
-            } else {
-                form.classList.add('hidden');
-            }
-        }
-
-        function showCategoriesView() {
-            document.getElementById('filesView').classList.add('hidden');
-            document.getElementById('categoriesView').classList.remove('hidden');
-            document.getElementById('backToCategoriesBtn').classList.add('hidden');
-            activeCategoryName = "";
-        }
-
-        function toggleStreamLogic(groupId, classVal) {
-            const group = document.getElementById(groupId);
-            if(classVal === '11' || classVal === '12') {
-                group.classList.remove('hidden');
-            } else {
-                group.classList.add('hidden');
-            }
-        }
-
-        function getAutoIcon(categoryName) {
-            const name = (categoryName || '').toLowerCase();
-            if (name.includes('phys')) return 'fa-atom';
-            if (name.includes('chem')) return 'fa-flask';
-            if (name.includes('math') || name.includes('calc')) return 'fa-calculator';
-            if (name.includes('bio')) return 'fa-dna';
-            if (name.includes('eng') || name.includes('hindi') || name.includes('lit')) return 'fa-book-open';
-            if (name.includes('computer') || name.includes('it') || name.includes('cs')) return 'fa-laptop-code';
-            if (name.includes('history') || name.includes('sst') || name.includes('geo')) return 'fa-landmark';
-            if (name.includes('econ') || name.includes('commerce') || name.includes('acc')) return 'fa-chart-pie';
-            return 'fa-book';
-        }
-
-        // --- ENGINE FIX: FILE CRASH PREVENTER ---
-        function handleFileUpload(event, statusId) {
-            const file = event.target.files[0];
-            const statusBox = document.getElementById(statusId);
-            if (!file) return;
-            
-            if (file.size > 700 * 1024) {
-                alert("⚠️ File exceeds 700KB. Firestore database cannot save PDFs larger than this directly. Please compress it or use a Google Drive link below.");
-                event.target.value = '';
-                uploadedFileBase64 = '';
-                statusBox.innerHTML = '<i class="fa-solid fa-paperclip"></i> Tap to attach file';
-                return;
-            }
-            const reader = new FileReader();
-            reader.onload = e => {
-                uploadedFileBase64 = e.target.result;
-                statusBox.innerHTML = `<i class="fa-solid fa-check" style="color:#4ade80;"></i> Attached`;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        // --- ENGINE FIX: FETCH & SEARCH FOLDERS ---
-        function setupRealtimeCategories() {
-            // Removed orderBy to prevent missing documents bug
-            db.collection('library_categories').onSnapshot(snap => {
-                allCategories = [];
-                const selectEl = document.getElementById('docCategory');
-                selectEl.innerHTML = '';
-                
-                snap.forEach(doc => {
-                    const data = doc.data();
-                    allCategories.push({id: doc.id, ...data});
-                });
-
-                // Safe JS sorting
-                allCategories.sort((a,b) => (b.createdAt?.seconds || Infinity) - (a.createdAt?.seconds || Infinity));
-
-                allCategories.forEach(cat => {
-                    selectEl.innerHTML += `<option value="${cat.name}">${cat.name}</option>`;
-                });
-                renderCategories();
-            });
-        }
-
-        function renderCategories() {
-            const cont = document.getElementById('categoriesGridContainer');
-            const searchQ = (document.getElementById('searchCategory')?.value || '').toLowerCase().trim();
-
-            const filtered = allCategories.filter(cat => {
-                let text = `${cat.name} ${cat.description} ${cat.class} ${cat.stream}`.toLowerCase();
-                return text.includes(searchQ);
-            });
-
-            if(filtered.length === 0) { cont.innerHTML = '<div class="no-data">No folders match your search.</div>'; return; }
-            cont.innerHTML = '';
-            
-            filtered.forEach(cat => {
-                const iconClass = cat.icon || getAutoIcon(cat.name);
-                const streamDisp = (cat.class === '11' || cat.class === '12') && cat.stream && cat.stream !== 'All' ? `(${cat.stream})` : '';
-                const visibilityText = cat.class === 'All' || !cat.class ? 'All Classes' : `Class ${cat.class} ${streamDisp}`;
-
-                cont.innerHTML += `
-                    <div class="category-card animated-btn">
-                        <div onclick="openCategoryFiles('${cat.name.replace(/'/g, "\\'")}')" style="flex-grow: 1;">
-                            <div class="category-icon"><i class="fa-solid ${iconClass}"></i></div>
-                            <div class="category-name">${cat.name}</div>
-                            <div style="font-size:11.5px; color:#94a3b8; margin-top:6px;">${cat.description || 'Study materials'}</div>
-                            <div style="font-size:10.5px; color:#eab308; margin-top:8px; font-weight:600;"><i class="fa-solid fa-users"></i> Visible to: ${visibilityText}</div>
-                        </div>
-                        <div class="card-actions" style="margin-top: 15px; border-top: 1px solid #334155; padding-top: 12px;">
-                            <button class="btn-action" style="background:transparent; border:none; padding:0; color:#38bdf8;" onclick="openCategoryFiles('${cat.name.replace(/'/g, "\\'")}')"><i class="fa-solid fa-folder-open"></i> Open</button>
-                            <button class="btn-action delete" style="background:transparent; border:none; padding:0;" onclick="deleteDoc('library_categories', '${cat.id}')"><i class="fa-solid fa-trash"></i></button>
-                        </div>
-                    </div>
-                `;
-            });
-        }
-
-        async function saveCategory() {
-            const name = document.getElementById('catName').value.trim();
-            const desc = document.getElementById('catDesc').value.trim();
-            const cls = document.getElementById('catClass').value;
-            const stm = (cls === '11' || cls === '12') ? document.getElementById('catStream').value : 'All';
-
-            if(!name) return alert("Please enter a folder name.");
-            
-            await db.collection('library_categories').add({ 
-                name: name, 
-                description: desc, 
-                class: cls, 
-                stream: stm, 
-                createdAt: firebase.firestore.FieldValue.serverTimestamp() 
-            });
-            
-            toggleForm('categoryForm');
-            document.getElementById('catName').value = '';
-            document.getElementById('catDesc').value = '';
-        }
-
-        // --- ENGINE FIX: FETCH & SEARCH FILES ---
-        function openCategoryFiles(name) {
-            activeCategoryName = name;
-            document.getElementById('currentCategoryTitle').innerHTML = `<i class="fa-solid fa-book"></i> ${name} Materials`;
-            document.getElementById('categoriesView').classList.add('hidden');
-            document.getElementById('filesView').classList.remove('hidden');
-            document.getElementById('backToCategoriesBtn').classList.remove('hidden');
-            
-            // Clear Search Box
-            if(document.getElementById('searchFile')) document.getElementById('searchFile').value = '';
-            loadFilesForCategory();
-        }
-
-        function loadFilesForCategory() {
-            const cont = document.getElementById('filesListContainer');
-            cont.innerHTML = '<div class="no-data"><i class="fa-solid fa-spinner fa-spin"></i> Loading files...</div>';
-            
-            db.collection('library_files').where('category', '==', activeCategoryName).onSnapshot(snap => {
-                allFiles = [];
-                snap.forEach(doc => allFiles.push({id: doc.id, ...doc.data()}));
-                
-                // Safe JS sorting
-                allFiles.sort((a,b) => (b.timestamp?.seconds || Infinity) - (a.timestamp?.seconds || Infinity));
-                renderFilesList();
-            });
-        }
-
-        function renderFilesList() {
-            const cont = document.getElementById('filesListContainer');
-            const searchQ = (document.getElementById('searchFile')?.value || '').toLowerCase().trim();
-
-            const filtered = allFiles.filter(file => {
-                let text = `${file.title} ${file.description} ${file.class} ${file.stream}`.toLowerCase();
-                return text.includes(searchQ);
-            });
-
-            if(filtered.length === 0) { cont.innerHTML = '<div class="no-data">No documents match your search.</div>'; return; }
-            cont.innerHTML = '';
-            
-            filtered.forEach(file => {
-                const streamTxt = (file.class === '11' || file.class === '12') && file.stream && file.stream !== 'All' ? `(${file.stream})` : '';
-                const dateTxt = file.timestamp ? new Date(file.timestamp.toDate()).toLocaleDateString('en-GB') : 'Recent';
-                const visibilityText = file.class === 'All' || !file.class ? 'All Classes' : `Class ${file.class} ${streamTxt}`;
-                
-                cont.innerHTML += `
-                    <div class="file-card animated-btn">
-                        <div class="file-info">
-                            <div class="file-pdf-icon"><i class="fa-solid fa-file-pdf"></i></div>
-                            <div class="file-details">
-                                <h4>${file.title || 'Document'}</h4>
-                                <p>${file.description || 'Uploaded study material'}</p>
-                                <div class="file-meta">
-                                    <span><i class="fa-regular fa-calendar"></i> ${dateTxt}</span>
-                                    <span style="color:#eab308;"><i class="fa-solid fa-users"></i> ${visibilityText}</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-actions" style="margin-top:0; border:none; padding:0; flex-shrink:0;">
-                            <a href="${file.fileUrl}" target="_blank" class="btn-action" style="color:#38bdf8;"><i class="fa-solid fa-eye"></i> View</a>
-                            <button class="btn-action delete" style="border:none;" onclick="deleteDoc('library_files', '${file.id}')"><i class="fa-solid fa-trash"></i></button>
-                        </div>
-                    </div>
-                `;
-            });
-        }
-
-        async function saveDocument() {
-            const cat = document.getElementById('docCategory').value;
-            const title = document.getElementById('docTitle').value.trim();
-            const cls = document.getElementById('docClass').value;
-            const stm = (cls==='11'||cls==='12') ? document.getElementById('docStream').value : 'All';
-            const desc = document.getElementById('docDesc').value.trim();
-            const link = document.getElementById('docLink').value.trim();
-            const fileUrl = uploadedFileBase64 || link;
-
-            if(!cat || !title || !fileUrl) return alert("Category, Title, and File are required!");
-            
-            document.getElementById('btnSaveDoc').innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Uploading...`;
-            
-            await db.collection('library_files').add({ 
-                category: cat, title: title, class: cls, stream: stm, description: desc, fileUrl: fileUrl, 
-                timestamp: firebase.firestore.FieldValue.serverTimestamp() 
-            });
-            
-            toggleForm('uploadForm');
-            document.getElementById('btnSaveDoc').innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Upload to Library`;
-            document.getElementById('docTitle').value = '';
-            document.getElementById('docDesc').value = '';
-            document.getElementById('docLink').value = '';
-            uploadedFileBase64 = '';
-            document.getElementById('docFileStatus').innerHTML = '<i class="fa-solid fa-paperclip"></i> Tap to attach PDF file';
-        }
-
-        async function deleteDoc(collection, id) {
-            if(!confirm("Are you sure you want to delete this permanently?")) return;
-            await db.collection(collection).doc(id).delete();
-        }
-
-    </script>
-</body>
-</html>
+        // ================= ANTI-INSPECT & SHORTCUT PROTECTION =================
+        (function enableAntiInspect() {
