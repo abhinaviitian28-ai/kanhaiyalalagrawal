@@ -3,7 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="no-referrer">
     <title>Exam & Syllabus Hub - SS KanhaiyaLal Agrawal</title>
+    <!-- Hide page until Firebase server verifies Admin/Teacher + Block iframe clickjacking -->
+    <script>
+        document.documentElement.style.display = 'none';
+        if (window.top !== window.self) {
+            window.top.location = window.self.location;
+        }
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -41,25 +51,27 @@
             z-index: -1;
         }
 
-        /* 950px Exact Sizing */
         .container { width: 100%; max-width: 950px; padding-bottom: 40px; }
 
         .animated-btn { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; will-change: transform; }
         .animated-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(56, 189, 248, 0.15); }
         .animated-btn:active { transform: scale(0.97); }
 
-        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        .fade-in { animation: fadeIn 0.35s ease-out forwards; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
         .hidden { display: none !important; }
 
-        /* === TOP BAR (XYZ THEME) === */
+        /* === TOP BAR === */
         .top-bar { display: flex; justify-content: space-between; align-items: center; background: #111827; padding: 14px 20px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap; gap: 12px; }
         .brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: var(--text); }
         .brand i { background: rgba(56, 189, 248, 0.1); padding: 9px; border-radius: 10px; color: var(--primary); font-size: 16px; border: 1px solid rgba(56, 189, 248, 0.2); }
         
-        .btn-dashboard { background: rgba(56, 189, 248, 0.1); color: var(--primary); text-decoration: none; padding: 8px 16px; border-radius: 9px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; border: 1px solid var(--border); transition: 0.2s; }
+        .top-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .btn-dashboard { background: rgba(56, 189, 248, 0.1); color: var(--primary); text-decoration: none; padding: 8px 16px; border-radius: 9px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; border: 1px solid var(--border); transition: 0.2s; cursor: pointer; }
         .btn-dashboard:hover { background: var(--primary); color: var(--bg); }
+        .btn-back-top { background: rgba(255,255,255,0.06); color: #e2e8f0; padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,0.12); transition: 0.2s; cursor: pointer; }
+        .btn-back-top:hover { background: rgba(255,255,255,0.14); border-color: var(--primary); color: #fff; }
 
         /* === MAIN HUB CARDS === */
         .main-hubs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 25px; }
@@ -72,65 +84,68 @@
         .hub-main-footer { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--primary); font-weight: 600; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.05); }
 
         /* Breadcrumb & Section Header */
-        .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--subtext); margin-bottom: 18px; flex-wrap: wrap; }
+        .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--subtext); margin-bottom: 16px; flex-wrap: wrap; }
         .breadcrumb span { color: var(--primary); cursor: pointer; font-weight: 500; }
         .breadcrumb span:hover { text-decoration: underline; }
 
-        .section-header { background: #162133; padding: 14px 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
+        .section-header { background: #162133; padding: 14px 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 12px; }
         .section-title { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--primary); text-transform: uppercase; }
+        .btn-quick-add { background: rgba(56, 189, 248, 0.15); color: var(--primary); border: 1px solid var(--border); padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.2s; }
+        .btn-quick-add:hover { background: var(--primary); color: var(--bg); }
 
-        /* === XYZ THEME ACTION STRIPS === */
-        .action-strip-container { display: flex; flex-direction: column; gap: 14px; margin-bottom: 25px; }
-        .strip { display: flex; justify-content: space-between; align-items: center; background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 18px 20px; cursor: pointer; transition: 0.25s; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+        /* === ACTION STRIPS === */
+        .action-strip-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 22px; }
+        .strip { display: flex; justify-content: space-between; align-items: center; background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px 18px; cursor: pointer; transition: 0.25s; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
         .strip:hover { border-color: var(--primary); background: #162133; transform: translateY(-2px); }
         
-        .strip-left { display: flex; align-items: center; gap: 18px; }
-        .strip-icon { width: 48px; height: 48px; background: rgba(56, 189, 248, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 20px; flex-shrink: 0; border: 1px solid rgba(56, 189, 248, 0.2); transition: 0.3s; }
+        .strip-left { display: flex; align-items: center; gap: 14px; }
+        .strip-icon { width: 44px; height: 44px; background: rgba(56, 189, 248, 0.1); border-radius: 11px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 18px; flex-shrink: 0; border: 1px solid rgba(56, 189, 248, 0.2); transition: 0.3s; }
         .strip:hover .strip-icon { background: var(--primary); color: var(--bg); }
-        .strip-text h3 { font-size: 15.5px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
-        .strip-text p { font-size: 12.5px; color: var(--subtext); }
-        .strip-arrow { color: #64748b; font-size: 16px; transition: transform 0.3s; }
-        .strip:hover .strip-arrow { transform: translateX(5px); color: var(--primary); }
+        .strip-text h3 { font-size: 14.5px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+        .strip-text p { font-size: 12px; color: var(--subtext); }
+        .strip-arrow { color: #64748b; font-size: 15px; transition: transform 0.3s; }
+        .strip:hover .strip-arrow { transform: translateX(4px); color: var(--primary); }
 
-        /* === ENGINE FIX: ADDED SEARCH BAR CSS === */
+        /* === SEARCH BAR === */
         .search-wrapper { position: relative; width: 100%; margin-bottom: 16px; }
         .search-wrapper i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--subtext); font-size: 13px; }
         .search-wrapper input { padding-left: 38px !important; }
 
         /* === INLINE FORM CARDS === */
-        .form-card { background: var(--card); border: 1px solid rgba(56,189,248,0.25); border-radius: 16px; padding: 25px; margin-bottom: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
-        .form-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 15px; margin-bottom: 20px; }
-        .form-header h3 { font-size: 16.5px; font-weight: 600; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+        .form-card { background: var(--card); border: 1px solid rgba(56,189,248,0.3); border-radius: 16px; padding: 24px; margin-bottom: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+        .form-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 14px; margin-bottom: 18px; }
+        .form-header h3 { font-size: 16px; font-weight: 600; color: var(--primary); display: flex; align-items: center; gap: 8px; }
         .btn-close-form { background: rgba(239, 68, 68, 0.1); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 6px; }
         .btn-close-form:hover { background: #ef4444; color: #fff; }
 
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-        .form-field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+        .form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
         .form-field label { font-size: 11.5px; font-weight: 600; color: var(--subtext); text-transform: uppercase; letter-spacing: 0.5px; }
         
         .input-box { width: 100%; background: #162133; border: 1px solid rgba(255,255,255,0.1); color: var(--text); padding: 12px 14px; border-radius: 10px; font-size: 13.5px; outline: none; transition: 0.2s; color-scheme: dark; }
         .input-box:focus { border-color: var(--primary); box-shadow: 0 0 10px rgba(56, 189, 248, 0.2); }
         select.input-box { cursor: pointer; }
-        textarea.input-box { resize: vertical; min-height: 100px; line-height: 1.5; }
+        textarea.input-box { resize: vertical; min-height: 90px; line-height: 1.5; }
 
-        .file-box { border: 1px dashed var(--primary); background: rgba(56, 189, 248, 0.05); padding: 18px; border-radius: 10px; text-align: center; position: relative; cursor: pointer; transition: 0.2s; }
+        .file-box { border: 1px dashed var(--primary); background: rgba(56, 189, 248, 0.05); padding: 16px; border-radius: 10px; text-align: center; position: relative; cursor: pointer; transition: 0.2s; }
         .file-box:hover { background: rgba(56, 189, 248, 0.1); }
         .file-box input[type="file"] { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-        .file-msg { color: var(--primary); font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .file-msg { color: var(--primary); font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; word-break: break-word; }
 
-        .btn-submit { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff; border: 1px solid rgba(56, 189, 248, 0.35); padding: 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px; transition: 0.2s; box-shadow: 0 4px 15px rgba(2, 132, 199, 0.25); }
+        .btn-submit { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff; border: 1px solid rgba(56, 189, 248, 0.35); padding: 13px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px; transition: 0.2s; box-shadow: 0 4px 15px rgba(2, 132, 199, 0.25); }
         .btn-submit:hover { background: #0284c7; transform: translateY(-1px); }
+        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
 
         /* === GRIDS & EXAM CARDS === */
-        .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 20px;}
-        .sub-card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; transition: 0.2s; }
+        .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 20px; }
+        .sub-card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; min-height: 145px; transition: 0.2s; }
         .sub-card:hover { border-color: var(--primary); background: #162133; }
         .sub-card-icon { width: 44px; height: 44px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.2); color: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 12px; }
         .sub-card-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .sub-card-desc { font-size: 12px; color: var(--subtext); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
         .exams-list { display: flex; flex-direction: column; gap: 14px; }
-        .exam-card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 22px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); position: relative; overflow: hidden; transition: 0.2s; }
+        .exam-card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); position: relative; overflow: hidden; transition: 0.2s; }
         .exam-card::before { content: ''; position: absolute; left: 0; top: 0; width: 4px; height: 100%; background: var(--primary); }
         .exam-card:hover { border-color: var(--primary); background: #162133; }
         
@@ -153,14 +168,13 @@
         .btn-delete { background: rgba(239, 68, 68, 0.1); color: #f87171; border-color: rgba(239, 68, 68, 0.3); margin-left: auto; }
         .btn-delete:hover { background: #ef4444; color: #fff; border-color: #ef4444; }
 
-        .no-data { color: var(--subtext); font-size: 13px; text-align: center; padding: 30px; background: rgba(30, 41, 59, 0.4); border: 1px dashed rgba(255,255,255,0.1); border-radius: 14px; width: 100%; }
+        .no-data { color: var(--subtext); font-size: 13px; text-align: center; padding: 30px; background: rgba(30, 41, 59, 0.4); border: 1px dashed rgba(255,255,255,0.1); border-radius: 14px; width: 100%; grid-column: 1 / -1; }
 
         @media (max-width: 650px) {
             .top-bar { flex-direction: column; align-items: flex-start; gap: 12px; }
-            .form-row { grid-template-columns: 1fr; gap: 16px; margin-bottom: 0;}
-            .form-field { margin-bottom: 16px; }
-            .strip-left { gap: 12px; }
-            .strip-icon { width: 42px; height: 42px; font-size: 18px; }
+            .top-actions { width: 100%; justify-content: space-between; }
+            .form-row { grid-template-columns: 1fr; gap: 0; margin-bottom: 0; }
+            .form-field { margin-bottom: 14px; }
             .exam-header { flex-direction: column; align-items: flex-start; }
             .exam-footer { flex-direction: column; align-items: flex-start; gap: 12px; }
             .card-actions { width: 100%; }
@@ -170,13 +184,6 @@
 </head>
 <body>
 
-    <script>
-        document.addEventListener('contextmenu', event => event.preventDefault());
-        document.onkeydown = function(e) {
-            if(e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 'I'.charCodeAt(0) || e.keyCode == 'C'.charCodeAt(0) || e.keyCode == 'J'.charCodeAt(0))) || (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0))) return false; 
-        }
-    </script>
-
     <div class="container fade-in">
         
         <!-- Top Bar -->
@@ -185,9 +192,14 @@
                 <i class="fa-solid fa-graduation-cap"></i>
                 <span>Exam & Syllabus Control</span>
             </div>
-            <a href="teacher_dashboard.html" class="btn-dashboard animated-btn">
-                <i class="fa-solid fa-house"></i> Dashboard
-            </a>
+            <div class="top-actions">
+                <button id="topBackBtn" class="btn-back-top hidden animated-btn" onclick="goBackOneStep()">
+                    <i class="fa-solid fa-arrow-left"></i> Back
+                </button>
+                <a href="teacher_dashboard.html" class="btn-dashboard animated-btn">
+                    <i class="fa-solid fa-house"></i> Dashboard
+                </a>
+            </div>
         </div>
 
         <!-- MAIN HUBS SELECTION -->
@@ -197,7 +209,7 @@
                     <div class="hub-main-icon"><i class="fa-solid fa-book-bookmark"></i></div>
                     <div class="hub-main-content">
                         <h3>Syllabus Manager</h3>
-                        <p>Upload new syllabus documents, create folders, and manage files.</p>
+                        <p>Create exam folders, upload chapter-wise syllabus PDFs, and organize by class.</p>
                     </div>
                     <div class="hub-main-footer">
                         <span>Open Manager</span><i class="fa-solid fa-arrow-right"></i>
@@ -208,7 +220,7 @@
                     <div class="hub-main-icon"><i class="fa-solid fa-calendar-days"></i></div>
                     <div class="hub-main-content">
                         <h3>Timetable Manager</h3>
-                        <p>Publish upcoming examination datesheets, timings, and download PDFs.</p>
+                        <p>Publish upcoming exam datesheets, timings, status, and downloadable PDFs.</p>
                     </div>
                     <div class="hub-main-footer">
                         <span>Open Manager</span><i class="fa-solid fa-arrow-right"></i>
@@ -225,109 +237,114 @@
                 <strong style="color:var(--text);" id="sylBreadcrumbText">Syllabus Categories</strong>
             </div>
 
-            <!-- List View for Syllabus -->
+            <!-- INLINE FORM: Add Category -->
+            <div class="form-card hidden fade-in" id="categoryForm">
+                <div class="form-header">
+                    <h3><i class="fa-solid fa-folder-plus"></i> Create Category</h3>
+                    <button class="btn-close-form" onclick="toggleForm('categoryForm')"><i class="fa-solid fa-xmark"></i> Close</button>
+                </div>
+                <div class="form-field">
+                    <label>Category Name</label>
+                    <input type="text" id="catName" class="input-box" placeholder="e.g. Term 1 Exams">
+                </div>
+                <div class="form-field">
+                    <label>Short Description</label>
+                    <input type="text" id="catDesc" class="input-box" placeholder="Details about this folder...">
+                </div>
+                <button class="btn-submit" id="btnSaveCat" onclick="saveCategory()"><i class="fa-solid fa-folder-plus"></i> Create Folder</button>
+            </div>
+
+            <!-- INLINE FORM: Upload Syllabus (Accessible from both Category List & Inside Folder) -->
+            <div class="form-card hidden fade-in" id="syllabusForm">
+                <div class="form-header">
+                    <h3><i class="fa-solid fa-file-arrow-up"></i> Upload Syllabus Document</h3>
+                    <button class="btn-close-form" onclick="toggleForm('syllabusForm')"><i class="fa-solid fa-xmark"></i> Close</button>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Select Category</label>
+                        <select id="sylCategory" class="input-box"></select>
+                    </div>
+                    <div class="form-field">
+                        <label>Subject / Title</label>
+                        <input type="text" id="sylTitle" class="input-box" placeholder="e.g. Class 10 Math">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Class Target</label>
+                        <select id="sylClass" class="input-box" onchange="toggleStreamLogic('sylStreamGroup', this.value)">
+                            <option value="All">All Classes</option>
+                            <option value="Nursery">Nursery</option>
+                            <option value="LKG">LKG</option>
+                            <option value="UKG">UKG</option>
+                            <option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option>
+                            <option value="4">4th</option><option value="5">5th</option><option value="6">6th</option>
+                            <option value="7">7th</option><option value="8">8th</option><option value="9">9th</option>
+                            <option value="10">10th</option><option value="11">11th</option><option value="12">12th</option>
+                        </select>
+                    </div>
+                    <div class="form-field hidden" id="sylStreamGroup">
+                        <label>Stream Target</label>
+                        <select id="sylStream" class="input-box">
+                            <option value="All">All Streams</option>
+                            <option value="PCM">Science (PCM)</option>
+                            <option value="PCB">Science (PCB)</option>
+                            <option value="Commerce">Commerce</option>
+                            <option value="Arts">Humanities / Arts</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-field">
+                    <label>Description / Instructions</label>
+                    <textarea id="sylDesc" class="input-box" placeholder="Any specific notes for students?"></textarea>
+                </div>
+                <div class="form-field">
+                    <label>PDF/Image Attachment (Max 700KB) OR Link</label>
+                    <div class="file-box">
+                        <input type="file" id="sylFile" accept="application/pdf,image/png,image/jpeg,image/webp" onchange="handleFileUpload(event, 'syl')">
+                        <div class="file-msg" id="sylFileStatus"><i class="fa-solid fa-paperclip"></i> Tap to attach file</div>
+                    </div>
+                    <input type="url" id="sylLink" class="input-box" placeholder="Or paste Google Drive link here..." style="margin-top: 10px;" oninput="clearAttachedFile('syl')">
+                </div>
+                <button class="btn-submit" id="btnSaveSyl" onclick="saveSyllabus()"><i class="fa-solid fa-upload"></i> Upload Document</button>
+            </div>
+
+            <!-- List View for Syllabus Categories -->
             <div id="syllabusListView">
                 <div class="action-strip-container">
                     <div class="strip animated-btn" onclick="toggleForm('categoryForm')">
                         <div class="strip-left">
                             <div class="strip-icon"><i class="fa-solid fa-folder-plus"></i></div>
                             <div class="strip-text">
-                                <h3>Create Syllabus Category</h3>
-                                <p>E.g. Unit Test 1, Half Yearly, Pre-Board</p>
+                                <h3>Create Category</h3>
+                                <p>Unit Test, Half Yearly, Pre-Board</p>
                             </div>
                         </div>
                         <i class="fa-solid fa-chevron-right strip-arrow"></i>
                     </div>
                     
-                    <div class="strip animated-btn" onclick="toggleForm('syllabusForm')">
+                    <div class="strip animated-btn" onclick="openSyllabusUpload()">
                         <div class="strip-left">
                             <div class="strip-icon"><i class="fa-solid fa-file-arrow-up"></i></div>
                             <div class="strip-text">
-                                <h3>Upload Syllabus Document</h3>
-                                <p>Upload PDF inside a specific category</p>
+                                <h3>Upload Syllabus</h3>
+                                <p>Add PDF inside any folder</p>
                             </div>
                         </div>
                         <i class="fa-solid fa-chevron-right strip-arrow"></i>
                     </div>
                 </div>
 
-                <!-- INLINE FORM: Add Category -->
-                <div class="form-card hidden fade-in" id="categoryForm">
-                    <div class="form-header">
-                        <h3><i class="fa-solid fa-folder-plus"></i> Create Category</h3>
-                        <button class="btn-close-form" onclick="toggleForm('categoryForm')"><i class="fa-solid fa-xmark"></i> Close</button>
-                    </div>
-                    <div class="form-field">
-                        <label>Category Name</label>
-                        <input type="text" id="catName" class="input-box" placeholder="e.g. Term 1 Exams">
-                    </div>
-                    <div class="form-field">
-                        <label>Short Description</label>
-                        <input type="text" id="catDesc" class="input-box" placeholder="Details about this folder...">
-                    </div>
-                    <button class="btn-submit" onclick="saveCategory()">Create Folder</button>
-                </div>
-
-                <!-- INLINE FORM: Upload Syllabus -->
-                <div class="form-card hidden fade-in" id="syllabusForm">
-                    <div class="form-header">
-                        <h3><i class="fa-solid fa-file-arrow-up"></i> Upload Document</h3>
-                        <button class="btn-close-form" onclick="toggleForm('syllabusForm')"><i class="fa-solid fa-xmark"></i> Close</button>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-field">
-                            <label>Select Category</label>
-                            <select id="sylCategory" class="input-box"></select>
-                        </div>
-                        <div class="form-field">
-                            <label>Subject / Title</label>
-                            <input type="text" id="sylTitle" class="input-box" placeholder="e.g. Class 10 Math">
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-field">
-                            <label>Class Target</label>
-                            <select id="sylClass" class="input-box" onchange="toggleStreamLogic('sylStreamGroup', this.value)">
-                                <option value="All">All Classes</option>
-                                <option value="Nursery">Nursery</option>
-                                <option value="LKG">LKG</option>
-                                <option value="UKG">UKG</option>
-                                <option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option>
-                                <option value="4">4th</option><option value="5">5th</option><option value="6">6th</option>
-                                <option value="7">7th</option><option value="8">8th</option><option value="9">9th</option>
-                                <option value="10">10th</option><option value="11">11th</option><option value="12">12th</option>
-                            </select>
-                        </div>
-                        <div class="form-field hidden" id="sylStreamGroup">
-                            <label>Stream Target</label>
-                            <select id="sylStream" class="input-box">
-                                <option value="All">All Streams</option>
-                                <option value="PCM">Science (PCM)</option>
-                                <option value="PCB">Science (PCB)</option>
-                                <option value="Commerce">Commerce</option>
-                                <option value="Arts">Humanities / Arts</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-field">
-                        <label>Description / Instructions</label>
-                        <textarea id="sylDesc" class="input-box" placeholder="Any specific notes for students?"></textarea>
-                    </div>
-                    <div class="form-field">
-                        <!-- ENGINE FIX 1: Max 700KB -->
-                        <label>PDF Attachment (Max 700KB) OR Link</label>
-                        <div class="file-box">
-                            <input type="file" accept="application/pdf,image/*" onchange="handleFileUpload(event, 'sylFileStatus')">
-                            <div class="file-msg" id="sylFileStatus"><i class="fa-solid fa-paperclip"></i> Tap to attach file</div>
-                        </div>
-                        <input type="url" id="sylLink" class="input-box" placeholder="Or paste link here..." style="margin-top: 10px;">
-                    </div>
-                    <button class="btn-submit" id="btnSaveSyl" onclick="saveSyllabus()"><i class="fa-solid fa-upload"></i> Upload Document</button>
-                </div>
-
                 <div class="section-header">
                     <div class="section-title"><i class="fa-solid fa-folder-open"></i> Existing Folders</div>
                 </div>
+
+                <div class="search-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchCategory" class="input-box" placeholder="Search folders..." onkeyup="renderCategories()">
+                </div>
+
                 <div class="grid-cards" id="categoriesGridContainer">
                     <div class="no-data"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</div>
                 </div>
@@ -335,11 +352,13 @@
 
             <!-- Documents Inside Category View -->
             <div id="syllabusDocsView" class="hidden">
-                <div class="section-header" style="margin-bottom: 8px;">
+                <div class="section-header">
                     <div class="section-title" id="subjectsHeaderTitle"><i class="fa-solid fa-book"></i> Uploaded Documents</div>
+                    <button class="btn-quick-add" onclick="openSyllabusUpload(currentCategory)">
+                        <i class="fa-solid fa-plus"></i> Upload Here
+                    </button>
                 </div>
                 
-                <!-- ENGINE FIX 3: ADDED SEARCH BAR -->
                 <div class="search-wrapper">
                     <i class="fa-solid fa-magnifying-glass"></i>
                     <input type="text" id="searchSubject" class="input-box" placeholder="Search syllabus by title, class or stream..." onkeyup="renderSubjects()">
@@ -441,22 +460,20 @@
                 </div>
 
                 <div class="form-field">
-                    <!-- ENGINE FIX 1: Max 700KB -->
-                    <label>PDF Attachment (Max 700KB) OR Link</label>
+                    <label>PDF/Image Attachment (Max 700KB) OR Link</label>
                     <div class="file-box">
-                        <input type="file" accept="application/pdf,image/*" onchange="handleFileUpload(event, 'exFileStatus')">
+                        <input type="file" id="exFile" accept="application/pdf,image/png,image/jpeg,image/webp" onchange="handleFileUpload(event, 'ex')">
                         <div class="file-msg" id="exFileStatus"><i class="fa-solid fa-paperclip"></i> Tap to attach datesheet</div>
                     </div>
-                    <input type="url" id="exLink" class="input-box" placeholder="Or paste link here..." style="margin-top: 10px;">
+                    <input type="url" id="exLink" class="input-box" placeholder="Or paste Google Drive link here..." style="margin-top: 10px;" oninput="clearAttachedFile('ex')">
                 </div>
                 <button class="btn-submit" id="btnSaveEx" onclick="saveExam()"><i class="fa-solid fa-paper-plane"></i> Publish Timetable</button>
             </div>
 
-            <div class="section-header" style="margin-bottom: 8px;">
+            <div class="section-header">
                 <div class="section-title"><i class="fa-solid fa-clock"></i> Active Timetables</div>
             </div>
 
-            <!-- ENGINE FIX 3: ADDED SEARCH BAR -->
             <div class="search-wrapper">
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <input type="text" id="searchExam" class="input-box" placeholder="Search exams by title, class or stream..." onkeyup="renderExams()">
@@ -469,11 +486,69 @@
 
     </div>
 
-    <!-- Firebase Scripts -->
+    <!-- Firebase Scripts (Auth included for strict rules) -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
     <script>
+        // ================= ANTI-INSPECT & SHORTCUT PROTECTION =================
+        (function enableAntiInspect() {
+            document.addEventListener('contextmenu', e => e.preventDefault());
+            document.addEventListener('keydown', function(e) {
+                const key = (e.key || '').toUpperCase();
+                if (
+                    e.keyCode === 123 || key === 'F12' ||
+                    ((e.ctrlKey || e.metaKey) && e.shiftKey && ['I', 'J', 'C', 'K'].includes(key)) ||
+                    ((e.ctrlKey || e.metaKey) && ['U', 'S', 'P'].includes(key)) ||
+                    (e.metaKey && e.altKey && ['I', 'J', 'C', 'U'].includes(key))
+                ) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }
+            }, true);
+        })();
+
+        // Back-button cache bypass blocker
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) window.location.reload();
+        });
+
+        // ================= XSS, URL & TOAST HELPERS =================
+        function escapeHTML(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function isSafeFileUrl(url) {
+            if (!url) return false;
+            const trimmed = url.trim();
+            return /^https?:\/\//i.test(trimmed) ||
+                   /^data:(application\/pdf|image\/(png|jpeg|jpg|webp));base64,/i.test(trimmed);
+        }
+
+        function showToast(message, isError = false) {
+            const existing = document.getElementById('custom-toast');
+            if (existing) existing.remove();
+            const toast = document.createElement('div');
+            toast.id = 'custom-toast';
+            toast.textContent = message;
+            const bg = isError ? '#ef4444' : '#0284c7';
+            toast.style.cssText = `position:fixed; top:20px; left:50%; transform:translateX(-50%); background:${bg}; color:#fff; padding:11px 22px; border-radius:10px; z-index:99999; font-weight:600; font-size:13.5px; box-shadow:0 8px 25px rgba(0,0,0,0.45); max-width:90%; text-align:center;`;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        // ================= FIREBASE INIT & STRICT AUTH GUARD =================
         const firebaseConfig = {
             apiKey: "AIzaSyA1mrLB5XX6KgDTHyEDEoOhujQWcXHsbn4",
             authDomain: "ss-kanhaiyalal-agrawal.firebaseapp.com",
@@ -483,49 +558,110 @@
             appId: "1:776171239833:web:39eea44420db97384b3b08"
         };
         if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
         const db = firebase.firestore();
 
+        let isAuthorized = false;
+        let currentViewState = 'main'; // 'main' | 'syllabusList' | 'syllabusDocs' | 'examsList'
+
         let allCategories = [];
+        let filteredCategories = [];
         let allSubjects = [];
+        let filteredSubjects = [];
         let allExams = [];
+        let filteredExams = [];
         let currentCategory = null;
-        let uploadedFileBase64 = '';
 
-        window.onload = function() {
-            const today = new Date().toISOString().split('T')[0];
+        let fileBuffers = { syl: '', ex: '' };
+        let unsubscribeCategories = null;
+        let unsubscribeSubjects = null;
+        let unsubscribeExams = null;
+
+        // Set local today's date
+        (function setLocalToday() {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
             const dateInput = document.getElementById('exDate');
-            if (dateInput) dateInput.value = today;
+            if (dateInput) dateInput.value = `${yyyy}-${mm}-${dd}`;
+        })();
 
-            loadCategories();
-            loadExams();
-        };
+        auth.onAuthStateChanged(async (user) => {
+            if (!user) {
+                localStorage.clear();
+                sessionStorage.clear();
+                window.location.replace('index.html');
+                return;
+            }
+            try {
+                const doc = await db.collection('users').doc(user.uid).get();
+                if (!doc.exists) {
+                    await auth.signOut();
+                    localStorage.clear();
+                    window.location.replace('index.html');
+                    return;
+                }
+                const data = doc.data();
+                const role = String(data.role || '').toLowerCase();
 
+                if (role === 'admin' || role === 'teacher') {
+                    isAuthorized = true;
+                    document.documentElement.style.display = 'block';
+                    loadCategories();
+                    loadExams();
+                } else {
+                    window.location.replace('database.html');
+                }
+            } catch (err) {
+                window.location.replace('index.html');
+            }
+        });
+
+        // ================= NAVIGATION (Easy Back Flow) =================
         function switchView(viewName) {
+            currentViewState = viewName;
             document.getElementById('mainHubsView').classList.add('hidden');
             document.getElementById('syllabusHubView').classList.add('hidden');
             document.getElementById('examsHubView').classList.add('hidden');
+            document.getElementById('categoryForm').classList.add('hidden');
+            document.getElementById('syllabusForm').classList.add('hidden');
+            document.getElementById('examForm').classList.add('hidden');
 
-            if(viewName === 'main') {
+            const backBtn = document.getElementById('topBackBtn');
+
+            if (viewName === 'main') {
+                if (unsubscribeSubjects) { unsubscribeSubjects(); unsubscribeSubjects = null; }
                 document.getElementById('mainHubsView').classList.remove('hidden');
-            } else if(viewName === 'syllabusList') {
+                backBtn.classList.add('hidden');
+            } else if (viewName === 'syllabusList') {
+                if (unsubscribeSubjects) { unsubscribeSubjects(); unsubscribeSubjects = null; }
+                currentCategory = null;
                 document.getElementById('syllabusHubView').classList.remove('hidden');
                 document.getElementById('syllabusListView').classList.remove('hidden');
                 document.getElementById('syllabusDocsView').classList.add('hidden');
-                document.getElementById('sylBreadcrumbText').innerText = "Syllabus Categories";
-            } else if(viewName === 'examsList') {
+                document.getElementById('sylBreadcrumbText').textContent = "Syllabus Categories";
+                backBtn.classList.remove('hidden');
+            } else if (viewName === 'examsList') {
                 document.getElementById('examsHubView').classList.remove('hidden');
+                backBtn.classList.remove('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goBackOneStep() {
+            if (currentViewState === 'syllabusDocs') {
+                switchView('syllabusList');
+            } else {
+                switchView('main');
             }
         }
 
         function toggleForm(formId) {
             const form = document.getElementById(formId);
             if (form.classList.contains('hidden')) {
-                uploadedFileBase64 = '';
-                document.querySelectorAll('.file-msg').forEach(el => el.innerHTML = '<i class="fa-solid fa-paperclip"></i> Tap to attach file');
-                
-                if(formId === 'categoryForm') document.getElementById('syllabusForm').classList.add('hidden');
-                if(formId === 'syllabusForm') document.getElementById('categoryForm').classList.add('hidden');
-
+                if (formId === 'categoryForm') document.getElementById('syllabusForm').classList.add('hidden');
+                if (formId === 'syllabusForm') document.getElementById('categoryForm').classList.add('hidden');
                 form.classList.remove('hidden');
                 form.scrollIntoView({ behavior: 'smooth', block: 'start' });
             } else {
@@ -533,9 +669,25 @@
             }
         }
 
+        function openSyllabusUpload(preselectCategory = null) {
+            if (allCategories.length === 0) {
+                showToast("Pehle ek Syllabus Category folder banayein!", true);
+                toggleForm('categoryForm');
+                return;
+            }
+            const selectEl = document.getElementById('sylCategory');
+            if (preselectCategory && selectEl) {
+                selectEl.value = preselectCategory;
+            }
+            document.getElementById('categoryForm').classList.add('hidden');
+            const form = document.getElementById('syllabusForm');
+            form.classList.remove('hidden');
+            form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
         function toggleStreamLogic(groupId, classVal) {
             const group = document.getElementById(groupId);
-            if(classVal === '11' || classVal === '12') {
+            if (classVal === '11' || classVal === '12') {
                 group.classList.remove('hidden');
             } else {
                 group.classList.add('hidden');
@@ -545,73 +697,147 @@
         function formatAMPM(time24) {
             if (!time24) return "";
             let [hours, minutes] = time24.split(':');
-            hours = parseInt(hours);
+            hours = parseInt(hours, 10);
             let ampm = hours >= 12 ? 'PM' : 'AM';
             hours = hours % 12;
-            hours = hours ? hours : 12; 
-            let strTime = hours.toString().padStart(2, '0') + ':' + minutes + ' ' + ampm;
-            return strTime;
+            hours = hours ? hours : 12;
+            return hours.toString().padStart(2, '0') + ':' + minutes + ' ' + ampm;
         }
 
-        // === ENGINE FIX 1: PDF CRASH LIMIT (Max 700KB) ===
-        function handleFileUpload(event, statusId) {
+        // ================= STRICT FILE UPLOAD (PDF/IMG, MAX 700KB) =================
+        function clearAttachedFile(type) {
+            fileBuffers[type] = '';
+            const fileEl = document.getElementById(type === 'syl' ? 'sylFile' : 'exFile');
+            const statusEl = document.getElementById(type === 'syl' ? 'sylFileStatus' : 'exFileStatus');
+            if (fileEl) fileEl.value = '';
+            if (statusEl) {
+                statusEl.innerHTML = type === 'syl'
+                    ? '<i class="fa-solid fa-paperclip"></i> Tap to attach file'
+                    : '<i class="fa-solid fa-paperclip"></i> Tap to attach datesheet';
+            }
+        }
+
+        function handleFileUpload(event, type) {
             const file = event.target.files[0];
-            const statusBox = document.getElementById(statusId);
-            if (!file) return;
+            const statusEl = document.getElementById(type === 'syl' ? 'sylFileStatus' : 'exFileStatus');
+            const linkEl = document.getElementById(type === 'syl' ? 'sylLink' : 'exLink');
+            const allowedTypes = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
+
+            if (!file) {
+                clearAttachedFile(type);
+                return;
+            }
+
+            if (!allowedTypes.includes(file.type)) {
+                showToast("Sirf PDF, PNG, JPG ya WEBP files allowed hain.", true);
+                clearAttachedFile(type);
+                return;
+            }
             
-            // Database strict limit check to prevent Firebase crash
             if (file.size > 700 * 1024) {
-                alert("⚠️ File exceeds 700KB. Firestore database cannot save PDFs larger than this directly. Please compress it or use a Google Drive link below.");
-                event.target.value = '';
-                uploadedFileBase64 = '';
-                statusBox.innerHTML = '<i class="fa-solid fa-paperclip"></i> Tap to attach file';
+                showToast("File 700KB se badi hai! Compress karein ya Google Drive link paste karein.", true);
+                clearAttachedFile(type);
                 return;
             }
             
             const reader = new FileReader();
             reader.onload = e => {
-                uploadedFileBase64 = e.target.result;
-                statusBox.innerHTML = `<i class="fa-solid fa-check" style="color:#4ade80;"></i> Attached`;
+                fileBuffers[type] = e.target.result;
+                if (linkEl) linkEl.value = '';
+                const sizeKB = Math.round(file.size / 1024);
+                statusEl.innerHTML = `<i class="fa-solid fa-check" style="color:#4ade80;"></i> ${escapeHTML(file.name)} (${sizeKB} KB)`;
             };
             reader.readAsDataURL(file);
         }
 
-        // === ENGINE FIX 2: SYLLABUS FETCH (Crash-Proof JS Sorting) ===
+        // ================= SAFE BLOB/LINK VIEWER =================
+        function openSafeAttachment(url) {
+            if (!isSafeFileUrl(url)) {
+                showToast("Invalid or unsafe file link.", true);
+                return;
+            }
+            const link = url.trim();
+            if (/^https?:\/\//i.test(link)) {
+                window.open(link, '_blank', 'noopener,noreferrer');
+                return;
+            }
+            try {
+                const parts = link.split(',');
+                const mimeMatch = parts[0].match(/:(.*?);/);
+                const mime = mimeMatch ? mimeMatch[1] : 'application/pdf';
+                const binary = atob(parts[1]);
+                const bytes = new Uint8Array(binary.length);
+                for (let i = 0; i < binary.length; i++) {
+                    bytes[i] = binary.charCodeAt(i);
+                }
+                const blobUrl = URL.createObjectURL(new Blob([bytes], { type: mime }));
+                window.open(blobUrl, '_blank', 'noopener,noreferrer');
+            } catch (e) {
+                showToast("File open nahi ho paayi.", true);
+            }
+        }
+
+        // ================= SYLLABUS CATEGORIES =================
         function loadCategories() {
-            db.collection('exam_categories').onSnapshot(snap => {
+            if (unsubscribeCategories) unsubscribeCategories();
+            unsubscribeCategories = db.collection('exam_categories').onSnapshot(snap => {
                 allCategories = [];
+                snap.forEach(doc => allCategories.push({ id: doc.id, ...doc.data() }));
+                allCategories.sort((a, b) => (b.createdAt?.seconds || Infinity) - (a.createdAt?.seconds || Infinity));
+
                 const selectEl = document.getElementById('sylCategory');
+                const previousVal = selectEl.value;
                 selectEl.innerHTML = '';
-                
-                snap.forEach(doc => {
-                    allCategories.push({id: doc.id, ...doc.data()});
-                });
 
-                // Safe JS sorting instead of Firebase orderBy which drops missing timestamps
-                allCategories.sort((a,b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-
-                allCategories.forEach(cat => {
-                    selectEl.innerHTML += `<option value="${cat.name}">${cat.name}</option>`;
-                });
+                if (allCategories.length === 0) {
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = 'Create a folder first...';
+                    selectEl.appendChild(opt);
+                } else {
+                    allCategories.forEach(cat => {
+                        const opt = document.createElement('option');
+                        opt.value = cat.name || '';
+                        opt.textContent = cat.name || 'Unnamed Category';
+                        selectEl.appendChild(opt);
+                    });
+                    if (currentCategory) selectEl.value = currentCategory;
+                    else if (previousVal) selectEl.value = previousVal;
+                }
                 renderCategories();
+            }, () => {
+                document.getElementById('categoriesGridContainer').innerHTML = '<div class="no-data">Permission or connection error.</div>';
             });
         }
 
         function renderCategories() {
             const cont = document.getElementById('categoriesGridContainer');
-            if(allCategories.length === 0) { cont.innerHTML = '<div class="no-data">No categories created yet.</div>'; return; }
+            const searchQ = (document.getElementById('searchCategory')?.value || '').toLowerCase().trim();
+
+            filteredCategories = allCategories.filter(cat => {
+                const text = [cat.name, cat.description].map(v => String(v || '').toLowerCase()).join(' ');
+                return text.includes(searchQ);
+            });
+
+            if (filteredCategories.length === 0) {
+                cont.innerHTML = '<div class="no-data">No syllabus categories found.</div>';
+                return;
+            }
+
             cont.innerHTML = '';
-            allCategories.forEach(cat => {
+            filteredCategories.forEach((cat, idx) => {
+                const safeName = escapeHTML(cat.name || 'Unnamed');
+                const safeDesc = escapeHTML(cat.description || 'Syllabus documents');
                 cont.innerHTML += `
                     <div class="sub-card animated-btn">
-                        <div onclick="openCategoryDocs('${cat.name}')">
+                        <div onclick="openCategoryByIndex(${idx})" style="cursor:pointer;">
                             <div class="sub-card-icon"><i class="fa-solid fa-folder"></i></div>
-                            <div class="sub-card-title">${cat.name}</div>
-                            <div class="sub-card-desc">${cat.description || 'Syllabus documents'}</div>
+                            <div class="sub-card-title">${safeName}</div>
+                            <div class="sub-card-desc">${safeDesc}</div>
                         </div>
                         <div class="card-actions">
-                            <button class="btn-action btn-view" style="flex:1; justify-content:center;" onclick="openCategoryDocs('${cat.name}')"><i class="fa-regular fa-folder-open"></i> Open</button>
-                            <button class="btn-action btn-delete" onclick="deleteDoc('exam_categories', '${cat.id}')"><i class="fa-solid fa-trash"></i></button>
+                            <button class="btn-action btn-view" style="flex:1; justify-content:center;" onclick="openCategoryByIndex(${idx})"><i class="fa-regular fa-folder-open"></i> Open</button>
+                            <button class="btn-action btn-delete" onclick="deleteCategoryByIndex(${idx})"><i class="fa-solid fa-trash"></i></button>
                         </div>
                     </div>
                 `;
@@ -619,66 +845,105 @@
         }
 
         async function saveCategory() {
+            if (!isAuthorized) return;
             const name = document.getElementById('catName').value.trim();
             const desc = document.getElementById('catDesc').value.trim();
-            if(!name) return alert("Please enter a category name.");
-            await db.collection('exam_categories').add({ name, description: desc, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
-            
-            toggleForm('categoryForm');
-            document.getElementById('catName').value = '';
-            document.getElementById('catDesc').value = '';
+            if (!name) return showToast("Category name daalein!", true);
+
+            const btn = document.getElementById('btnSaveCat');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Creating...`;
+
+            try {
+                await db.collection('exam_categories').add({
+                    name: name,
+                    description: desc,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                document.getElementById('catName').value = '';
+                document.getElementById('catDesc').value = '';
+                toggleForm('categoryForm');
+                showToast("Folder created successfully!");
+            } catch (e) {
+                showToast("Folder create nahi hua. Connection check karein.", true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-folder-plus"></i> Create Folder`;
+            }
         }
 
-        function openCategoryDocs(name) {
-            currentCategory = name;
+        // ================= SYLLABUS DOCUMENTS (No Listener Leak) =================
+        function openCategoryByIndex(idx) {
+            const cat = filteredCategories[idx];
+            if (!cat) return;
+
+            currentCategory = cat.name || '';
+            currentViewState = 'syllabusDocs';
+            document.getElementById('categoryForm').classList.add('hidden');
+            document.getElementById('syllabusForm').classList.add('hidden');
             document.getElementById('syllabusListView').classList.add('hidden');
             document.getElementById('syllabusDocsView').classList.remove('hidden');
-            document.getElementById('sylBreadcrumbText').innerHTML = `<span onclick="switchView('syllabusList')" style="color:var(--primary); cursor:pointer;">Categories</span> <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i> ${name}`;
-            
-            // Reset Search Box
+            document.getElementById('topBackBtn').classList.remove('hidden');
+
+            document.getElementById('sylBreadcrumbText').innerHTML =
+                `<span onclick="switchView('syllabusList')" style="color:var(--primary); cursor:pointer;">Categories</span> <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i> ${escapeHTML(currentCategory)}`;
+            document.getElementById('subjectsHeaderTitle').innerHTML =
+                `<i class="fa-solid fa-book"></i> ${escapeHTML(currentCategory)}`;
+
             const searchInput = document.getElementById('searchSubject');
-            if(searchInput) searchInput.value = '';
-            
+            if (searchInput) searchInput.value = '';
             loadSubjects();
         }
 
         function loadSubjects() {
-            db.collection('exam_syllabus').where('category', '==', currentCategory).onSnapshot(snap => {
+            const cont = document.getElementById('subjectsGridContainer');
+            cont.innerHTML = '<div class="no-data"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</div>';
+
+            if (unsubscribeSubjects) unsubscribeSubjects();
+            unsubscribeSubjects = db.collection('exam_syllabus').where('category', '==', currentCategory).onSnapshot(snap => {
                 allSubjects = [];
-                snap.forEach(doc => allSubjects.push({id: doc.id, ...doc.data()}));
-                
-                // Safe Sorting
-                allSubjects.sort((a,b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-                
+                snap.forEach(doc => allSubjects.push({ id: doc.id, ...doc.data() }));
+                allSubjects.sort((a, b) => (b.createdAt?.seconds || Infinity) - (a.createdAt?.seconds || Infinity));
                 renderSubjects();
+            }, () => {
+                cont.innerHTML = '<div class="no-data">Permission or connection error.</div>';
             });
         }
 
-        // === ENGINE FIX 3: ADDED SYLLABUS SEARCH ===
         function renderSubjects() {
             const cont = document.getElementById('subjectsGridContainer');
             const searchQ = (document.getElementById('searchSubject')?.value || '').toLowerCase().trim();
 
-            const filtered = allSubjects.filter(sub => {
-                let text = `${sub.name} ${sub.class} ${sub.stream}`.toLowerCase();
+            filteredSubjects = allSubjects.filter(sub => {
+                const text = [sub.name, sub.class, sub.stream, sub.description]
+                    .map(v => String(v || '').toLowerCase())
+                    .join(' ');
                 return text.includes(searchQ);
             });
 
-            if(filtered.length === 0) { cont.innerHTML = '<div class="no-data">No documents match your search.</div>'; return; }
+            if (filteredSubjects.length === 0) {
+                cont.innerHTML = '<div class="no-data">No documents in this folder yet. Click "Upload Here" above to add one.</div>';
+                return;
+            }
             
             cont.innerHTML = '';
-            filtered.forEach(sub => {
-                const streamTxt = (sub.class === '11' || sub.class === '12') ? `(${sub.stream})` : '';
+            filteredSubjects.forEach((sub, idx) => {
+                const safeName = escapeHTML(sub.name || 'Syllabus Document');
+                const safeClass = escapeHTML(sub.class || 'All');
+                const streamTxt = (sub.class === '11' || sub.class === '12') && sub.stream && sub.stream !== 'All'
+                    ? `(${escapeHTML(sub.stream)})` : '';
+                const hasSafeUrl = isSafeFileUrl(sub.fileUrl);
+
                 cont.innerHTML += `
                     <div class="sub-card animated-btn">
                         <div>
                             <div class="sub-card-icon"><i class="fa-solid fa-file-pdf"></i></div>
-                            <div class="sub-card-title">${sub.name}</div>
-                            <div class="sub-card-desc">Class: ${sub.class} ${streamTxt}</div>
+                            <div class="sub-card-title">${safeName}</div>
+                            <div class="sub-card-desc">Class: ${safeClass} ${streamTxt}</div>
                         </div>
                         <div class="card-actions">
-                            <a href="${sub.fileUrl}" target="_blank" class="btn-action btn-view" style="flex:1; justify-content:center;"><i class="fa-solid fa-eye"></i> View</a>
-                            <button class="btn-action btn-delete" onclick="deleteDoc('exam_syllabus', '${sub.id}')"><i class="fa-solid fa-trash"></i></button>
+                            <button class="btn-action btn-view ${!hasSafeUrl ? 'hidden' : ''}" style="flex:1; justify-content:center;" onclick="viewSyllabusByIndex(${idx})"><i class="fa-solid fa-eye"></i> View</button>
+                            <button class="btn-action btn-delete" onclick="deleteSyllabusByIndex(${idx})"><i class="fa-solid fa-trash"></i></button>
                         </div>
                     </div>
                 `;
@@ -686,92 +951,119 @@
         }
 
         async function saveSyllabus() {
+            if (!isAuthorized) return;
             const cat = document.getElementById('sylCategory').value;
             const title = document.getElementById('sylTitle').value.trim();
             const cls = document.getElementById('sylClass').value;
-            const stm = (cls==='11'||cls==='12') ? document.getElementById('sylStream').value : 'All';
+            const stm = (cls === '11' || cls === '12') ? document.getElementById('sylStream').value : 'All';
             const desc = document.getElementById('sylDesc').value.trim();
             const link = document.getElementById('sylLink').value.trim();
-            const fileUrl = uploadedFileBase64 || link;
+            const fileUrl = fileBuffers.syl || link;
 
-            if(!cat || !title || !fileUrl) return alert("Category, Title, and File are required!");
-            
-            document.getElementById('btnSaveSyl').innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Uploading...`;
+            if (!cat || !title || !fileUrl) return showToast("Category, Title aur File/Link zaroori hai!", true);
+            if (!isSafeFileUrl(fileUrl)) return showToast("Sirf http://, https:// ya valid PDF/Image allowed hai.", true);
+
+            const btn = document.getElementById('btnSaveSyl');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Uploading...`;
             
             try {
-                await db.collection('exam_syllabus').add({ category: cat, name: title, class: cls, stream: stm, description: desc, fileUrl, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+                await db.collection('exam_syllabus').add({
+                    category: cat,
+                    name: title,
+                    class: cls,
+                    stream: stm,
+                    description: desc,
+                    fileUrl: fileUrl,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
                 
-                toggleForm('syllabusForm');
                 document.getElementById('sylTitle').value = '';
                 document.getElementById('sylDesc').value = '';
                 document.getElementById('sylLink').value = '';
-                uploadedFileBase64 = '';
-                document.getElementById('sylFileStatus').innerHTML = '<i class="fa-solid fa-paperclip"></i> Tap to attach file';
-                alert("✅ Document Uploaded Successfully!");
-            } catch(e) { alert("Upload failed. Check connection."); }
-            
-            document.getElementById('btnSaveSyl').innerHTML = `<i class="fa-solid fa-upload"></i> Upload Document`;
+                clearAttachedFile('syl');
+                toggleForm('syllabusForm');
+                showToast("Syllabus Uploaded Successfully!");
+            } catch (e) {
+                showToast("Upload failed. Permissions ya connection check karein.", true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-upload"></i> Upload Document`;
+            }
         }
 
-        // --- EXAM TIMETABLE LOGIC ---
+        // ================= EXAM TIMETABLES =================
         function loadExams() {
-            db.collection('exams').onSnapshot(snap => {
+            if (unsubscribeExams) unsubscribeExams();
+            unsubscribeExams = db.collection('exams').onSnapshot(snap => {
                 allExams = [];
-                snap.forEach(doc => allExams.push({id: doc.id, ...doc.data()}));
-                
-                // Safe JS Sorting to fix Missing Data Bug
-                allExams.sort((a,b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-                
+                snap.forEach(doc => allExams.push({ id: doc.id, ...doc.data() }));
+                allExams.sort((a, b) => (b.createdAt?.seconds || Infinity) - (a.createdAt?.seconds || Infinity));
                 renderExams();
+            }, () => {
+                document.getElementById('examsListContainer').innerHTML = '<div class="no-data">Permission or connection error.</div>';
             });
         }
 
-        // === ENGINE FIX 4: ADDED EXAMS SEARCH ===
         function renderExams() {
             const cont = document.getElementById('examsListContainer');
             const searchQ = (document.getElementById('searchExam')?.value || '').toLowerCase().trim();
 
-            const filtered = allExams.filter(exam => {
-                let text = `${exam.title} ${exam.class} ${exam.stream} ${exam.status}`.toLowerCase();
+            filteredExams = allExams.filter(exam => {
+                const text = [exam.title, exam.class, exam.stream, exam.status, exam.description]
+                    .map(v => String(v || '').toLowerCase())
+                    .join(' ');
                 return text.includes(searchQ);
             });
 
-            if(filtered.length === 0) { cont.innerHTML = '<div class="no-data">No active timetables found.</div>'; return; }
+            if (filteredExams.length === 0) {
+                cont.innerHTML = '<div class="no-data">No active timetables found.</div>';
+                return;
+            }
             cont.innerHTML = '';
             
-            filtered.forEach(exam => {
+            filteredExams.forEach((exam, idx) => {
                 const isResc = exam.status === 'Rescheduled';
-                let bColor = isResc ? 'rgba(239,68,68,0.1)' : 'rgba(56, 189, 248, 0.1)';
-                let tColor = isResc ? '#ef4444' : 'var(--primary)';
-                let brColor = isResc ? 'rgba(239,68,68,0.3)' : 'var(--border)';
-                const streamTxt = (exam.class === '11' || exam.class === '12') ? `(${exam.stream})` : '';
+                const bColor = isResc ? 'rgba(239,68,68,0.1)' : 'rgba(56, 189, 248, 0.1)';
+                const tColor = isResc ? '#ef4444' : 'var(--primary)';
+                const brColor = isResc ? 'rgba(239,68,68,0.3)' : 'var(--border)';
+
+                const safeTitle = escapeHTML(exam.title || 'Examination Timetable');
+                const safeDate = escapeHTML(exam.dateText || 'TBA');
+                const safeStatus = escapeHTML(exam.status || 'Upcoming');
+                const safeClass = escapeHTML(exam.class || 'All');
+                const safeDesc = escapeHTML(exam.description || 'No specific instructions provided.');
+                const safeTime = escapeHTML(exam.timeText || 'TBA');
+                const streamTxt = (exam.class === '11' || exam.class === '12') && exam.stream && exam.stream !== 'All'
+                    ? `(${escapeHTML(exam.stream)})` : '';
+                const hasSafeUrl = isSafeFileUrl(exam.fileUrl);
 
                 cont.innerHTML += `
                     <div class="exam-card fade-in">
                         <div class="exam-header">
                             <div class="exam-title">
-                                <h3><i class="fa-solid fa-file-signature"></i> ${exam.title}</h3>
+                                <h3><i class="fa-solid fa-file-signature"></i> ${safeTitle}</h3>
                             </div>
-                            <div style="display:flex; gap:8px;">
-                                <span class="badge-date"><i class="fa-regular fa-calendar"></i> ${exam.dateText}</span>
-                                <span class="badge-status" style="background:${bColor}; color:${tColor}; border-color:${brColor};">${exam.status}</span>
+                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                <span class="badge-date"><i class="fa-regular fa-calendar"></i> ${safeDate}</span>
+                                <span class="badge-status" style="background:${bColor}; color:${tColor}; border-color:${brColor};">${safeStatus}</span>
                             </div>
                         </div>
                         
                         <div class="exam-desc-box">
                             <div style="margin-bottom: 8px; color: var(--primary); font-weight: 600;">
-                                <i class="fa-solid fa-users"></i> Class: ${exam.class} ${streamTxt}
+                                <i class="fa-solid fa-users"></i> Class: ${safeClass} ${streamTxt}
                             </div>
-                            <div>${exam.description || 'No specific instructions provided.'}</div>
+                            <div>${safeDesc}</div>
                         </div>
                         
                         <div class="exam-footer">
                             <div class="exam-time">
-                                <i class="fa-solid fa-clock" style="color:var(--primary);"></i> Timing: <strong>${exam.timeText || 'TBA'}</strong>
+                                <i class="fa-solid fa-clock" style="color:var(--primary);"></i> Timing: <strong>${safeTime}</strong>
                             </div>
                             <div class="card-actions" style="margin-top:0; border-top:none; padding-top:0;">
-                                <a href="${exam.fileUrl}" target="_blank" class="btn-action btn-view"><i class="fa-solid fa-eye"></i> View PDF</a>
-                                <button class="btn-action btn-delete" onclick="deleteDoc('exams', '${exam.id}')"><i class="fa-solid fa-trash"></i> Delete</button>
+                                <button class="btn-action btn-view ${!hasSafeUrl ? 'hidden' : ''}" onclick="viewExamByIndex(${idx})"><i class="fa-solid fa-eye"></i> View PDF</button>
+                                <button class="btn-action btn-delete" onclick="deleteExamByIndex(${idx})"><i class="fa-solid fa-trash"></i> Delete</button>
                             </div>
                         </div>
                     </div>
@@ -780,6 +1072,7 @@
         }
 
         async function saveExam() {
+            if (!isAuthorized) return;
             const title = document.getElementById('exTitle').value.trim();
             const date = document.getElementById('exDate').value;
             
@@ -793,36 +1086,95 @@
             }
 
             const cls = document.getElementById('exClass').value;
-            const stm = (cls==='11'||cls==='12') ? document.getElementById('exStream').value : 'All';
+            const stm = (cls === '11' || cls === '12') ? document.getElementById('exStream').value : 'All';
             const status = document.getElementById('exStatus').value;
             const desc = document.getElementById('exDesc').value.trim();
             const link = document.getElementById('exLink').value.trim();
-            const fileUrl = uploadedFileBase64 || link;
+            const fileUrl = fileBuffers.ex || link;
 
-            if(!title || !date || !fileUrl) return alert("Title, Date, and File are required!");
+            if (!title || !date || !fileUrl) return showToast("Title, Date aur File/Link zaroori hai!", true);
+            if (!isSafeFileUrl(fileUrl)) return showToast("Sirf http://, https:// ya valid PDF/Image allowed hai.", true);
 
-            document.getElementById('btnSaveEx').innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Publishing...`;
+            const btn = document.getElementById('btnSaveEx');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Publishing...`;
             
             try {
-                await db.collection('exams').add({ title, dateText: date, timeText: timeString, class: cls, stream: stm, status, description: desc, fileUrl, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+                await db.collection('exams').add({
+                    title: title,
+                    dateText: date,
+                    timeText: timeString,
+                    class: cls,
+                    stream: stm,
+                    status: status,
+                    description: desc,
+                    fileUrl: fileUrl,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
                 
-                toggleForm('examForm');
                 document.getElementById('exTitle').value = '';
                 document.getElementById('exDesc').value = '';
                 document.getElementById('exLink').value = '';
-                uploadedFileBase64 = '';
-                document.getElementById('exFileStatus').innerHTML = '<i class="fa-solid fa-paperclip"></i> Tap to attach datesheet';
-                alert("✅ Timetable Published Successfully!");
-            } catch(e) { alert("Failed to publish timetable."); }
-
-            document.getElementById('btnSaveEx').innerHTML = `<i class="fa-solid fa-paper-plane"></i> Publish Timetable`;
+                clearAttachedFile('ex');
+                toggleForm('examForm');
+                showToast("Timetable Published Successfully!");
+            } catch (e) {
+                showToast("Timetable publish nahi hua. Connection check karein.", true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Publish Timetable`;
+            }
         }
 
-        async function deleteDoc(collection, id) {
-            if(!confirm("Are you sure you want to delete this permanently?")) return;
-            await db.collection(collection).doc(id).delete();
+        // ================= SAFE INDEX ACTIONS =================
+        function viewSyllabusByIndex(idx) {
+            const sub = filteredSubjects[idx];
+            if (sub) openSafeAttachment(sub.fileUrl);
         }
 
+        function viewExamByIndex(idx) {
+            const exam = filteredExams[idx];
+            if (exam) openSafeAttachment(exam.fileUrl);
+        }
+
+        async function deleteCategoryByIndex(idx) {
+            if (!isAuthorized) return;
+            const cat = filteredCategories[idx];
+            if (!cat) return;
+            if (!confirm(`Delete folder "${cat.name || 'this folder'}" permanently?`)) return;
+            try {
+                await db.collection('exam_categories').doc(cat.id).delete();
+                showToast("Folder deleted.");
+            } catch (e) {
+                showToast("Delete failed.", true);
+            }
+        }
+
+        async function deleteSyllabusByIndex(idx) {
+            if (!isAuthorized) return;
+            const sub = filteredSubjects[idx];
+            if (!sub) return;
+            if (!confirm("Are you sure you want to delete this document permanently?")) return;
+            try {
+                await db.collection('exam_syllabus').doc(sub.id).delete();
+                showToast("Document deleted.");
+            } catch (e) {
+                showToast("Delete failed.", true);
+            }
+        }
+
+        async function deleteExamByIndex(idx) {
+            if (!isAuthorized) return;
+            const exam = filteredExams[idx];
+            if (!exam) return;
+            if (!confirm("Are you sure you want to delete this timetable permanently?")) return;
+            try {
+                await db.collection('exams').doc(exam.id).delete();
+                showToast("Timetable deleted.");
+            } catch (e) {
+                showToast("Delete failed.", true);
+            }
+        }
     </script>
 </body>
 </html>
