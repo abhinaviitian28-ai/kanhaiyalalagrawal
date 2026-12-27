@@ -6,6 +6,11 @@
   <meta name="robots" content="noindex, nofollow">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="no-referrer">
+
+  <!-- School Favicon & App Icon -->
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+
   <title>Student Dashboard — SS KanhaiyaLal Agrawal</title>
 
   <!-- Instant Theme Apply (No Flash) + Hide Until Firebase Auth Verifies + Clickjacking Block -->
@@ -154,19 +159,14 @@
       flex: 1;
     }
 
-    .school-mark {
-      width: 46px;
-      height: 46px;
-      border-radius: 11px;
-      background: var(--accent);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
+    .school-logo-img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: contain;
       flex-shrink: 0;
+      display: block;
     }
-    [data-theme="dark"] .school-mark { color: #121210; }
 
     .school-text { min-width: 0; }
     .school-text h1 {
@@ -455,10 +455,9 @@
         gap: 12px;
       }
 
-      .school-mark {
-        width: 40px;
-        height: 40px;
-        font-size: 17px;
+      .school-logo-img {
+        width: 44px;
+        height: 44px;
       }
 
       .school-text h1 { font-size: 14px; }
@@ -528,7 +527,7 @@
     <!-- Header -->
     <header class="header">
       <div class="school-info">
-        <div class="school-mark"><i class="fa-solid fa-graduation-cap"></i></div>
+        <img src="logo.png" alt="SS KanhaiyaLal Agrawal School Logo" class="school-logo-img">
         <div class="school-text">
           <h1>SS KanhaiyaLal Agrawal Memorial Bal Vidhya Mandir</h1>
           <p>Jalaun, UP · Student Digital Campus</p>
@@ -833,7 +832,7 @@
       }
     });
 
-    // ================= FIXED LIVE NOTICE LOADER (Matches `timestamp` & `createdAt` + Class Filter) =================
+    // ================= FIXED LIVE NOTICE LOADER =================
     function loadLiveNotice(studentClass, studentSec, studentStream) {
       if (unsubscribeNotice) unsubscribeNotice();
 
@@ -841,7 +840,6 @@
         const list = [];
         snapshot.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
 
-        // Filter notices relevant to this student (or global notices)
         const relevant = list.filter(n => {
           const nCls = normalizeClassValue(n.targetClass || n.class || '');
           const nSec = String(n.targetSection || n.section || 'All').toUpperCase().trim();
@@ -856,7 +854,6 @@
           return clsOk && secOk && stmOk;
         });
 
-        // Sort newest first safely (works for both `timestamp` and `createdAt`)
         relevant.sort((a, b) => {
           const tA = a.timestamp?.seconds || a.createdAt?.seconds || 0;
           const tB = b.timestamp?.seconds || b.createdAt?.seconds || 0;
@@ -880,9 +877,7 @@
             textEl.appendChild(document.createTextNode(' — ' + latest.description));
           }
         }
-      }, () => {
-        // Keep friendly fallback welcome text on error
-      });
+      }, () => {});
     }
 
     function clearSessionKeepingTheme() {
