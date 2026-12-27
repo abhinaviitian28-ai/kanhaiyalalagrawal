@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Teacher Dashboard - SS KanhaiyaLal Agrawal</title>
+    <!-- Jab tak Firebase server verify na kar de, page bilkul nahi dikhega -->
+    <script>document.documentElement.style.display = 'none';</script>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -86,7 +88,7 @@
             border-radius: 8px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; 
         }
 
-        /* Announcement Bar (Shifted above cards, below welcome) */
+        /* Announcement Bar */
         .announcement-bar { 
             background: rgba(234, 179, 8, 0.1); color: var(--secondary); 
             padding: 12px 18px; border-radius: 12px; font-size: 13px; font-weight: 500; 
@@ -145,14 +147,6 @@
 </head>
 <body>
 
-    <!-- Security Guard -->
-    <script>
-        document.addEventListener('contextmenu', event => event.preventDefault());
-        document.onkeydown = function(e) {
-            if(e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 'I'.charCodeAt(0) || e.keyCode == 'C'.charCodeAt(0) || e.keyCode == 'J'.charCodeAt(0))) || (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0))) return false; 
-        }
-    </script>
-
     <div class="container fade-in">
 
         <!-- Top Bar -->
@@ -162,7 +156,7 @@
                 <span>Teacher Dashboard</span>
             </div>
             <div class="header-right-group">
-                <a href="index.html" class="btn-logout animated-btn" onclick="logoutTeacher()">
+                <a href="#" class="btn-logout animated-btn" onclick="logoutTeacher(event)">
                     <i class="fa-solid fa-right-from-bracket"></i> Logout
                 </a>
             </div>
@@ -179,7 +173,7 @@
             </div>
         </div>
 
-        <!-- FIXED: Marquee Bar (Moved above cards, below welcome banner) -->
+        <!-- Announcement Bar -->
         <div class="announcement-bar animated-btn">
             <i class="fa-solid fa-bell"></i>
             <div class="marquee-container">
@@ -189,7 +183,7 @@
             </div>
         </div>
 
-        <!-- Main Hubs (Perfectly Spaced Grid) -->
+        <!-- Main Hubs -->
         <div class="main-hubs-grid">
             
             <!-- 1. Student Directory -->
@@ -280,23 +274,87 @@
 
     </div>
 
-    <!-- User Name Logic -->
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <!-- Real Firebase Security Guard & Logout -->
     <script>
-        window.onload = function() {
-            const loggedInTeacher = localStorage.getItem('loggedInTeacher') || localStorage.getItem('loggedInUser') || "Faculty Member";
-            
-            const greetingEl = document.getElementById('welcomeGreeting');
-            if (greetingEl) {
-                greetingEl.innerText = `Welcome, ${loggedInTeacher}`;
-            }
+        const firebaseConfig = {
+            apiKey: "AIzaSyA1mrLB5XX6KgDTHyEDEoOhujQWcXHsbn4",
+            authDomain: "ss-kanhaiyalal-agrawal.firebaseapp.com",
+            projectId: "ss-kanhaiyalal-agrawal",
+            storageBucket: "ss-kanhaiyalal-agrawal.firebasestorage.app",
+            messagingSenderId: "776171239833",
+            appId: "1:776171239833:web:39eea44420db97384b3b08",
+            measurementId: "G-TQKTRTKBEJ"
         };
 
-        function logoutTeacher() {
-            localStorage.removeItem('loggedInTeacher');
-            localStorage.removeItem('loggedInUser');
-            localStorage.removeItem('user_email');
-            localStorage.removeItem('user_phone');
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
         }
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // Back button cache bypass rokne ke liye
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) {
+                window.location.reload();
+            }
+        });
+
+        // Strict Server-Side Role Guard
+        auth.onAuthStateChanged(async (user) => {
+            if (!user) {
+                localStorage.clear();
+                window.location.replace('index.html');
+                return;
+            }
+            try {
+                const doc = await db.collection('users').doc(user.uid).get();
+                if (!doc.exists) {
+                    await auth.signOut();
+                    localStorage.clear();
+                    window.location.replace('index.html');
+                    return;
+                }
+                const data = doc.data();
+                const role = (data.role || '').toLowerCase();
+
+                if (role === 'admin' || role === 'teacher') {
+                    const greetingEl = document.getElementById('welcomeGreeting');
+                    if (greetingEl) {
+                        greetingEl.textContent = `Welcome, ${data.username || 'Faculty Member'}`;
+                    }
+                    document.documentElement.style.display = 'block';
+                } else {
+                    window.location.replace('database.html');
+                }
+            } catch (err) {
+                console.error('Auth verification failed:', err);
+                window.location.replace('index.html');
+            }
+        });
+
+        async function logoutTeacher(event) {
+            if (event) event.preventDefault();
+            try {
+                await auth.signOut();
+            } catch (e) {
+                console.error('Logout error:', e);
+            }
+            localStorage.clear();
+            window.location.replace('index.html');
+        }
+
+        // Right-click / basic shortcut block (optional UI layer)
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.onkeydown = function(e) {
+            if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 67 || e.keyCode == 74)) || (e.ctrlKey && e.keyCode == 85)) {
+                return false;
+            }
+        };
     </script>
 </body>
 </html>
