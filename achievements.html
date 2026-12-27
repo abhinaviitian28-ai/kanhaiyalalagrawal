@@ -3,220 +3,325 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Academic Standing & Ranks - SS KanhaiyaLal Agrawal</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="no-referrer">
+    <title>Academic Standing & Ranks — SS KanhaiyaLal Agrawal</title>
+
+    <!-- Instant Theme Apply (No Flash) + Hide Until Firebase Auth Verifies + Clickjacking Block -->
+    <script>
+        (function () {
+            var saved = localStorage.getItem('sskl_theme');
+            if (saved === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+            document.documentElement.style.display = 'none';
+            if (window.top !== window.self) {
+                window.top.location = window.self.location;
+            }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
+        /* === WARM PAPER LIGHT THEME (DEFAULT — EYE-FRIENDLY, ZERO LAG) === */
+        :root {
+            --bg: #f3efe6;
+            --dot: rgba(110, 98, 82, 0.22);
+            --surface: #fbf9f4;
+            --surface-hover: #ffffff;
+            --surface-muted: #efeae0;
+            --border: #dfd8ca;
+            --border-strong: #cbc2b0;
+            --text-main: #231f1b;
+            --text-muted: #61594f;
+            --text-subtle: #847b6f;
+            --accent: #274c77;
+            --accent-hover: #1e3b5c;
+            --accent-soft: #e6eef7;
+            --gold-bg: #f7efe0;
+            --gold-fg: #9a5b13;
+            --gold-border: #e7cf9e;
+            --silver-bg: #eceae4;
+            --silver-fg: #57534e;
+            --bronze-bg: #f6e7dc;
+            --bronze-fg: #9a4a1c;
+            --green-bg: #e6f3e8;
+            --green-fg: #276738;
+            --green-border: #b7dfc0;
+            --danger: #b91c1c;
+        }
+
+        /* === MATTE DARK THEME === */
+        [data-theme="dark"] {
+            --bg: #121210;
+            --dot: rgba(255, 255, 255, 0.075);
+            --surface: #1b1a17;
+            --surface-hover: #22211d;
+            --surface-muted: #24231f;
+            --border: #2d2b26;
+            --border-strong: #403d36;
+            --text-main: #f1eee8;
+            --text-muted: #a69f95;
+            --text-subtle: #7a746b;
+            --accent: #7aa7dc;
+            --accent-hover: #90b8e6;
+            --accent-soft: rgba(122, 167, 220, 0.14);
+            --gold-bg: rgba(251, 191, 36, 0.14);
+            --gold-fg: #fcd34d;
+            --gold-border: rgba(251, 191, 36, 0.3);
+            --silver-bg: rgba(214, 211, 209, 0.14);
+            --silver-fg: #d6d3d1;
+            --bronze-bg: rgba(251, 146, 60, 0.14);
+            --bronze-fg: #fdba74;
+            --green-bg: rgba(74, 222, 128, 0.14);
+            --green-fg: #86efac;
+            --green-border: rgba(74, 222, 128, 0.3);
+            --danger: #f87171;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            background-color: #070d19;
-            color: #ffffff;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            padding: 14px 12px 30px;
-            position: relative;
-            overflow-x: hidden;
+            background-color: var(--bg);
+            background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-main);
+            min-height: 100dvh;
+            line-height: 1.5;
+            padding: 26px 20px 44px;
+            -webkit-font-smoothing: antialiased;
+            overscroll-behavior-y: none;
+            user-select: none;
+            transition: background-color 0.18s ease, color 0.18s ease;
         }
 
-        body::before {
-            content: '';
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+
+        /* === TOP-RIGHT CORNER THEME TOGGLE === */
+        .theme-toggle {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 50% 0%, #1e293b 0%, #070d19 80%);
-            z-index: -1;
+            top: 12px;
+            right: 12px;
+            z-index: 900;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
         }
+        .theme-toggle:hover {
+            background: var(--surface-hover);
+            border-color: var(--accent);
+        }
+        .theme-toggle:active { transform: scale(0.93); }
 
         .container {
             width: 100%;
-            max-width: 760px;
+            max-width: 840px;
+            margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 14px;
-            animation: pageFade 0.25s ease-out;
+            gap: 18px;
         }
 
-        @keyframes pageFade {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Top Bar */
-        .top-bar {
+        /* === HEADER === */
+        .page-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(30, 41, 59, 0.75);
-            padding: 12px 16px;
-            border-radius: 12px;
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
         }
 
-        .brand {
+        .header-left {
             display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 15px;
-            font-weight: 700;
-            color: #ffffff;
-            letter-spacing: 0.2px;
+            flex-direction: column;
+            gap: 4px;
         }
 
-        .brand i {
-            background: rgba(56, 189, 248, 0.12);
-            padding: 7px 9px;
-            border-radius: 8px;
-            color: #38bdf8;
-            font-size: 14px;
-            border: 1px solid rgba(56, 189, 248, 0.25);
-        }
-
-        .btn-dashboard {
-            background: rgba(56, 189, 248, 0.1);
-            color: #38bdf8;
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            text-decoration: none;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 600;
-            display: flex;
+        .back-link {
+            display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: all 0.2s ease;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 500;
+            width: fit-content;
+            transition: color 0.15s ease;
+        }
+        .back-link:hover { color: var(--accent); }
+
+        .page-header h1 {
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
         }
 
-        .btn-dashboard:hover {
-            background: rgba(56, 189, 248, 0.2);
-            color: #ffffff;
+        .session-pill {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 5px 11px;
+            border-radius: 7px;
         }
 
-        /* Section Cards */
+        /* === SECTION CARDS === */
         .section-card {
-            background: rgba(30, 41, 59, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            padding: 16px;
-            backdrop-filter: blur(8px);
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 18px 20px;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
         }
 
         .section-title {
             font-size: 13.5px;
-            font-weight: 700;
-            color: #38bdf8;
-            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--text-main);
             display: flex;
             align-items: center;
             gap: 8px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            padding-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+        }
+        .section-title i {
+            color: var(--accent);
+            font-size: 14px;
         }
 
-        /* Academic Result Card */
+        .section-note {
+            font-size: 12px;
+            color: var(--text-subtle);
+            font-weight: 500;
+        }
+
+        /* === MY STANDING CARD === */
         .result-card {
-            background: linear-gradient(145deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            border-radius: 12px;
-            padding: 14px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 16px 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 14px;
             cursor: pointer;
-            transition: all 0.2s ease;
-            position: relative;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
         }
-
         .result-card:hover {
-            border-color: rgba(56, 189, 248, 0.5);
-            transform: translateY(-1px);
+            border-color: var(--accent);
+            background: var(--surface-hover);
         }
 
         .result-left {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
             min-width: 0;
+            flex: 1;
         }
 
         .result-icon {
-            width: 40px;
-            height: 40px;
+            width: 44px;
+            height: 44px;
             border-radius: 10px;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            color: #38bdf8;
+            background: var(--accent-soft);
+            color: var(--accent);
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 16px;
+            font-size: 18px;
             flex-shrink: 0;
         }
 
-        .result-meta h3 {
-            font-size: 14.5px;
-            font-weight: 700;
-            color: #ffffff;
+        .result-meta { min-width: 0; }
+        .result-meta h2 {
+            font-size: 15.5px;
+            font-weight: 600;
+            color: var(--text-main);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
-
         .result-meta p {
-            font-size: 11.5px;
-            color: #94a3b8;
-            margin-top: 1px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
         }
 
         .result-right {
             display: flex;
             flex-direction: column;
             align-items: flex-end;
-            gap: 4px;
+            gap: 5px;
             flex-shrink: 0;
         }
 
         .badge-pill {
-            background: rgba(56, 189, 248, 0.15);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            color: #38bdf8;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid var(--border);
             padding: 4px 10px;
             border-radius: 6px;
             font-size: 11.5px;
-            font-weight: 700;
+            font-weight: 600;
             white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
-
         .badge-pill.gold {
-            background: rgba(234, 179, 8, 0.15);
-            border-color: rgba(234, 179, 8, 0.4);
-            color: #facc15;
+            background: var(--gold-bg);
+            border-color: var(--gold-border);
+            color: var(--gold-fg);
         }
 
         .link-text {
-            font-size: 11px;
-            color: #94a3b8;
-            display: flex;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+            display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 5px;
         }
+        .result-card:hover .link-text { color: var(--accent); }
 
-        /* Leaderboard Items */
+        /* === LEADERBOARD LIST === */
         .leaderboard-list {
             display: flex;
             flex-direction: column;
@@ -227,323 +332,378 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: #0f172a;
-            padding: 10px 12px;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            transition: all 0.2s ease;
+            gap: 12px;
+            background: var(--bg);
+            padding: 11px 14px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
         }
-
         .leaderboard-item.is-me {
-            border-color: rgba(56, 189, 248, 0.4);
-            background: rgba(56, 189, 248, 0.04);
+            border-color: var(--accent);
+            background: var(--accent-soft);
         }
 
         .leader-left {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             min-width: 0;
+            flex: 1;
         }
 
         .rank-num {
-            width: 28px;
-            height: 28px;
+            width: 30px;
+            height: 30px;
             border-radius: 7px;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 12px;
+            font-size: 12.5px;
             font-weight: 700;
-            background: #1e293b;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            color: #94a3b8;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
             flex-shrink: 0;
+            font-variant-numeric: tabular-nums;
         }
+        .rank-num.r1 { background: var(--gold-bg); border-color: var(--gold-border); color: var(--gold-fg); }
+        .rank-num.r2 { background: var(--silver-bg); color: var(--silver-fg); }
+        .rank-num.r3 { background: var(--bronze-bg); color: var(--bronze-fg); }
 
-        .rank-num.r1 { background: rgba(234, 179, 8, 0.15); border-color: rgba(234, 179, 8, 0.4); color: #facc15; }
-        .rank-num.r2 { background: rgba(203, 213, 225, 0.15); border-color: rgba(203, 213, 225, 0.4); color: #e2e8f0; }
-        .rank-num.r3 { background: rgba(249, 115, 22, 0.15); border-color: rgba(249, 115, 22, 0.4); color: #fb923c; }
-
+        .leader-text { min-width: 0; }
         .leader-name {
-            font-size: 13px;
+            font-size: 13.5px;
             font-weight: 600;
-            color: #ffffff;
+            color: var(--text-main);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
-
+        .you-tag {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-left: 4px;
+        }
         .leader-meta {
-            font-size: 10.5px;
-            color: #64748b;
+            font-size: 11.5px;
+            color: var(--text-subtle);
         }
 
         .leader-score {
-            font-size: 12px;
-            font-weight: 700;
-            color: #38bdf8;
-            background: rgba(56, 189, 248, 0.08);
-            padding: 3px 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--surface);
+            padding: 4px 10px;
             border-radius: 6px;
-            border: 1px solid rgba(56, 189, 248, 0.2);
+            border: 1px solid var(--border);
             white-space: nowrap;
+            font-variant-numeric: tabular-nums;
         }
 
-        /* Remarks Horizontal Carousel */
-        .feedback-scroll {
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-            padding-bottom: 6px;
-            scroll-snap-type: x mandatory;
+        /* === REMARKS GRID / CAROUSEL === */
+        .feedback-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 12px;
         }
-
-        .feedback-scroll::-webkit-scrollbar { height: 4px; }
-        .feedback-scroll::-webkit-scrollbar-track { background: #0f172a; }
-        .feedback-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
 
         .feedback-card {
-            min-width: 260px;
-            max-width: 280px;
-            background: #0f172a;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-left: 3px solid #38bdf8;
-            border-radius: 10px;
-            padding: 12px;
-            flex-shrink: 0;
-            scroll-snap-align: start;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: 9px;
+            padding: 14px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            gap: 10px;
         }
-
         .feedback-card.personal {
-            border-left-color: #22c55e;
+            border-left-color: var(--green-fg);
         }
 
-        .feedback-header {
+        .feedback-top {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            font-size: 11px;
-            font-weight: 600;
-            color: #38bdf8;
-            margin-bottom: 6px;
+            align-items: flex-start;
+            gap: 8px;
         }
-
-        .feedback-card.personal .feedback-header {
-            color: #4ade80;
+        .feedback-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.35;
+        }
+        .feedback-tag {
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 4px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .feedback-card.personal .feedback-tag {
+            background: var(--green-bg);
+            color: var(--green-fg);
         }
 
         .feedback-body {
-            font-size: 11.5px;
-            color: #e2e8f0;
-            line-height: 1.45;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            white-space: pre-line;
         }
 
         .feedback-footer {
-            font-size: 10px;
-            color: #64748b;
-            margin-top: 8px;
-            padding-top: 4px;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 11px;
+            color: var(--text-subtle);
+            padding-top: 8px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
         }
 
         .no-data {
-            color: #64748b;
-            font-size: 12px;
+            color: var(--text-muted);
+            font-size: 13px;
             text-align: center;
-            padding: 16px;
+            padding: 24px 14px;
             width: 100%;
+            grid-column: 1 / -1;
+            border: 1px dashed var(--border);
+            border-radius: 9px;
         }
 
-        /* Modal Overlay */
+        /* === RESULT MODAL (ZERO BLUR, CRISP) === */
         .modal-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(7, 13, 25, 0.85);
-            backdrop-filter: blur(8px);
+            inset: 0;
+            background: rgba(0, 0, 0, 0.58);
             display: none;
             justify-content: center;
             align-items: center;
             z-index: 1000;
-            padding: 14px;
+            padding: 16px;
         }
+        .modal-overlay.open { display: flex; }
 
         .modal-content {
-            background: #0f172a;
-            border: 1px solid rgba(56, 189, 248, 0.3);
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
             width: 100%;
             max-width: 480px;
-            border-radius: 14px;
+            border-radius: 13px;
             overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
         }
 
         .modal-header {
-            padding: 14px 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 15px 18px;
+            border-bottom: 1px solid var(--border);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(30, 41, 59, 0.6);
         }
-
         .modal-header h2 {
-            font-size: 14.5px;
-            font-weight: 700;
-            color: #ffffff;
+            font-size: 15.5px;
+            font-weight: 600;
+            color: var(--text-main);
         }
 
         .close-btn {
-            background: rgba(15, 23, 42, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: #cbd5e1;
-            width: 26px;
-            height: 26px;
-            border-radius: 6px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            width: 30px;
+            height: 30px;
+            border-radius: 7px;
             display: flex;
             justify-content: center;
             align-items: center;
             cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
         }
-
         .close-btn:hover {
-            background: #ef4444;
-            color: #ffffff;
+            background: var(--surface-muted);
+            color: var(--text-main);
         }
 
         .modal-body {
-            padding: 16px;
+            padding: 18px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            max-height: 65vh;
+            gap: 14px;
+            max-height: 68vh;
             overflow-y: auto;
         }
 
         .score-box {
             text-align: center;
-            padding: 12px;
-            background: rgba(30, 41, 59, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
             border-radius: 10px;
         }
-
         .score-box .score-val {
-            font-size: 17px;
+            font-size: 19px;
             font-weight: 700;
-            color: #38bdf8;
+            color: var(--accent);
         }
-
         .score-box .standing-val {
-            font-size: 11px;
-            color: #94a3b8;
-            margin-top: 2px;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 3px;
+            font-weight: 500;
         }
 
         .info-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
+            gap: 10px;
         }
-
         .info-item {
-            background: rgba(30, 41, 59, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 8px 10px;
-            border-radius: 6px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 9px 12px;
+            border-radius: 8px;
         }
-
         .info-item span {
-            font-size: 10px;
-            color: #94a3b8;
+            font-size: 10.5px;
+            color: var(--text-subtle);
+            font-weight: 600;
             text-transform: uppercase;
+            letter-spacing: 0.03em;
             display: block;
+            margin-bottom: 2px;
         }
-
         .info-item b {
-            font-size: 12px;
-            color: #ffffff;
+            font-size: 13px;
+            color: var(--text-main);
+            font-weight: 600;
         }
 
         .remarks-container {
-            background: rgba(56, 189, 248, 0.04);
-            border: 1px solid rgba(56, 189, 248, 0.15);
+            background: var(--bg);
+            border: 1px solid var(--border);
             border-radius: 8px;
-            padding: 10px 12px;
+            padding: 12px 14px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        .remarks-label {
+            color: var(--text-main);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 4px;
             font-size: 12px;
-            color: #cbd5e1;
-            line-height: 1.45;
         }
 
         .modal-footer {
-            padding: 12px 16px;
-            background: rgba(15, 23, 42, 0.95);
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 13px 18px;
+            border-top: 1px solid var(--border);
             display: flex;
             justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-close-footer {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .btn-close-footer:hover {
+            background: var(--surface-muted);
+            color: var(--text-main);
         }
 
         .btn-pdf {
-            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            background: var(--accent);
             color: #ffffff;
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            padding: 8px 14px;
+            border: none;
+            padding: 8px 15px;
             border-radius: 8px;
-            font-size: 12px;
+            font-size: 12.5px;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            text-decoration: none;
+            gap: 7px;
+            transition: background-color 0.15s ease;
+        }
+        .btn-pdf:hover { background: var(--accent-hover); }
+        [data-theme="dark"] .btn-pdf { color: #121210; }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 960px) {
+            body { padding-top: 56px; }
         }
 
-        .btn-pdf:hover {
-            background: #0284c7;
-        }
-
-        @media (max-width: 500px) {
+        @media (max-width: 600px) {
+            body {
+                padding: 54px 12px 32px;
+                background-size: 18px 18px;
+            }
+            .page-header h1 { font-size: 18px; }
+            .section-card { padding: 14px; }
             .result-card {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 10px;
+                gap: 12px;
+                padding: 14px;
             }
             .result-right {
                 flex-direction: row;
                 justify-content: space-between;
                 width: 100%;
                 align-items: center;
+                padding-top: 10px;
+                border-top: 1px solid var(--border);
             }
-            .info-grid {
-                grid-template-columns: 1fr;
-            }
+            .feedback-grid { grid-template-columns: 1fr; }
+            .info-grid { grid-template-columns: 1fr; }
+            .modal-footer { flex-direction: column-reverse; }
+            .modal-footer button { width: 100%; justify-content: center; }
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <!-- Top Bar -->
-        <div class="top-bar">
-            <div class="brand">
-                <i class="fa-solid fa-award"></i>
-                <span>Academic Standing & Ranks</span>
-            </div>
-            <a href="database.html" class="btn-dashboard">
-                <i class="fa-solid fa-house"></i> Dashboard
-            </a>
-        </div>
+    <!-- Small Top-Right Corner Moon / Sun Button -->
+    <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" title="Switch light or dark theme" aria-label="Toggle theme">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+    </button>
 
-        <!-- 1. Academic Performance Card (Strict Account Matching) -->
-        <div class="section-card">
-            <div class="section-title">
-                <i class="fa-solid fa-user-graduate"></i> Examination Standing
+    <div class="container">
+
+        <!-- Header -->
+        <header class="page-header">
+            <div class="header-left">
+                <a href="database.html" class="back-link">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+                </a>
+                <h1>Academic Standing & Ranks</h1>
+            </div>
+            <span class="session-pill">Session 2026–27</span>
+        </header>
+
+        <!-- 1. Student Examination Standing -->
+        <section class="section-card">
+            <div class="section-head">
+                <div class="section-title">
+                    <i class="fa-solid fa-user-graduate"></i> Your Examination Standing
+                </div>
+                <span class="section-note">Tap card for full report</span>
             </div>
 
             <div class="result-card" id="resultCard" onclick="openResultModal()">
@@ -552,47 +712,53 @@
                         <i class="fa-solid fa-file-lines"></i>
                     </div>
                     <div class="result-meta">
-                        <h3 id="studentNameDisplay">Loading Profile...</h3>
+                        <h2 id="studentNameDisplay">Loading profile...</h2>
                         <p id="classStreamDisplay">Syncing account records...</p>
                     </div>
                 </div>
                 <div class="result-right">
                     <div class="badge-pill" id="standingPill">Active</div>
                     <div class="link-text">
-                        Details <i class="fa-solid fa-arrow-right"></i>
+                        View details <i class="fa-solid fa-arrow-right"></i>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- 2. Class Leaderboard (Top 5 Ranked) -->
-        <div class="section-card">
-            <div class="section-title">
-                <i class="fa-solid fa-trophy"></i> Top 5 Class Leaderboard
+        <!-- 2. Class Leaderboard (Own Class Top 5) -->
+        <section class="section-card">
+            <div class="section-head">
+                <div class="section-title">
+                    <i class="fa-solid fa-trophy"></i> Top 5 Class Leaderboard
+                </div>
+                <span class="section-note" id="leaderboardScope">Your Class</span>
             </div>
             <div class="leaderboard-list" id="leaderboardContainer">
                 <div class="no-data">Loading class leaderboard...</div>
             </div>
-        </div>
+        </section>
 
-        <!-- 3. Faculty Notices & Personal Remarks -->
-        <div class="section-card">
-            <div class="section-title">
-                <i class="fa-solid fa-comments"></i> Faculty Remarks & Notices
+        <!-- 3. Faculty Remarks & Class Notices -->
+        <section class="section-card">
+            <div class="section-head">
+                <div class="section-title">
+                    <i class="fa-solid fa-comments"></i> Faculty Remarks & Notices
+                </div>
+                <span class="section-note" id="remarksCount"></span>
             </div>
-            <div class="feedback-scroll" id="feedbackContainer">
+            <div class="feedback-grid" id="feedbackContainer">
                 <div class="no-data">Loading remarks...</div>
             </div>
-        </div>
+        </section>
 
     </div>
 
     <!-- Result & Report Card Modal -->
-    <div class="modal-overlay" id="resultModal">
-        <div class="modal-content">
+    <div class="modal-overlay" id="resultModal" onclick="handleModalBackdrop(event)">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalExamTitle">
             <div class="modal-header">
                 <h2 id="modalExamTitle">Examination Details</h2>
-                <button class="close-btn" onclick="closeResultModal()">
+                <button class="close-btn" onclick="closeResultModal()" aria-label="Close">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -622,31 +788,139 @@
                 </div>
 
                 <div class="remarks-container">
-                    <span style="color:#38bdf8; font-weight:600; display:block; margin-bottom:3px;">Teacher Remarks:</span>
-                    <div id="modalRemarks">No remarks attached.</div>
+                    <span class="remarks-label">Latest Teacher Remark</span>
+                    <div id="modalRemarks">No remarks attached yet.</div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn-pdf" id="btnReportCard" onclick="openReportCard()">
+                <button class="btn-close-footer" onclick="closeResultModal()">Close</button>
+                <button class="btn-pdf" id="btnReportCard" onclick="openReportCard()" style="display:none;">
                     <i class="fa-solid fa-file-pdf"></i> View Report Card
                 </button>
             </div>
         </div>
     </div>
-        <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+
+    <!-- Firebase SDKs (Auth included for strict Firestore Rules) -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
     <script>
-        const rawUser = localStorage.getItem('loggedInUser') || localStorage.getItem('username') || '';
-        const rawEmail = localStorage.getItem('user_email') || localStorage.getItem('loggedInEmail') || localStorage.getItem('userEmail') || localStorage.getItem('email') || '';
-
-        const loggedInUser = rawUser.trim().toLowerCase();
-        const userEmail = rawEmail.trim().toLowerCase();
-
-        if (!loggedInUser && !userEmail) {
-            window.location.href = 'index.html';
+        // ================= THEME TOGGLE =================
+        function syncThemeIcon() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const icon = document.getElementById('themeIcon');
+            if (icon) icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
         }
 
+        function toggleTheme() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('sskl_theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('sskl_theme', 'dark');
+            }
+            syncThemeIcon();
+        }
+        syncThemeIcon();
+
+        // ================= ANTI-INSPECT & SHORTCUT PROTECTION =================
+        (function enableAntiInspect() {
+            document.addEventListener('contextmenu', e => e.preventDefault());
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeResultModal();
+                const key = (e.key || '').toUpperCase();
+                if (
+                    e.keyCode === 123 || key === 'F12' ||
+                    ((e.ctrlKey || e.metaKey) && e.shiftKey && ['I', 'J', 'C', 'K'].includes(key)) ||
+                    ((e.ctrlKey || e.metaKey) && ['U', 'S', 'P'].includes(key)) ||
+                    (e.metaKey && e.altKey && ['I', 'J', 'C', 'U'].includes(key))
+                ) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }
+            }, true);
+        })();
+
+        // Back-button cache bypass blocker
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted) window.location.reload();
+        });
+
+        // ================= SANITIZERS & HELPERS =================
+        function escapeHTML(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function isSafeReportUrl(url) {
+            if (!url) return false;
+            const trimmed = url.trim();
+            return /^https?:\/\//i.test(trimmed) ||
+                   /^data:(application\/pdf|image\/(png|jpeg|jpg|webp));base64,/i.test(trimmed);
+        }
+
+        function normalizeClassValue(raw) {
+            const val = String(raw || '').trim();
+            if (!val) return '';
+            const lower = val.toLowerCase();
+            if (lower.includes('nursery')) return 'Nursery';
+            if (lower.includes('lkg')) return 'LKG';
+            if (lower.includes('ukg')) return 'UKG';
+            const match = lower.match(/\b(1[0-2]|[1-9])\b/) || lower.match(/(\d+)/);
+            return match ? match[1] : val;
+        }
+
+        function formatStanding(standing) {
+            if (!standing) return 'Active';
+            return String(standing)
+                .replace(/_/g, ' ')
+                .replace(/\b\w/g, c => c.toUpperCase());
+        }
+
+        function mergeNonEmpty(base, incoming) {
+            const out = { ...base };
+            if (!incoming) return out;
+            for (const [k, v] of Object.entries(incoming)) {
+                if (v !== undefined && v !== null && String(v).trim() !== '') {
+                    out[k] = v;
+                }
+            }
+            return out;
+        }
+
+        function clearSessionKeepingTheme() {
+            const theme = localStorage.getItem('sskl_theme');
+            localStorage.clear();
+            sessionStorage.clear();
+            if (theme) localStorage.setItem('sskl_theme', theme);
+        }
+
+        function showToast(msg, isError = false) {
+            const old = document.getElementById('app-toast');
+            if (old) old.remove();
+            const el = document.createElement('div');
+            el.id = 'app-toast';
+            el.textContent = msg;
+            const bg = isError ? '#b91c1c' : '#231f1b';
+            el.style.cssText = `position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:${bg}; color:#fbf9f4; padding:10px 18px; border-radius:8px; font-size:13px; font-weight:500; z-index:9999; box-shadow:0 8px 20px rgba(0,0,0,0.3); max-width:92%; text-align:center;`;
+            document.body.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => el.remove(), 250);
+            }, 2600);
+        }
+
+        // ================= FIREBASE INIT & STRICT AUTH GUARD =================
         const firebaseConfig = {
             apiKey: "AIzaSyA1mrLB5XX6KgDTHyEDEoOhujQWcXHsbn4",
             authDomain: "ss-kanhaiyalal-agrawal.firebaseapp.com",
@@ -656,263 +930,381 @@
             appId: "1:776171239833:web:39eea44420db97384b3b08",
             measurementId: "G-TQKTRTKBEJ"
         };
-        
+
         if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
         const db = firebase.firestore();
 
+        let currentUid = '';
+        let currentEmail = '';
+        let currentDisplayName = '';
         let myStudentRecord = null;
-        let studentClass = "11";
-        let studentSection = "B";
-        let studentStream = "PCM";
+        let latestPersonalRemark = '';
 
-        window.onload = function() {
-            document.getElementById('studentNameDisplay').innerText = rawUser || rawEmail;
-            initPortal();
-        };
+        let studentClass = '';
+        let studentSection = '';
+        let studentStream = 'General';
 
-        async function initPortal() {
-            await fetchCurrentStudentProfile();
-            listenLeaderboard();
-            listenFeedbacks();
-        }
+        let unsubscribeStudents = null;
+        let unsubscribeFeedbacks = null;
 
-        async function fetchCurrentStudentProfile() {
+        auth.onAuthStateChanged(async (user) => {
+            if (!user) {
+                clearSessionKeepingTheme();
+                window.location.replace('index.html');
+                return;
+            }
+
             try {
-                let foundDoc = null;
-
-                // Match from 'students' collection strictly by Email
-                if (userEmail) {
-                    const emailSnap = await db.collection('students').where('email', '==', userEmail).get();
-                    if (!emailSnap.empty) foundDoc = emailSnap.docs[0].data();
+                const userDoc = await db.collection('users').doc(user.uid).get();
+                if (!userDoc.exists) {
+                    await auth.signOut();
+                    clearSessionKeepingTheme();
+                    window.location.replace('index.html');
+                    return;
                 }
 
-                // Fallback strictly matching Name if email doc is absent
-                if (!foundDoc && rawUser) {
-                    const nameSnap = await db.collection('students').where('name', '==', rawUser).get();
-                    if (!nameSnap.empty) foundDoc = nameSnap.docs[0].data();
+                const userData = userDoc.data() || {};
+                const role = String(userData.role || 'student').toLowerCase();
+
+                if (role !== 'admin' && role !== 'teacher' && !user.emailVerified) {
+                    await auth.signOut();
+                    clearSessionKeepingTheme();
+                    window.location.replace('index.html');
+                    return;
                 }
 
-                if (foundDoc) {
-                    myStudentRecord = foundDoc;
-                    studentClass = foundDoc.class || "11";
-                    studentSection = foundDoc.section || "B";
-                    studentStream = foundDoc.stream || "PCM";
-                    renderMyStanding(foundDoc);
+                currentUid = user.uid;
+                currentEmail = String(user.email || userData.email || '').toLowerCase().trim();
+                currentDisplayName = userData.username || userData.fullName || userData.name || 'Student';
+
+                // Merge `users/{uid}` and `students` for complete profile
+                myStudentRecord = { ...userData, uid: currentUid, email: currentEmail };
+
+                const [stuByUid, stuByEmail] = await Promise.all([
+                    db.collection('students').doc(currentUid).get().catch(() => null),
+                    currentEmail ? db.collection('students').where('email', '==', currentEmail).limit(1).get().catch(() => null) : Promise.resolve(null)
+                ]);
+
+                if (stuByUid && stuByUid.exists) {
+                    myStudentRecord = mergeNonEmpty(myStudentRecord, stuByUid.data());
+                } else if (stuByEmail && !stuByEmail.empty) {
+                    myStudentRecord = mergeNonEmpty(myStudentRecord, stuByEmail.docs[0].data());
+                }
+
+                updateClassMetadata(myStudentRecord);
+                renderMyStanding(myStudentRecord);
+
+                document.documentElement.style.display = 'block';
+                listenLeaderboard();
+                listenFeedbacks();
+            } catch (err) {
+                window.location.replace('index.html');
+            }
+        });
+
+        function updateClassMetadata(rec) {
+            studentClass = normalizeClassValue(rec.studentClass || rec.class || rec.className || '');
+            studentSection = String(rec.section || rec.sec || '').toUpperCase().trim();
+            studentStream = String(rec.stream || 'General').trim();
+
+            const scopeEl = document.getElementById('leaderboardScope');
+            if (scopeEl) {
+                if (studentClass) {
+                    const stm = (studentClass === '11' || studentClass === '12') && studentStream && studentStream !== 'General' && studentStream !== 'All'
+                        ? ` (${studentStream})` : '';
+                    scopeEl.textContent = `Class ${studentClass}${studentSection ? ' - Sec ' + studentSection : ''}${stm}`;
                 } else {
-                    myStudentRecord = null;
-                    document.getElementById('studentNameDisplay').innerText = rawUser || userEmail;
-                    document.getElementById('classStreamDisplay').innerText = "Class Record Pending (No exam published)";
-                    document.getElementById('standingPill').innerText = "Enrolled";
-                    document.getElementById('standingPill').className = "badge-pill";
+                    scopeEl.textContent = 'Class not assigned';
                 }
-            } catch (e) {
-                console.error("Profile load error:", e);
             }
         }
 
         function renderMyStanding(d) {
-            document.getElementById('studentNameDisplay').innerText = d.name || rawUser;
-            document.getElementById('classStreamDisplay').innerText = `Class ${d.class || '11'}th (${d.stream || 'General'}) • Sec ${d.section || 'B'}`;
+            const name = d.username || d.fullName || d.name || currentDisplayName || 'Student';
+            document.getElementById('studentNameDisplay').textContent = name;
+
+            const cls = normalizeClassValue(d.studentClass || d.class || d.className || '');
+            const sec = String(d.section || d.sec || '').toUpperCase().trim();
+            const stm = String(d.stream || '').trim();
+
+            if (cls) {
+                const stmText = (cls === '11' || cls === '12') && stm && stm !== 'General' && stm !== 'All' ? ` (${stm})` : '';
+                const secText = sec ? ` · Sec ${sec}` : '';
+                document.getElementById('classStreamDisplay').textContent = `Class ${cls}${stmText}${secText}`;
+            } else {
+                document.getElementById('classStreamDisplay').textContent = 'Class record pending assignment by teacher';
+            }
 
             const pill = document.getElementById('standingPill');
-            if (d.rank && ['1', '2', '3', '4', '5', 1, 2, 3, 4, 5].includes(d.rank)) {
+            const rankNum = parseInt(d.rank, 10);
+            if (!isNaN(rankNum) && rankNum >= 1 && rankNum <= 5) {
                 pill.className = 'badge-pill gold';
-                pill.innerHTML = `<i class="fa-solid fa-trophy"></i> Rank #${d.rank}`;
+                pill.innerHTML = `<i class="fa-solid fa-trophy"></i> Rank #${rankNum}`;
+            } else if (!isNaN(rankNum) && rankNum > 5) {
+                pill.className = 'badge-pill';
+                pill.textContent = `Rank #${rankNum}`;
             } else if (d.standing) {
                 pill.className = 'badge-pill';
-                pill.innerText = d.standing.replace('_', ' ').toUpperCase();
+                pill.textContent = formatStanding(d.standing);
             } else {
                 pill.className = 'badge-pill';
-                pill.innerText = 'Active';
+                pill.textContent = 'Enrolled';
             }
         }
 
+        // ================= OWN-CLASS DEDUPLICATED LEADERBOARD =================
         function listenLeaderboard() {
             const container = document.getElementById('leaderboardContainer');
+            if (unsubscribeStudents) unsubscribeStudents();
 
-            db.collection('students').onSnapshot(snapshot => {
+            unsubscribeStudents = db.collection('students').onSnapshot(snapshot => {
                 if (snapshot.empty) {
-                    container.innerHTML = `<div class="no-data">No records published yet.</div>`;
+                    container.innerHTML = `<div class="no-data">No class ranks published yet.</div>`;
                     return;
                 }
 
-                let list = [];
-                snapshot.forEach(doc => {
-                    const d = doc.data();
-                    const dEmail = (d.email || '').toLowerCase().trim();
-                    const dName = (d.name || '').toLowerCase().trim();
+                const dedupMap = new Map();
 
-                    // Live sync logged-in student's record strictly
-                    if ((userEmail && dEmail === userEmail) || (loggedInUser && dName === loggedInUser)) {
-                        myStudentRecord = d;
-                        renderMyStanding(d);
+                snapshot.forEach(doc => {
+                    const d = doc.data() || {};
+                    const dEmail = String(d.email || '').toLowerCase().trim();
+                    const dUid = String(d.uid || doc.id).trim();
+                    const key = dEmail || dUid;
+
+                    // Live sync current student's own record
+                    if (doc.id === currentUid || dUid === currentUid || (currentEmail && dEmail === currentEmail)) {
+                        myStudentRecord = mergeNonEmpty(myStudentRecord || {}, d);
+                        updateClassMetadata(myStudentRecord);
+                        renderMyStanding(myStudentRecord);
                     }
 
-                    // Only filter Top 5 ranks
-                    const r = parseInt(d.rank);
-                    if (!isNaN(r) && r >= 1 && r <= 5) {
-                        list.push(d);
+                    if (dedupMap.has(key)) {
+                        dedupMap.set(key, mergeNonEmpty(dedupMap.get(key), d));
+                    } else {
+                        dedupMap.set(key, { id: doc.id, ...d });
                     }
                 });
 
-                list.sort((a, b) => (parseInt(a.rank) || 99) - (parseInt(b.rank) || 99));
+                const allUnique = Array.from(dedupMap.values());
+
+                // Filter Top 5 strictly within the student's own class (and section if assigned)
+                const list = allUnique.filter(d => {
+                    const r = parseInt(d.rank, 10);
+                    if (isNaN(r) || r < 1 || r > 5) return false;
+
+                    if (!studentClass) return false;
+
+                    const dCls = normalizeClassValue(d.studentClass || d.class || d.className || '');
+                    const dSec = String(d.section || d.sec || '').toUpperCase().trim();
+
+                    if (dCls.toLowerCase() !== studentClass.toLowerCase()) return false;
+                    if (studentSection && dSec && dSec !== studentSection) return false;
+                    return true;
+                });
+
+                list.sort((a, b) => (parseInt(a.rank, 10) || 99) - (parseInt(b.rank, 10) || 99));
                 const top5 = list.slice(0, 5);
 
                 if (top5.length === 0) {
-                    container.innerHTML = `<div class="no-data">No class rank entries published yet.</div>`;
+                    container.innerHTML = `<div class="no-data">${studentClass ? 'No ranks published for your class yet.' : 'Your class is not assigned yet. Contact your class teacher.'}</div>`;
                     return;
                 }
 
                 container.innerHTML = '';
                 top5.forEach(item => {
-                    const isMe = (userEmail && (item.email || '').toLowerCase().trim() === userEmail) || (loggedInUser && (item.name || '').toLowerCase().trim() === loggedInUser);
-                    const pos = parseInt(item.rank) || 1;
+                    const itemEmail = String(item.email || '').toLowerCase().trim();
+                    const isMe = (item.id === currentUid) || (item.uid === currentUid) || (currentEmail && itemEmail === currentEmail);
+                    const pos = parseInt(item.rank, 10) || 1;
 
                     let rankClass = 'rank-num';
                     if (pos === 1) rankClass += ' r1';
                     if (pos === 2) rankClass += ' r2';
                     if (pos === 3) rankClass += ' r3';
 
-                    const itemHTML = `
-                        <div class="leaderboard-item ${isMe ? 'is-me' : ''}">
-                            <div class="leader-left">
-                                <div class="${rankClass}">${pos}</div>
-                                <div>
-                                    <div class="leader-name">${item.name} ${isMe ? '<span style="color:#38bdf8; font-size:11px;">(You)</span>' : ''}</div>
-                                    <div class="leader-meta">Roll: ${item.rollNo || item.roll || 'N/A'} • Sec ${item.section || 'B'}</div>
-                                </div>
+                    const safeName = escapeHTML(item.username || item.fullName || item.name || 'Student');
+                    const safeRoll = escapeHTML(item.rollNo || item.roll || 'N/A');
+                    const safeSec = escapeHTML(item.section || item.sec || studentSection || '-');
+                    const safeScore = escapeHTML(item.score || item.marks || ('Rank #' + pos));
+
+                    const row = document.createElement('div');
+                    row.className = `leaderboard-item ${isMe ? 'is-me' : ''}`;
+                    row.innerHTML = `
+                        <div class="leader-left">
+                            <div class="${rankClass}">${pos}</div>
+                            <div class="leader-text">
+                                <div class="leader-name">${safeName}${isMe ? '<span class="you-tag">(You)</span>' : ''}</div>
+                                <div class="leader-meta">Roll ${safeRoll} · Sec ${safeSec}</div>
                             </div>
-                            <div class="leader-score">${item.score || item.marks || ('Rank #' + pos)}</div>
                         </div>
+                        <div class="leader-score">${safeScore}</div>
                     `;
-                    container.innerHTML += itemHTML;
+                    container.appendChild(row);
                 });
-            }, err => {
-                console.error(err);
-                container.innerHTML = `<div class="no-data">Unable to connect to database.</div>`;
+            }, () => {
+                container.innerHTML = `<div class="no-data">Could not load leaderboard. Check connection.</div>`;
             });
         }
 
+        // ================= CLASS & PERSONAL REMARKS (FILTERED + NEWEST FIRST) =================
         function listenFeedbacks() {
             const container = document.getElementById('feedbackContainer');
+            if (unsubscribeFeedbacks) unsubscribeFeedbacks();
 
-            db.collection('feedbacks').onSnapshot(snapshot => {
-                if (snapshot.empty) {
-                    container.innerHTML = `<div class="no-data">No notices or remarks posted.</div>`;
+            unsubscribeFeedbacks = db.collection('feedbacks').onSnapshot(snapshot => {
+                const items = [];
+                snapshot.forEach(doc => items.push({ id: doc.id, ...doc.data() }));
+
+                items.sort((a, b) => {
+                    const tA = a.createdAt?.seconds || 0;
+                    const tB = b.createdAt?.seconds || 0;
+                    return tB - tA;
+                });
+
+                const relevant = items.filter(fb => {
+                    const fType = String(fb.type || 'general').toLowerCase();
+
+                    if (fType === 'personal') {
+                        const target = String(fb.targetUser || '').toLowerCase().trim();
+                        return target !== '' && (target === currentEmail || target === currentUid.toLowerCase());
+                    }
+
+                    // General class announcement: match student's class/section/stream or All
+                    const fbCls = normalizeClassValue(fb.targetClass || '');
+                    const fbSec = String(fb.targetSec || fb.targetSection || 'All').toUpperCase().trim();
+                    const fbStm = String(fb.targetStream || 'All').toUpperCase().trim();
+
+                    const clsOk = (!fbCls || fbCls.toLowerCase() === 'all' || (studentClass && fbCls.toLowerCase() === studentClass.toLowerCase()));
+                    const secOk = (!fbSec || fbSec === 'ALL' || !studentSection || fbSec === studentSection);
+                    const stmOk = (studentClass !== '11' && studentClass !== '12')
+                        || !fbStm || fbStm === 'ALL' || fbStm === 'GENERAL'
+                        || fbStm === studentStream.toUpperCase();
+
+                    return clsOk && secOk && stmOk;
+                });
+
+                // Save latest personal remark for modal display
+                const firstPersonal = relevant.find(f => String(f.type || '').toLowerCase() === 'personal');
+                latestPersonalRemark = firstPersonal ? `${firstPersonal.title ? firstPersonal.title + ': ' : ''}${firstPersonal.message || ''}` : '';
+
+                const countEl = document.getElementById('remarksCount');
+                if (countEl) {
+                    countEl.textContent = relevant.length === 0 ? '' : `${relevant.length} ${relevant.length === 1 ? 'note' : 'notes'}`;
+                }
+
+                if (relevant.length === 0) {
+                    container.innerHTML = `<div class="no-data">No remarks or class notices posted yet.</div>`;
                     return;
                 }
 
                 container.innerHTML = '';
-                let count = 0;
+                relevant.forEach(fb => {
+                    const isPers = String(fb.type || '').toLowerCase() === 'personal';
+                    const safeTitle = escapeHTML(fb.title || (isPers ? 'Personal Remark' : 'Class Notice'));
+                    const safeBody = escapeHTML(fb.message || '');
+                    const safeTeacher = escapeHTML(fb.teacherName || 'Faculty');
+                    const dateTxt = fb.createdAt && fb.createdAt.toDate
+                        ? escapeHTML(new Date(fb.createdAt.toDate()).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }))
+                        : 'Recent';
 
-                snapshot.forEach(doc => {
-                    const fb = doc.data();
-                    const target = (fb.targetUser || '').toLowerCase().trim();
-                    const isGeneral = fb.type === 'general' || !fb.targetUser;
-                    const isPersonal = target === userEmail || (loggedInUser && target === loggedInUser);
-
-                    if (isGeneral || isPersonal) {
-                        count++;
-                        const isPers = isPersonal && fb.type !== 'general';
-                        const card = document.createElement('div');
-                        card.className = `feedback-card ${isPers ? 'personal' : ''}`;
-                        card.innerHTML = `
-                            <div>
-                                <div class="feedback-header">
-                                    <span>${isPers ? 'Personal Evaluation' : (fb.title || 'Class Notice')}</span>
-                                    <span>${fb.teacherName || 'Faculty'}</span>
-                                </div>
-                                <div class="feedback-body">${fb.message || ''}</div>
+                    const card = document.createElement('div');
+                    card.className = `feedback-card ${isPers ? 'personal' : ''}`;
+                    card.innerHTML = `
+                        <div>
+                            <div class="feedback-top">
+                                <div class="feedback-title">${safeTitle}</div>
+                                <span class="feedback-tag">${isPers ? 'Personal' : 'Class'}</span>
                             </div>
-                            <div class="feedback-footer">
-                                ${isPers ? 'Confidential • Only for you' : 'Class Announcement'}
-                            </div>
-                        `;
-                        container.appendChild(card);
-                    }
+                            <div class="feedback-body" style="margin-top:6px;">${safeBody}</div>
+                        </div>
+                        <div class="feedback-footer">
+                            <span>${safeTeacher}</span>
+                            <span>${dateTxt}</span>
+                        </div>
+                    `;
+                    container.appendChild(card);
                 });
-
-                if (count === 0) {
-                    container.innerHTML = `<div class="no-data">No remarks for your account.</div>`;
-                }
-            }, err => {
-                console.error(err);
+            }, () => {
+                container.innerHTML = `<div class="no-data">Could not load remarks.</div>`;
             });
         }
 
+        // ================= RESULT MODAL & SAFE PDF VIEWER =================
         function openResultModal() {
             const d = myStudentRecord;
             if (!d) {
-                alert("No official exam report has been published for your profile yet.");
+                showToast("No official exam report has been published for your profile yet.", true);
                 return;
             }
 
-            document.getElementById('modalExamTitle').innerText = d.examType || "Examination Report";
-            document.getElementById('modalScoreDisplay').innerText = d.score || d.marks || "Evaluation Pending";
-            document.getElementById('modalStandingText').innerText = d.standing ? `Status: ${d.standing.replace('_', ' ').toUpperCase()}` : "Regular Assessment";
-            document.getElementById('modalName').innerText = d.name || rawUser;
-            document.getElementById('modalRoll').innerText = d.rollNo || d.roll || "N/A";
-            document.getElementById('modalClass').innerText = `Class ${d.class || studentClass} (${d.section || studentSection})`;
-            document.getElementById('modalStream').innerText = d.stream || studentStream;
-            document.getElementById('modalRemarks').innerText = d.description || "No specific comments submitted.";
+            const cls = normalizeClassValue(d.studentClass || d.class || d.className || '') || 'Not set';
+            const sec = String(d.section || d.sec || '').toUpperCase().trim();
+            const stm = (cls === '11' || cls === '12') ? (d.stream || 'General') : 'General';
+
+            document.getElementById('modalExamTitle').textContent = d.examType || 'Examination Report';
+            document.getElementById('modalScoreDisplay').textContent = d.score || d.marks || 'Evaluation Pending';
+            document.getElementById('modalStandingText').textContent = d.standing
+                ? `Standing: ${formatStanding(d.standing)}`
+                : (d.rank ? `Class Rank #${d.rank}` : 'Regular Assessment');
+            document.getElementById('modalName').textContent = d.username || d.fullName || d.name || currentDisplayName;
+            document.getElementById('modalRoll').textContent = d.rollNo || d.roll || 'N/A';
+            document.getElementById('modalClass').textContent = cls === 'Not set' ? 'Not assigned' : `Class ${cls}${sec ? ' (' + sec + ')' : ''}`;
+            document.getElementById('modalStream').textContent = stm;
+            document.getElementById('modalRemarks').textContent = latestPersonalRemark || d.description || 'No remarks submitted yet.';
 
             const btnPdf = document.getElementById('btnReportCard');
-            if (d.reportCardUrl && d.reportCardUrl.trim() !== '') {
+            if (isSafeReportUrl(d.reportCardUrl)) {
                 btnPdf.style.display = 'inline-flex';
             } else {
                 btnPdf.style.display = 'none';
             }
 
-            document.getElementById('resultModal').style.display = 'flex';
+            document.getElementById('resultModal').classList.add('open');
         }
 
         function closeResultModal() {
-            document.getElementById('resultModal').style.display = 'none';
+            document.getElementById('resultModal').classList.remove('open');
         }
 
-        window.onclick = function(event) {
-            const modal = document.getElementById('resultModal');
-            if (event.target === modal) closeResultModal();
-        };
+        function handleModalBackdrop(event) {
+            if (event.target && event.target.id === 'resultModal') {
+                closeResultModal();
+            }
+        }
 
-        // Mobile Safe PDF / Blob / Drive Opener
         function openReportCard() {
-            if (!myStudentRecord || !myStudentRecord.reportCardUrl) {
-                alert("No report card file is attached.");
+            if (!myStudentRecord || !isSafeReportUrl(myStudentRecord.reportCardUrl)) {
+                showToast("No valid report card is attached.", true);
                 return;
             }
 
             const url = myStudentRecord.reportCardUrl.trim();
+            if (/^https?:\/\//i.test(url)) {
+                window.open(url, '_blank', 'noopener,noreferrer');
+                return;
+            }
 
-            if (url.startsWith('data:')) {
-                try {
-                    const arr = url.split(',');
-                    const mime = arr[0].match(/:(.*?);/)[1];
-                    const bstr = atob(arr[1]);
-                    let n = bstr.length;
-                    const u8arr = new Uint8Array(n);
-                    while (n--) {
-                        u8arr[n] = bstr.charCodeAt(n);
-                    }
-                    const blob = new Blob([u8arr], { type: mime });
-                    const blobUrl = URL.createObjectURL(blob);
-
-                    const win = window.open(blobUrl, '_blank');
-                    if (!win) {
-                        const a = document.createElement('a');
-                        a.href = blobUrl;
-                        a.target = '_blank';
-                        a.download = `Report_Card_${myStudentRecord.name || 'Student'}.pdf`;
-                        document.body.appendChild(a);
-                        a.click();
-                        document.body.removeChild(a);
-                    }
-                } catch (e) {
-                    console.error("PDF preview error:", e);
-                    window.open(url, '_blank');
+            try {
+                const parts = url.split(',');
+                const mimeMatch = parts[0].match(/:(.*?);/);
+                const mime = mimeMatch ? mimeMatch[1] : 'application/pdf';
+                const binary = atob(parts[1]);
+                const bytes = new Uint8Array(binary.length);
+                for (let i = 0; i < binary.length; i++) {
+                    bytes[i] = binary.charCodeAt(i);
                 }
-            } else {
-                window.open(url, '_blank');
+                const blobUrl = URL.createObjectURL(new Blob([bytes], { type: mime }));
+                const win = window.open(blobUrl, '_blank', 'noopener,noreferrer');
+                if (!win) {
+                    const a = document.createElement('a');
+                    a.href = blobUrl;
+                    a.download = `Report_Card_${(myStudentRecord.username || myStudentRecord.name || 'Student').replace(/[^a-zA-Z0-9_-]/g, '_')}.pdf`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                }
+            } catch (e) {
+                showToast("Could not open report card file.", true);
             }
         }
     </script>
