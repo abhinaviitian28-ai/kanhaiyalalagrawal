@@ -3,331 +3,660 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Manage Notices - SS KanhaiyaLal Agrawal</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="no-referrer">
+    <title>Notices — SS KanhaiyaLal Agrawal</title>
+    <!-- Hide page until Firebase server verifies Admin/Teacher + Block iframe clickjacking -->
+    <script>
+        document.documentElement.style.display = 'none';
+        if (window.top !== window.self) {
+            window.top.location = window.self.location;
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* === CORE CSS & SCROLLBAR FIX === */
+        :root {
+            --canvas: #101216;
+            --surface: #171a21;
+            --surface-hover: #1d212a;
+            --input-bg: #12141a;
+            --border: #262a34;
+            --border-strong: #353b48;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --text-subtle: #6b7280;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --danger: #ef4444;
+            --amber: #eab308;
+            --green: #22c55e;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--canvas);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.5;
+            padding: 20px 16px 48px;
+            -webkit-font-smoothing: antialiased;
             user-select: none;
-            -webkit-user-drag: none;
-            scrollbar-width: none; /* Hide Scrollbar */
-            -ms-overflow-style: none;
         }
 
         input, textarea, select { user-select: auto; }
-        ::-webkit-scrollbar { display: none; width: 0; background: transparent; }
 
-        body {
-            background-color: #070d19;
-            color: #ffffff;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            padding: 16px 12px 35px;
-            position: relative;
-            overflow-x: hidden;
-            overscroll-behavior-y: none;
-        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #2d323e; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f4656; }
 
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
+        .wrapper {
             width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 50% 0%, #1e293b 0%, #070d19 80%);
-            z-index: -1;
+            max-width: 820px;
+            margin: 0 auto;
         }
 
-        /* 760px Exact Reference Sizing */
-        .container {
-            width: 100%;
-            max-width: 760px; 
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            animation: fadeIn 0.3s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .animated-btn { transition: all 0.25s ease; cursor: pointer; will-change: transform; }
-        .animated-btn:hover { transform: translateY(-2px); }
-        .animated-btn:active { transform: scale(0.97); }
-
-        /* Top Bar */
-        .top-bar {
+        /* === HEADER === */
+        .page-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(30, 41, 59, 0.75);
-            padding: 12px 18px;
-            border-radius: 14px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            backdrop-filter: blur(10px);
+            gap: 14px;
+            padding-bottom: 18px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
         }
 
-        .brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: #ffffff; letter-spacing: 0.3px; }
-        .brand i { background: rgba(56, 189, 248, 0.15); padding: 8px 10px; border-radius: 9px; color: #38bdf8; font-size: 15px; border: 1px solid rgba(56, 189, 248, 0.3); }
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
 
-        .btn-dashboard {
-            background: rgba(56, 189, 248, 0.12);
-            color: #38bdf8;
-            border: 1px solid rgba(56, 189, 248, 0.3);
+        .breadcrumb-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
             text-decoration: none;
-            padding: 7px 13px;
-            border-radius: 9px;
             font-size: 12.5px;
+            font-weight: 500;
+            width: fit-content;
+            transition: color 0.15s ease;
+        }
+        .breadcrumb-link:hover { color: var(--text-main); }
+
+        .page-heading {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .page-heading h1 {
+            font-size: 21px;
             font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+        }
+        .count-summary {
+            font-size: 12.5px;
+            color: var(--text-subtle);
+            font-weight: 500;
+        }
+
+        .btn-new {
+            background: var(--accent);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: background 0.15s ease;
+        }
+        .btn-new:hover { background: var(--accent-hover); }
+        .btn-new:active { transform: translateY(1px); }
+
+        /* === TOOLBAR (Search + Filter Tabs) === */
+        .toolbar {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .search-wrap {
+            position: relative;
+            width: 100%;
+        }
+        .search-wrap i {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-subtle);
+            font-size: 13px;
+            pointer-events: none;
+        }
+        .search-input {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 14px 10px 36px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+        .search-input::placeholder { color: var(--text-subtle); }
+        .search-input:focus { border-color: var(--accent); }
+
+        .filter-tabs {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+        }
+        .filter-tab {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+        .filter-tab:hover {
+            color: var(--text-main);
+            border-color: var(--border-strong);
+            background: var(--surface);
+        }
+        .filter-tab.active {
+            background: #222733;
+            color: var(--text-main);
+            border-color: #3f485c;
+            font-weight: 600;
+        }
+
+        /* === NOTICE BOARD LIST === */
+        .notices-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .notice-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 18px;
+            transition: border-color 0.15s ease, background 0.15s ease;
+            cursor: pointer;
+        }
+        .notice-item:hover {
+            border-color: var(--border-strong);
+            background: var(--surface-hover);
+        }
+        .notice-item.priority-urgent {
+            border-left: 3px solid var(--danger);
+        }
+        .notice-item.priority-important {
+            border-left: 3px solid var(--amber);
+        }
+
+        .notice-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .notice-badges {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 4px;
+            letter-spacing: 0.01em;
+            background: rgba(156, 163, 175, 0.12);
+            color: #d1d5db;
+        }
+        .tag-urgent { background: rgba(239, 68, 68, 0.14); color: #fca5a5; }
+        .tag-exam { background: rgba(59, 130, 246, 0.15); color: #93c5fd; }
+        .tag-holiday { background: rgba(234, 179, 8, 0.14); color: #fde047; }
+        .tag-sports { background: rgba(34, 197, 94, 0.14); color: #86efac; }
+        .tag-priority {
+            font-size: 11px;
+            color: var(--amber);
+            font-weight: 500;
+        }
+
+        .notice-date {
+            font-size: 12px;
+            color: var(--text-subtle);
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .notice-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+
+        .notice-excerpt {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.55;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            white-space: pre-line;
+        }
+        .notice-item.expanded .notice-excerpt {
+            display: block;
+            -webkit-line-clamp: unset;
+            color: #d1d5db;
+        }
+
+        .notice-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            flex-wrap: wrap;
+        }
+
+        .notice-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--text-subtle);
+            flex-wrap: wrap;
+        }
+        .notice-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .notice-actions {
             display: flex;
             align-items: center;
             gap: 6px;
         }
-        .btn-dashboard:hover { background: rgba(56, 189, 248, 0.25); color: #ffffff; }
 
-        /* Main Section Card */
-        .section-card {
-            background: rgba(30, 41, 59, 0.65);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 14px;
-            padding: 18px 16px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(8px);
+        .btn-subtle {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.15s ease;
+        }
+        .btn-subtle:hover {
+            background: #232834;
+            color: var(--text-main);
+            border-color: var(--border-strong);
+        }
+        .btn-subtle.btn-del:hover {
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+            border-color: rgba(239, 68, 68, 0.35);
         }
 
-        .section-title {
-            font-size: 13.5px;
-            font-weight: 700;
-            color: #38bdf8;
-            margin-bottom: 14px;
+        .empty-box {
+            text-align: center;
+            padding: 48px 20px;
+            background: var(--surface);
+            border: 1px dashed var(--border);
+            border-radius: 10px;
+            color: var(--text-muted);
+        }
+        .empty-box i {
+            font-size: 24px;
+            color: var(--text-subtle);
+            margin-bottom: 10px;
+            display: block;
+        }
+        .empty-box p { font-size: 13.5px; }
+
+        /* === COMPOSER MODAL === */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
             display: flex;
             align-items: center;
-            gap: 8px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            padding-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            justify-content: center;
+            z-index: 1000;
+            padding: 16px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.18s ease;
+        }
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
         }
 
-        /* Action Strips */
-        .notice-list { display: flex; flex-direction: column; gap: 10px; }
-        
-        .action-strip {
-            background: #0f172a;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 10px;
-            padding: 14px 16px;
+        .modal-dialog {
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 580px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+            transform: translateY(8px);
+            transition: transform 0.18s ease;
+        }
+        .modal-backdrop.open .modal-dialog { transform: translateY(0); }
+
+        .modal-head {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            gap: 10px;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
         }
-        .action-strip:hover { border-color: rgba(56, 189, 248, 0.4); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
-        
-        .action-left { display: flex; align-items: center; gap: 12px; }
-        .action-icon { background: rgba(56, 189, 248, 0.1); color: #38bdf8; padding: 10px; border-radius: 8px; font-size: 16px; }
-        .action-text h3 { font-size: 14px; font-weight: 600; color: #ffffff; margin-bottom: 2px; }
-        .action-text p { font-size: 11.5px; color: #94a3b8; }
-        .action-arrow { color: #64748b; font-size: 14px; }
+        .modal-head h2 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .btn-icon-close {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-icon-close:hover {
+            background: #252a36;
+            color: var(--text-main);
+        }
 
-        /* === MODALS (Zero Lag/Blur inside modal bg) === */
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(7, 13, 25, 0.9); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 15px; opacity: 0; pointer-events: none; transition: 0.2s; }
-        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal-content {
+            padding: 18px 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
 
-        .modal-card { background: #111827; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; width: 100%; max-width: 650px; padding: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.8); transform: scale(0.95); transition: 0.2s; max-height: 90vh; display: flex; flex-direction: column; }
-        .modal-overlay.active .modal-card { transform: scale(1); }
+        .field { display: flex; flex-direction: column; gap: 6px; }
+        .field label {
+            font-size: 12.5px;
+            font-weight: 500;
+            color: #d1d5db;
+        }
+        .field label span {
+            color: var(--text-subtle);
+            font-weight: 400;
+            font-size: 11.5px;
+        }
 
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 12px; }
-        .modal-header h3 { font-size: 15px; font-weight: 700; color: #38bdf8; display: flex; align-items: center; gap: 8px; text-transform: uppercase; }
-        .modal-close { background: transparent; border: none; color: #94a3b8; font-size: 20px; cursor: pointer; transition: 0.2s; }
-        .modal-close:hover { color: #ef4444; }
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
 
-        .modal-body { overflow-y: auto; padding-right: 5px; display: flex; flex-direction: column; gap: 14px; margin-bottom: 15px; }
-        
-        .modal-body label { font-size: 11.5px; font-weight: 600; color: #94a3b8; margin-bottom: 6px; display: block; text-transform: uppercase; letter-spacing: 0.5px; }
-        
-        .input-box { width: 100%; background: #0f172a; border: 1px solid rgba(255, 255, 255, 0.12); color: #ffffff; padding: 12px 14px; border-radius: 10px; font-size: 12.5px; outline: none; transition: all 0.25s ease; color-scheme: dark; }
-        .input-box:focus { border-color: #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.2); }
-        select.input-box { cursor: pointer; }
-        textarea.input-box { resize: vertical; min-height: 100px; line-height: 1.5; }
+        .ctrl {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 9px 12px;
+            border-radius: 7px;
+            font-size: 13.5px;
+            outline: none;
+            transition: border-color 0.15s ease;
+            color-scheme: dark;
+        }
+        .ctrl:focus { border-color: var(--accent); }
+        textarea.ctrl {
+            resize: vertical;
+            min-height: 105px;
+            line-height: 1.5;
+        }
 
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .upload-zone {
+            border: 1px dashed var(--border-strong);
+            background: var(--input-bg);
+            border-radius: 8px;
+            padding: 14px;
+            text-align: center;
+            position: relative;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+        .upload-zone:hover {
+            border-color: var(--accent);
+            background: #151923;
+        }
+        .upload-zone input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .upload-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            word-break: break-word;
+        }
 
-        .file-box { border: 1px dashed #38bdf8; background: #0f172a; padding: 18px; border-radius: 10px; text-align: center; position: relative; cursor: pointer; transition: all 0.2s; }
-        .file-box:hover { background: rgba(56, 189, 248, 0.05); }
-        .file-box input[type="file"] { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-        .file-msg { color: #38bdf8; font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .modal-foot {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 14px 20px;
+            border-top: 1px solid var(--border);
+        }
+        .btn-cancel {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .btn-cancel:hover {
+            background: #222733;
+            color: var(--text-main);
+        }
+        .btn-publish {
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .btn-publish:hover { background: var(--accent-hover); }
+        .btn-publish:disabled { opacity: 0.55; cursor: not-allowed; }
 
-        .btn-primary { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff; border: 1px solid rgba(56, 189, 248, 0.35); padding: 12px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s ease; width: 100%; }
-        .btn-primary:hover { background: #0284c7; }
-
-        /* === LIST STRIPS === */
-        .notice-strip { background: #0f172a; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; transition: all 0.25s ease; margin-bottom: 8px; }
-        .notice-strip:hover { border-color: rgba(56, 189, 248, 0.4); }
-        
-        .strip-left { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
-        .strip-title { font-size: 13px; font-weight: 600; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        
-        .type-badge { font-size: 9.5px; font-weight: 700; padding: 3px 8px; border-radius: 5px; text-transform: uppercase; display: inline-flex; align-items: center; gap: 4px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); color: #38bdf8; width: fit-content; }
-        .type-badge.type-urgent { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4); color: #f87171; }
-        .type-badge.type-exam { background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.4); color: #38bdf8; }
-        .type-badge.type-holiday { background: rgba(234, 179, 8, 0.15); border-color: rgba(234, 179, 8, 0.4); color: #facc15; }
-        .type-badge.type-sports { background: rgba(34, 197, 94, 0.15); border-color: rgba(34, 197, 94, 0.4); color: #4ade80; }
-
-        .strip-meta { font-size: 11.5px; color: #94a3b8; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-        .strip-meta span { background: rgba(255,255,255,0.05); padding: 2px 8px; border-radius: 4px; }
-        
-        .btn-delete { background: rgba(239, 68, 68, 0.1); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); padding: 8px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 5px; font-weight: 600; }
-        .btn-delete:hover { background: #ef4444; color: #fff; border-color: #ef4444; }
-
-        .no-data { color: #64748b; font-size: 12px; text-align: center; padding: 24px; }
-
-        /* Added simple search bar wrapper for modal */
-        .search-bar-wrapper { position: relative; width: 100%; margin-bottom: 12px; }
-        .search-bar-wrapper i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 13px; }
-        .search-bar-wrapper .input-box { padding-left: 38px; }
+        .hidden { display: none !important; }
 
         @media (max-width: 600px) {
-            .section-card { padding: 16px 14px; }
-            .form-row { grid-template-columns: 1fr; gap: 12px; }
-            .notice-strip { flex-direction: column; align-items: flex-start; }
-            .btn-delete { width: 100%; justify-content: center; margin-top: 5px; }
+            body { padding: 14px 12px 36px; }
+            .page-header { align-items: flex-start; }
+            .btn-new { width: 100%; justify-content: center; }
+            .form-grid-2 { grid-template-columns: 1fr; }
+            .notice-footer { flex-direction: column; align-items: flex-start; }
+            .notice-actions { width: 100%; justify-content: flex-end; }
+            .modal-foot { flex-direction: column-reverse; }
+            .modal-foot button { width: 100%; justify-content: center; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Security Guard -->
-    <script>
-        document.addEventListener('contextmenu', event => event.preventDefault());
-        document.onkeydown = function(e) {
-            if(e.keyCode == 123) return false; 
-            if(e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) return false; 
-            if(e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) return false; 
-            if(e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) return false; 
-            if(e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) return false; 
-        }
-    </script>
-
-    <div class="container">
+    <div class="wrapper">
         
-        <!-- Top Bar -->
-        <div class="top-bar">
-            <div class="brand">
-                <i class="fa-solid fa-bullhorn"></i>
-                <span>Notice Manager</span>
-            </div>
-            <a href="teacher_dashboard.html" class="btn-dashboard animated-btn">
-                <i class="fa-solid fa-house"></i> Dashboard
-            </a>
-        </div>
-
-        <!-- Action Control Panel -->
-        <div class="section-card">
-            <div class="section-title">
-                <i class="fa-solid fa-gears"></i> Notice Actions
-            </div>
-
-            <div class="notice-list">
-                <div class="action-strip animated-btn" onclick="openModal('createNoticeModal')">
-                    <div class="action-left">
-                        <div class="action-icon"><i class="fa-solid fa-circle-plus"></i></div>
-                        <div class="action-text">
-                            <h3>Publish New Notice</h3>
-                            <p>Draft and broadcast school circulars</p>
-                        </div>
-                    </div>
-                    <i class="fa-solid fa-chevron-right action-arrow"></i>
-                </div>
-
-                <div class="action-strip animated-btn" onclick="openModal('manageNoticeModal')">
-                    <div class="action-left">
-                        <div class="action-icon"><i class="fa-solid fa-list-check"></i></div>
-                        <div class="action-text">
-                            <h3>Manage Active Notices</h3>
-                            <p>Search, track, and delete active updates</p>
-                        </div>
-                    </div>
-                    <i class="fa-solid fa-chevron-right action-arrow"></i>
+        <!-- Header -->
+        <header class="page-header">
+            <div class="header-left">
+                <a href="teacher_dashboard.html" class="breadcrumb-link">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+                </a>
+                <div class="page-heading">
+                    <h1>Notice Board</h1>
+                    <span class="count-summary" id="noticeCountText">Loading...</span>
                 </div>
             </div>
-        </div>
+            <button class="btn-new" onclick="openComposer()">
+                <i class="fa-solid fa-plus"></i> Post notice
+            </button>
+        </header>
+
+        <!-- Search & Category Filters -->
+        <section class="toolbar">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchNotice" class="search-input" placeholder="Search by title, class, or details..." oninput="renderNotices()">
+            </div>
+            <div class="filter-tabs" id="filterTabs">
+                <button class="filter-tab active" data-cat="ALL" onclick="setCategoryFilter('ALL', this)">All</button>
+                <button class="filter-tab" data-cat="URGENT" onclick="setCategoryFilter('URGENT', this)">Urgent</button>
+                <button class="filter-tab" data-cat="EXAM" onclick="setCategoryFilter('EXAM', this)">Exams</button>
+                <button class="filter-tab" data-cat="HOLIDAY" onclick="setCategoryFilter('HOLIDAY', this)">Holidays</button>
+                <button class="filter-tab" data-cat="SPORTS" onclick="setCategoryFilter('SPORTS', this)">Events & Sports</button>
+                <button class="filter-tab" data-cat="GENERAL" onclick="setCategoryFilter('GENERAL', this)">General</button>
+            </div>
+        </section>
+
+        <!-- Active Notices List -->
+        <main class="notices-feed" id="noticesList">
+            <div class="empty-box">
+                <i class="fa-solid fa-circle-notch fa-spin"></i>
+                <p>Loading notices...</p>
+            </div>
+        </main>
 
     </div>
 
-    <!-- ================= MODALS ================= -->
-
-    <!-- 1. Create Notice Modal -->
-    <div class="modal-overlay" id="createNoticeModal">
-        <div class="modal-card">
-            <div class="modal-header">
-                <h3><i class="fa-solid fa-bullhorn"></i> Draft New Notice</h3>
-                <button class="modal-close animated-btn" onclick="closeModal('createNoticeModal')"><i class="fa-solid fa-xmark"></i></button>
+    <!-- Post Notice Modal -->
+    <div class="modal-backdrop" id="createNoticeModal" onclick="handleBackdropClick(event)">
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+            <div class="modal-head">
+                <h2 id="modalHeading">Post a new notice</h2>
+                <button class="btn-icon-close" onclick="closeComposer()" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
-            <div class="modal-body">
-                <div>
-                    <label>Notice Heading / Title</label>
-                    <input type="text" id="noticeTitle" class="input-box" placeholder="e.g. Annual Sports Meet 2026">
+
+            <div class="modal-content">
+                <div class="field">
+                    <label for="noticeTitle">Title</label>
+                    <input type="text" id="noticeTitle" class="ctrl" placeholder="e.g. Winter vacation schedule or Unit test dates">
                 </div>
-                
-                <div class="form-row">
-                    <div>
-                        <label>Notice Category</label>
-                        <select id="noticeCategory" class="input-box">
-                            <option value="GENERAL" selected>General Update</option>
-                            <option value="URGENT">Urgent / Important</option>
+
+                <div class="form-grid-2">
+                    <div class="field">
+                        <label for="noticeCategory">Category</label>
+                        <select id="noticeCategory" class="ctrl">
+                            <option value="GENERAL" selected>General</option>
+                            <option value="URGENT">Urgent</option>
                             <option value="EXAM">Examination</option>
                             <option value="HOLIDAY">Holiday</option>
                             <option value="SPORTS">Sports / Event</option>
                         </select>
                     </div>
-                    <div>
-                        <label>Notice Date</label>
-                        <input type="date" id="noticeDate" class="input-box">
+                    <div class="field">
+                        <label for="noticeDate">Date</label>
+                        <input type="date" id="noticeDate" class="ctrl">
                     </div>
                 </div>
-                
-                <!-- Class, Section, and Stream -->
-                <div class="form-row">
-                    <div>
-                        <label>Target Class</label>
-                        <select id="noticeClass" class="input-box" onchange="toggleStreamLogic()">
-                            <option value="All" selected>All Classes</option>
+
+                <div class="form-grid-2">
+                    <div class="field">
+                        <label for="noticeClass">Class</label>
+                        <select id="noticeClass" class="ctrl" onchange="toggleStreamLogic()">
+                            <option value="All" selected>All classes</option>
                             <option value="Nursery">Nursery</option>
                             <option value="LKG">LKG</option>
                             <option value="UKG">UKG</option>
-                            <option value="1">Class 1st</option>
-                            <option value="2">Class 2nd</option>
-                            <option value="3">Class 3rd</option>
-                            <option value="4">Class 4th</option>
-                            <option value="5">Class 5th</option>
-                            <option value="6">Class 6th</option>
-                            <option value="7">Class 7th</option>
-                            <option value="8">Class 8th</option>
-                            <option value="9">Class 9th</option>
-                            <option value="10">Class 10th</option>
-                            <option value="11">Class 11th</option>
-                            <option value="12">Class 12th</option>
+                            <option value="1">Class 1</option>
+                            <option value="2">Class 2</option>
+                            <option value="3">Class 3</option>
+                            <option value="4">Class 4</option>
+                            <option value="5">Class 5</option>
+                            <option value="6">Class 6</option>
+                            <option value="7">Class 7</option>
+                            <option value="8">Class 8</option>
+                            <option value="9">Class 9</option>
+                            <option value="10">Class 10</option>
+                            <option value="11">Class 11</option>
+                            <option value="12">Class 12</option>
                         </select>
                     </div>
-                    <div>
-                        <label>Target Section</label>
-                        <select id="noticeSection" class="input-box">
-                            <option value="All" selected>All Sections</option>
+                    <div class="field">
+                        <label for="noticeSection">Section</label>
+                        <select id="noticeSection" class="ctrl">
+                            <option value="All" selected>All sections</option>
                             <option value="A">Section A</option>
                             <option value="B">Section B</option>
                             <option value="C">Section C</option>
@@ -336,12 +665,11 @@
                     </div>
                 </div>
 
-                <div class="form-row">
-                    <!-- Stream hides/shows dynamically -->
-                    <div id="streamGroup" style="display: none;">
-                        <label>Target Stream</label>
-                        <select id="noticeStream" class="input-box">
-                            <option value="All" selected>All Streams</option>
+                <div class="form-grid-2">
+                    <div class="field hidden" id="streamGroup">
+                        <label for="noticeStream">Stream</label>
+                        <select id="noticeStream" class="ctrl">
+                            <option value="All" selected>All streams</option>
                             <option value="PCM">Science (PCM)</option>
                             <option value="PCB">Science (PCB)</option>
                             <option value="Commerce">Commerce</option>
@@ -349,9 +677,9 @@
                             <option value="General">General</option>
                         </select>
                     </div>
-                    <div>
-                        <label>Priority</label>
-                        <select id="noticePriority" class="input-box">
+                    <div class="field">
+                        <label for="noticePriority">Priority</label>
+                        <select id="noticePriority" class="ctrl">
                             <option value="Normal" selected>Normal</option>
                             <option value="Important">Important</option>
                             <option value="Warning">Warning</option>
@@ -359,51 +687,116 @@
                     </div>
                 </div>
 
-                <div>
-                    <label>Notice Content</label>
-                    <textarea id="noticeDesc" class="input-box" placeholder="Write full circular details..."></textarea>
+                <div class="field">
+                    <label for="noticeDesc">Message</label>
+                    <textarea id="noticeDesc" class="ctrl" placeholder="Write the full circular or instructions for students and parents..."></textarea>
                 </div>
 
-                <div>
-                    <label>Attachment <span style="text-transform:none; font-weight:400;">(PDF/Image - Max 700KB)</span></label>
-                    <div class="file-box">
-                        <input type="file" id="noticeFileInput" accept="application/pdf,image/*" onchange="handleNoticeFile(event)">
-                        <div class="file-msg" id="noticeFileStatus"><i class="fa-solid fa-paperclip"></i> Tap to attach file</div>
+                <div class="field">
+                    <label>Attachment <span>(Optional · PDF/JPG/PNG up to 700 KB)</span></label>
+                    <div class="upload-zone">
+                        <input type="file" id="noticeFileInput" accept="application/pdf,image/png,image/jpeg,image/webp" onchange="handleNoticeFile(event)">
+                        <div class="upload-label" id="noticeFileStatus">
+                            <i class="fa-solid fa-paperclip"></i> Choose a file to attach
+                        </div>
                     </div>
-                    <input type="url" id="noticeLinkInput" class="input-box" placeholder="Or paste Google Drive link here..." style="margin-top: 10px;">
+                    <input type="url" id="noticeLinkInput" class="ctrl" placeholder="Or paste a Google Drive link" oninput="clearAttachedFile()">
                 </div>
             </div>
-            <button class="btn-primary animated-btn" id="btnPublishNotice" onclick="publishNotice()">
-                <i class="fa-solid fa-paper-plane"></i> Broadcast Notice
-            </button>
-        </div>
-    </div>
 
-    <!-- 2. Manage Notices Modal -->
-    <div class="modal-overlay" id="manageNoticeModal">
-        <div class="modal-card">
-            <div class="modal-header">
-                <h3><i class="fa-solid fa-list-check"></i> Database Manager</h3>
-                <button class="modal-close animated-btn" onclick="closeModal('manageNoticeModal')"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            
-            <!-- Added Search Box Here -->
-            <div class="search-bar-wrapper">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="searchNotice" class="input-box" placeholder="Search notices by title or class..." onkeyup="filterNotices()">
-            </div>
-
-            <div class="modal-body" id="manageNoticesList">
-                <div class="no-data"><i class="fa-solid fa-spinner fa-spin"></i> Fetching records...</div>
+            <div class="modal-foot">
+                <button class="btn-cancel" onclick="closeComposer()">Cancel</button>
+                <button class="btn-publish" id="btnPublishNotice" onclick="publishNotice()">
+                    <i class="fa-solid fa-paper-plane"></i> Publish notice
+                </button>
             </div>
         </div>
     </div>
 
-    <!-- Firebase Scripts -->
+    <!-- Firebase SDKs (Auth included for strict Firestore Rules) -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
     <script>
+        // ================= ANTI-INSPECT & SHORTCUT PROTECTION =================
+        (function enableAntiInspect() {
+            document.addEventListener('contextmenu', e => e.preventDefault());
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closeComposer();
+                const key = (e.key || '').toUpperCase();
+                if (
+                    e.keyCode === 123 || key === 'F12' ||
+                    ((e.ctrlKey || e.metaKey) && e.shiftKey && ['I', 'J', 'C', 'K'].includes(key)) ||
+                    ((e.ctrlKey || e.metaKey) && ['U', 'S', 'P'].includes(key)) ||
+                    (e.metaKey && e.altKey && ['I', 'J', 'C', 'U'].includes(key))
+                ) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }
+            }, true);
+        })();
+
+        // Back-button cache bypass blocker
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) window.location.reload();
+        });
+
+        // ================= SANITIZERS & HELPERS =================
+        function escapeHTML(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function isSafeFileUrl(url) {
+            if (!url) return false;
+            const trimmed = url.trim();
+            return /^https?:\/\//i.test(trimmed) ||
+                   /^data:(application\/pdf|image\/(png|jpeg|jpg|webp));base64,/i.test(trimmed);
+        }
+
+        function getLocalToday() {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        function formatDisplayDate(dateStr) {
+            if (!dateStr) return 'Recent';
+            try {
+                const d = new Date(dateStr + 'T00:00:00');
+                if (isNaN(d.getTime())) return dateStr;
+                return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+            } catch (e) {
+                return dateStr;
+            }
+        }
+
+        function showToast(msg, isError = false) {
+            const old = document.getElementById('app-toast');
+            if (old) old.remove();
+            const el = document.createElement('div');
+            el.id = 'app-toast';
+            el.textContent = msg;
+            const bg = isError ? '#dc2626' : '#1f2937';
+            const border = isError ? '#ef4444' : '#374151';
+            el.style.cssText = `position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:${bg}; color:#f9fafb; border:1px solid ${border}; padding:10px 18px; border-radius:8px; font-size:13px; font-weight:500; z-index:9999; box-shadow:0 10px 25px rgba(0,0,0,0.45); max-width:92%; text-align:center;`;
+            document.body.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => el.remove(), 250);
+            }, 2600);
+        }
+
+        // ================= FIREBASE INIT & STRICT AUTH GUARD =================
         const firebaseConfig = {
             apiKey: "AIzaSyA1mrLB5XX6KgDTHyEDEoOhujQWcXHsbn4",
             authDomain: "ss-kanhaiyalal-agrawal.firebaseapp.com",
@@ -412,87 +805,153 @@
             messagingSenderId: "776171239833",
             appId: "1:776171239833:web:39eea44420db97384b3b08"
         };
-        
+
         if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
         const db = firebase.firestore();
 
+        let isAuthorized = false;
+        let verifiedTeacherName = 'Faculty Member';
+
         let uploadedNoticeDataUrl = '';
-        let allNotices = []; // Array to store all notices for searching
+        let allNotices = [];
+        let filteredNotices = [];
+        let activeCategory = 'ALL';
+        let unsubscribeNotices = null;
 
-        window.onload = function() {
-            const today = new Date().toISOString().split('T')[0];
-            const dateInput = document.getElementById('noticeDate');
-            if (dateInput) dateInput.value = today;
-            toggleStreamLogic(); 
-            listenNotices();
-        };
+        document.getElementById('noticeDate').value = getLocalToday();
+        toggleStreamLogic();
 
-        function openModal(id) { document.getElementById(id).classList.add('active'); }
-        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        auth.onAuthStateChanged(async (user) => {
+            if (!user) {
+                localStorage.clear();
+                sessionStorage.clear();
+                window.location.replace('index.html');
+                return;
+            }
+            try {
+                const doc = await db.collection('users').doc(user.uid).get();
+                if (!doc.exists) {
+                    await auth.signOut();
+                    localStorage.clear();
+                    window.location.replace('index.html');
+                    return;
+                }
+                const data = doc.data();
+                const role = String(data.role || '').toLowerCase();
+
+                if (role === 'admin' || role === 'teacher') {
+                    isAuthorized = true;
+                    verifiedTeacherName = data.username || data.name || 'Faculty Member';
+                    document.documentElement.style.display = 'block';
+                    listenNotices();
+                } else {
+                    window.location.replace('database.html');
+                }
+            } catch (err) {
+                window.location.replace('index.html');
+            }
+        });
+
+        // ================= MODAL & FORM CONTROLS =================
+        function openComposer() {
+            document.getElementById('noticeDate').value = getLocalToday();
+            document.getElementById('createNoticeModal').classList.add('open');
+            setTimeout(() => document.getElementById('noticeTitle').focus(), 100);
+        }
+
+        function closeComposer() {
+            document.getElementById('createNoticeModal').classList.remove('open');
+        }
+
+        function handleBackdropClick(e) {
+            if (e.target && e.target.id === 'createNoticeModal') {
+                closeComposer();
+            }
+        }
 
         function toggleStreamLogic() {
             const cls = document.getElementById('noticeClass').value;
             const streamGroup = document.getElementById('streamGroup');
             if (cls === '11' || cls === '12') {
-                streamGroup.style.display = 'block';
+                streamGroup.classList.remove('hidden');
             } else {
-                streamGroup.style.display = 'none';
-                document.getElementById('noticeStream').value = 'All'; 
+                streamGroup.classList.add('hidden');
+                document.getElementById('noticeStream').value = 'All';
             }
         }
 
-        // === ENGINE FIX 1: PDF CRASH LIMIT (Max 700KB for Base64 in Firestore) ===
+        function clearAttachedFile() {
+            uploadedNoticeDataUrl = '';
+            const input = document.getElementById('noticeFileInput');
+            if (input) input.value = '';
+            document.getElementById('noticeFileStatus').innerHTML = '<i class="fa-solid fa-paperclip"></i> Choose a file to attach';
+        }
+
         function handleNoticeFile(event) {
             const file = event.target.files[0];
             const statusBox = document.getElementById('noticeFileStatus');
-            
+            const allowedTypes = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
+
             if (!file) {
-                uploadedNoticeDataUrl = '';
-                statusBox.innerHTML = '<i class="fa-solid fa-paperclip"></i> Tap to attach file';
+                clearAttachedFile();
                 return;
             }
 
-            // Database strict limit check
+            if (!allowedTypes.includes(file.type)) {
+                showToast("Only PDF, PNG, JPG, or WEBP files are allowed.", true);
+                clearAttachedFile();
+                return;
+            }
+
             if (file.size > 700 * 1024) {
-                alert("⚠️ File exceeds 700KB. Firestore database cannot save PDFs larger than this directly. Please compress it or use a Google Drive link below.");
-                event.target.value = '';
-                uploadedNoticeDataUrl = '';
-                statusBox.innerHTML = '<i class="fa-solid fa-paperclip"></i> Tap to attach file';
+                showToast("File is over 700 KB. Compress it or paste a Google Drive link.", true);
+                clearAttachedFile();
                 return;
             }
 
             const reader = new FileReader();
             reader.onload = function(e) {
                 uploadedNoticeDataUrl = e.target.result;
-                statusBox.innerHTML = `<i class="fa-solid fa-check" style="color:#4ade80;"></i> ${file.name}`;
+                document.getElementById('noticeLinkInput').value = '';
+                const sizeKB = Math.round(file.size / 1024);
+                statusBox.innerHTML = `<i class="fa-solid fa-check" style="color:#4ade80;"></i> ${escapeHTML(file.name)} (${sizeKB} KB)`;
             };
             reader.readAsDataURL(file);
         }
 
-        // === PUBLISH NOTICE ===
+        // ================= PUBLISH NOTICE =================
         async function publishNotice() {
+            if (!isAuthorized) return;
+
             const title = document.getElementById('noticeTitle').value.trim();
             const category = document.getElementById('noticeCategory').value;
-            const dateVal = document.getElementById('noticeDate').value;
-            
+            const dateVal = document.getElementById('noticeDate').value || getLocalToday();
             const targetClass = document.getElementById('noticeClass').value;
             const targetSection = document.getElementById('noticeSection').value;
-            const targetStream = (targetClass === '11' || targetClass === '12') ? document.getElementById('noticeStream').value : "General";
-            
+            const targetStream = (targetClass === '11' || targetClass === '12')
+                ? document.getElementById('noticeStream').value
+                : 'General';
             const description = document.getElementById('noticeDesc').value.trim();
             const priority = document.getElementById('noticePriority').value;
             const linkInput = document.getElementById('noticeLinkInput').value.trim();
 
-            if (!title || !description) return alert("Title and Content are mandatory!");
+            if (!title || !description) {
+                showToast("Please enter both a title and message.", true);
+                return;
+            }
 
             const finalFileUrl = uploadedNoticeDataUrl || linkInput;
+            if (finalFileUrl && !isSafeFileUrl(finalFileUrl)) {
+                showToast("Invalid link. Use https:// or attach a PDF/image.", true);
+                return;
+            }
+
             const btn = document.getElementById('btnPublishNotice');
             btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Broadcasting...`;
+            btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Publishing...`;
 
             try {
-                const author = localStorage.getItem('loggedInTeacher') || localStorage.getItem('loggedInUser') || 'Faculty Member';
-                
                 await db.collection('notices').add({
                     title: title,
                     type: category,
@@ -503,90 +962,190 @@
                     priority: priority,
                     description: description,
                     fileUrl: finalFileUrl || '',
-                    author: author,
+                    author: verifiedTeacherName,
                     timestamp: firebase.firestore.FieldValue.serverTimestamp()
                 });
 
                 document.getElementById('noticeTitle').value = '';
                 document.getElementById('noticeDesc').value = '';
                 document.getElementById('noticeLinkInput').value = '';
-                document.getElementById('noticeFileInput').value = '';
-                document.getElementById('noticeFileStatus').innerHTML = '<i class="fa-solid fa-paperclip"></i> Tap to attach file';
-                uploadedNoticeDataUrl = '';
+                document.getElementById('noticeCategory').value = 'GENERAL';
+                document.getElementById('noticeClass').value = 'All';
+                document.getElementById('noticeSection').value = 'All';
+                document.getElementById('noticePriority').value = 'Normal';
+                toggleStreamLogic();
+                clearAttachedFile();
 
-                alert("✅ Notice Broadcasted Successfully!");
-                closeModal('createNoticeModal');
+                closeComposer();
+                showToast("Notice published.");
             } catch (error) {
-                alert("Failed to broadcast. Please try again.");
+                showToast("Could not publish notice. Check permissions or network.", true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Publish notice`;
             }
-
-            btn.disabled = false;
-            btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Broadcast Notice`;
         }
 
-        // === ENGINE FIX 2: FETCH & SYNC CRASH PROOF ===
+        // ================= LIVE FETCH, FILTER & RENDER =================
         function listenNotices() {
-            db.collection('notices').onSnapshot(snapshot => {
+            if (unsubscribeNotices) unsubscribeNotices();
+            unsubscribeNotices = db.collection('notices').onSnapshot(snapshot => {
                 allNotices = [];
-                snapshot.forEach(doc => allNotices.push({id: doc.id, ...doc.data()}));
-                
-                // Safe sorting to prevent 'null.seconds' crash on freshly added items
-                allNotices.sort((a,b) => {
-                    let timeA = a.timestamp ? (a.timestamp.seconds || 0) : Infinity; // Infinity puts new at top
-                    let timeB = b.timestamp ? (b.timestamp.seconds || 0) : Infinity;
+                snapshot.forEach(doc => allNotices.push({ id: doc.id, ...doc.data() }));
+
+                allNotices.sort((a, b) => {
+                    const timeA = a.timestamp ? (a.timestamp.seconds || 0) : Infinity;
+                    const timeB = b.timestamp ? (b.timestamp.seconds || 0) : Infinity;
                     return timeB - timeA;
                 });
 
+                updateSummaryCount();
                 renderNotices();
-            });
-        }
-
-        // === ENGINE FIX 3: SEARCH FUNCTIONALITY ===
-        function filterNotices() {
-            renderNotices();
-        }
-
-        function renderNotices() {
-            const manageList = document.getElementById('manageNoticesList');
-            const searchQ = (document.getElementById('searchNotice')?.value || '').toLowerCase().trim();
-
-            const filtered = allNotices.filter(n => {
-                let text = `${n.title} ${n.type} ${n.targetClass} ${n.targetSection} ${n.targetStream}`.toLowerCase();
-                return text.includes(searchQ);
-            });
-
-            if (filtered.length === 0) {
-                manageList.innerHTML = `<div class="no-data">No records found.</div>`;
-                return;
-            }
-
-            manageList.innerHTML = '';
-            filtered.forEach(data => {
-                const badgeClass = data.type ? `type-${data.type.toLowerCase()}` : 'type-general';
-                const streamDisp = data.targetClass === '11' || data.targetClass === '12' ? `(${data.targetStream || 'All'})` : '';
-                
-                manageList.innerHTML += `
-                    <div class="notice-strip fade-in">
-                        <div class="strip-left">
-                            <span class="type-badge ${badgeClass}">${data.type || 'GENERAL'}</span>
-                            <div class="strip-title">${data.title || 'Untitled Notice'}</div>
-                            <div class="strip-meta">
-                                <span><i class="fa-regular fa-calendar"></i> ${data.date || 'Recent'}</span>
-                                <span>Class: ${data.targetClass || 'All'} ${streamDisp} - Sec ${data.targetSection || 'All'}</span>
-                            </div>
-                        </div>
-                        <button class="btn-delete animated-btn" onclick="deleteNotice('${data.id}')">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
+            }, () => {
+                document.getElementById('noticesList').innerHTML = `
+                    <div class="empty-box">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <p>Could not load notices. Check permissions or connection.</p>
                     </div>
                 `;
             });
         }
 
-        async function deleteNotice(id) {
-            if (!confirm("Delete this notice permanently from the database?")) return;
-            try { await db.collection('notices').doc(id).delete(); } 
-            catch (e) { alert("Error deleting record."); }
+        function updateSummaryCount() {
+            const total = allNotices.length;
+            const urgentCount = allNotices.filter(n => String(n.type || '').toUpperCase() === 'URGENT').length;
+            const label = total === 1 ? '1 active notice' : `${total} active notices`;
+            const extra = urgentCount > 0 ? ` · ${urgentCount} urgent` : '';
+            document.getElementById('noticeCountText').textContent = label + extra;
+        }
+
+        function setCategoryFilter(cat, btnEl) {
+            activeCategory = cat;
+            document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            renderNotices();
+        }
+
+        function renderNotices() {
+            const listEl = document.getElementById('noticesList');
+            const searchQ = (document.getElementById('searchNotice')?.value || '').toLowerCase().trim();
+
+            filteredNotices = allNotices.filter(n => {
+                const cat = String(n.type || 'GENERAL').toUpperCase();
+                if (activeCategory !== 'ALL' && cat !== activeCategory) return false;
+
+                const hay = [n.title, n.description, n.type, n.targetClass, n.targetSection, n.targetStream, n.author]
+                    .map(v => String(v || '').toLowerCase())
+                    .join(' ');
+                return hay.includes(searchQ);
+            });
+
+            if (filteredNotices.length === 0) {
+                listEl.innerHTML = `
+                    <div class="empty-box">
+                        <i class="fa-regular fa-clipboard"></i>
+                        <p>${allNotices.length === 0 ? 'No notices posted yet. Click "Post notice" to add one.' : 'No notices match your filter.'}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = '';
+            filteredNotices.forEach((n, idx) => {
+                const rawType = String(n.type || 'GENERAL').toUpperCase();
+                const tagClass = ['URGENT', 'EXAM', 'HOLIDAY', 'SPORTS'].includes(rawType)
+                    ? `tag-${rawType.toLowerCase()}` : '';
+
+                const priority = String(n.priority || 'Normal');
+                let borderClass = '';
+                if (rawType === 'URGENT' || priority === 'Warning') borderClass = 'priority-urgent';
+                else if (priority === 'Important') borderClass = 'priority-important';
+
+                const safeTitle = escapeHTML(n.title || 'Untitled notice');
+                const safeDesc = escapeHTML(n.description || '');
+                const safeDate = escapeHTML(formatDisplayDate(n.date));
+                const safeAuthor = escapeHTML(n.author || 'Faculty');
+
+                const clsText = (!n.targetClass || n.targetClass === 'All')
+                    ? 'All classes'
+                    : `Class ${escapeHTML(n.targetClass)}`;
+                const streamText = (n.targetClass === '11' || n.targetClass === '12') && n.targetStream && n.targetStream !== 'All' && n.targetStream !== 'General'
+                    ? ` (${escapeHTML(n.targetStream)})` : '';
+                const secText = (!n.targetSection || n.targetSection === 'All')
+                    ? ''
+                    : ` · Sec ${escapeHTML(n.targetSection)}`;
+                const hasAttachment = isSafeFileUrl(n.fileUrl);
+
+                const item = document.createElement('article');
+                item.className = `notice-item ${borderClass}`;
+                item.onclick = function() { this.classList.toggle('expanded'); };
+
+                item.innerHTML = `
+                    <div class="notice-top">
+                        <div class="notice-badges">
+                            <span class="tag ${tagClass}">${escapeHTML(rawType.charAt(0) + rawType.slice(1).toLowerCase())}</span>
+                            ${priority !== 'Normal' ? `<span class="tag-priority">• ${escapeHTML(priority)}</span>` : ''}
+                        </div>
+                        <span class="notice-date">${safeDate}</span>
+                    </div>
+                    <h3 class="notice-title">${safeTitle}</h3>
+                    <p class="notice-excerpt">${safeDesc}</p>
+                    <div class="notice-footer">
+                        <div class="notice-meta">
+                            <span><i class="fa-regular fa-user"></i> ${safeAuthor}</span>
+                            <span><i class="fa-solid fa-users"></i> ${clsText}${streamText}${secText}</span>
+                        </div>
+                        <div class="notice-actions">
+                            ${hasAttachment ? `<button class="btn-subtle" onclick="viewNoticeAttachment(event, ${idx})"><i class="fa-solid fa-paperclip"></i> Attachment</button>` : ''}
+                            <button class="btn-subtle btn-del" onclick="deleteNoticeByIndex(event, ${idx})"><i class="fa-regular fa-trash-can"></i> Delete</button>
+                        </div>
+                    </div>
+                `;
+                listEl.appendChild(item);
+            });
+        }
+
+        // ================= SAFE ATTACHMENT VIEWER & DELETE =================
+        function viewNoticeAttachment(event, idx) {
+            event.stopPropagation();
+            const n = filteredNotices[idx];
+            if (!n || !isSafeFileUrl(n.fileUrl)) return;
+
+            const link = n.fileUrl.trim();
+            if (/^https?:\/\//i.test(link)) {
+                window.open(link, '_blank', 'noopener,noreferrer');
+                return;
+            }
+
+            try {
+                const parts = link.split(',');
+                const mimeMatch = parts[0].match(/:(.*?);/);
+                const mime = mimeMatch ? mimeMatch[1] : 'application/pdf';
+                const binary = atob(parts[1]);
+                const bytes = new Uint8Array(binary.length);
+                for (let i = 0; i < binary.length; i++) {
+                    bytes[i] = binary.charCodeAt(i);
+                }
+                const blobUrl = URL.createObjectURL(new Blob([bytes], { type: mime }));
+                window.open(blobUrl, '_blank', 'noopener,noreferrer');
+            } catch (e) {
+                showToast("Could not open attachment.", true);
+            }
+        }
+
+        async function deleteNoticeByIndex(event, idx) {
+            event.stopPropagation();
+            if (!isAuthorized) return;
+            const n = filteredNotices[idx];
+            if (!n) return;
+
+            if (!confirm(`Delete "${n.title || 'this notice'}" permanently?`)) return;
+            try {
+                await db.collection('notices').doc(n.id).delete();
+                showToast("Notice deleted.");
+            } catch (e) {
+                showToast("Failed to delete notice.", true);
+            }
         }
     </script>
 </body>
