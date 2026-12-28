@@ -515,4 +515,291 @@
 
   <!-- Firebase SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-  <script src="
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <script>
+    // ================= THEME TOGGLE =================
+    function syncThemeIcon() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const icon = document.getElementById('themeIcon');
+      if (icon) icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('sskl_theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('sskl_theme', 'dark');
+      }
+      syncThemeIcon();
+    }
+    syncThemeIcon();
+
+    // ================= ANTI-INSPECT =================
+    (function enableAntiInspect() {
+      document.addEventListener('contextmenu', e => e.preventDefault());
+      document.addEventListener('keydown', function (e) {
+        const key = (e.key || '').toUpperCase();
+        if (
+          e.keyCode === 123 || key === 'F12' ||
+          ((e.ctrlKey || e.metaKey) && e.shiftKey && ['I', 'J', 'C', 'K'].includes(key)) ||
+          ((e.ctrlKey || e.metaKey) && ['U', 'S', 'P'].includes(key)) ||
+          (e.metaKey && e.altKey && ['I', 'J', 'C', 'U'].includes(key))
+        ) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      }, true);
+    })();
+
+    // ================= FIREBASE INIT =================
+    const firebaseConfig = {
+      apiKey: "AIzaSyA1mrLB5XX6KgDTHyEDEoOhujQWcXHsbn4",
+      authDomain: "ss-kanhaiyalal-agrawal.firebaseapp.com",
+      projectId: "ss-kanhaiyalal-agrawal",
+      storageBucket: "ss-kanhaiyalal-agrawal.firebasestorage.app",
+      messagingSenderId: "776171239833",
+      appId: "1:776171239833:web:39eea44420db97384b3b08",
+      measurementId: "G-TQKTRTKBEJ"
+    };
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    const PHONE_DOMAIN = "@ssklportal.in";
+    let isAuthActionRunning = false;
+
+    function cleanPhone(raw) {
+      let digits = String(raw || '').replace(/\D/g, '');
+      if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+      if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+      return digits;
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function isPhoneAccountEmail(email) {
+      return String(email || '').toLowerCase().endsWith(PHONE_DOMAIN);
+    }
+
+    // Auto-Redirect on Active Session
+    auth.onAuthStateChanged(async (user) => {
+      if (isAuthActionRunning || !user) return;
+      try {
+        const doc = await db.collection("users").doc(user.uid).get();
+        if (!doc.exists) return;
+        const data = doc.data() || {};
+        const role = String(data.role || "student").toLowerCase();
+
+        if (role === "teacher" || role === "admin") {
+          localStorage.setItem('loggedInUser', data.username || 'Admin');
+          localStorage.setItem('loggedInTeacher', data.username || 'Admin');
+          localStorage.setItem('user_email', data.email || user.email || '');
+          localStorage.setItem('user_role', 'teacher');
+          window.location.replace('teacher_dashboard.html');
+        } else if (user.emailVerified || isPhoneAccountEmail(user.email)) {
+          localStorage.setItem('loggedInUser', data.username || 'Student');
+          localStorage.setItem('user_email', data.email || '');
+          localStorage.setItem('user_phone', data.phone || '');
+          localStorage.setItem('user_role', 'student');
+          window.location.replace('database.html');
+        }
+      } catch (e) {}
+    });
+
+    function showToast(message, isError = true) {
+      const existing = document.getElementById('custom-toast-msg');
+      if (existing) existing.remove();
+      const toast = document.createElement("div");
+      toast.id = 'custom-toast-msg';
+      toast.textContent = message;
+      const bgColor = isError ? "#b91c1c" : "#274c77";
+      toast.style.cssText = `position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:${bgColor}; color:#fbf9f4; padding:11px 20px; border-radius:9px; z-index:99999; font-weight:500; box-shadow:0 8px 24px rgba(0,0,0,0.3); font-size:13.5px; text-align:center; max-width:92%;`;
+      document.body.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 3400);
+    }
+
+    function goToAuth() {
+      document.getElementById('entry-block').style.display = 'none';
+      document.getElementById('auth-block').style.display = 'block';
+      switchSection('login-section');
+    }
+
+    function backToEntry() {
+      document.getElementById('auth-block').style.display = 'none';
+      document.getElementById('entry-block').style.display = 'block';
+    }
+
+    function switchSection(sectionId) {
+      document.getElementById('login-section').style.display = 'none';
+      document.getElementById('signup-section').style.display = 'none';
+      document.getElementById('forgot-section').style.display = 'none';
+      document.getElementById(sectionId).style.display = 'block';
+    }
+
+    function togglePassword(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+      }
+    }
+
+    // SIGNUP: Phone Number Required + Optional Gmail
+    async function handleSignup() {
+      const username = document.getElementById('reg-username').value.trim();
+      const phone = cleanPhone(document.getElementById('reg-phone').value);
+      const optionalEmail = document.getElementById('reg-email').value.trim().toLowerCase();
+      const pwd = document.getElementById('reg-pwd').value;
+      const btn = document.getElementById('btn-signup');
+
+      if (!username || !phone || !pwd) return showToast("Naam, Mobile Number aur Password zaroori hai!", true);
+      if (username.length > 60) return showToast("Name 60 characters se chhota hona chahiye!", true);
+      if (!/^[6-9]\d{9}$/.test(phone)) return showToast("Sahi 10-digit Mobile Number daalein!", true);
+      if (optionalEmail && !isValidEmail(optionalEmail)) return showToast("Valid Email daalein ya khali chhod dein!", true);
+      if (pwd.length < 8) return showToast("Password kam se kam 8 characters ka hona chahiye!", true);
+
+      const authEmail = phone + PHONE_DOMAIN;
+      btn.disabled = true;
+      isAuthActionRunning = true;
+
+      try {
+        const cred = await auth.createUserWithEmailAndPassword(authEmail, pwd);
+        await db.collection("users").doc(cred.user.uid).set({
+          username: username,
+          phone: phone,
+          email: optionalEmail || "",
+          role: "student",
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        localStorage.setItem('loggedInUser', username);
+        localStorage.setItem('user_phone', phone);
+        localStorage.setItem('user_email', optionalEmail || "");
+        localStorage.setItem('user_role', 'student');
+
+        showToast("Account ban gaya! Dashboard khul raha hai...", false);
+        setTimeout(() => {
+          window.location.replace("database.html");
+        }, 700);
+      } catch (error) {
+        const msg = error.code === 'auth/email-already-in-use'
+          ? 'Yeh Mobile Number pehle se registered hai. Login karein.'
+          : (error.message || 'Signup failed. Please try again.');
+        showToast(msg, true);
+      } finally {
+        isAuthActionRunning = false;
+        btn.disabled = false;
+      }
+    }
+
+    // LOGIN: Works with BOTH 10-digit Phone Number AND Email
+    async function handleLogin() {
+      const rawInput = document.getElementById('login-identifier').value.trim();
+      const pwd = document.getElementById('login-pwd').value;
+      const btn = document.getElementById('btn-login');
+
+      if (!rawInput || !pwd) return showToast("Phone/Email aur Password dono daalein!", true);
+
+      let loginEmail = '';
+      if (rawInput.includes('@')) {
+        loginEmail = rawInput.toLowerCase();
+      } else {
+        const digits = cleanPhone(rawInput);
+        if (!/^[6-9]\d{9}$/.test(digits)) {
+          return showToast("Sahi 10-digit Mobile Number ya Email daalein!", true);
+        }
+        loginEmail = digits + PHONE_DOMAIN;
+      }
+
+      btn.disabled = true;
+      isAuthActionRunning = true;
+
+      try {
+        const cred = await auth.signInWithEmailAndPassword(loginEmail, pwd);
+        const user = cred.user;
+        await user.reload();
+
+        const doc = await db.collection("users").doc(user.uid).get();
+        if (!doc.exists) {
+          await auth.signOut();
+          showToast("User profile database mein nahi mila!", true);
+          return;
+        }
+
+        const userData = doc.data() || {};
+        const role = String(userData.role || "student").toLowerCase();
+
+        // Only require email verification for traditional non-phone email accounts
+        if (role !== "teacher" && role !== "admin" && !isPhoneAccountEmail(loginEmail) && !user.emailVerified) {
+          await user.sendEmailVerification().catch(() => {});
+          await auth.signOut();
+          showToast("Email verified nahi hai! Naya verification link inbox/spam mein bhej diya gaya hai.", true);
+          return;
+        }
+
+        localStorage.setItem('loggedInUser', userData.username || 'User');
+        localStorage.setItem('user_email', userData.email || (isPhoneAccountEmail(loginEmail) ? '' : loginEmail));
+        localStorage.setItem('user_phone', userData.phone || '');
+        localStorage.setItem('user_role', (role === 'teacher' || role === 'admin') ? 'teacher' : 'student');
+        if (role === 'teacher' || role === 'admin') {
+          localStorage.setItem('loggedInTeacher', userData.username || 'Admin');
+        }
+
+        showToast("Login Successful!", false);
+        setTimeout(() => {
+          if (role === "teacher" || role === "admin") {
+            window.location.replace("teacher_dashboard.html");
+          } else {
+            window.location.replace("database.html");
+          }
+        }, 700);
+
+      } catch (error) {
+        showToast("Galat Phone/Email ya Password!", true);
+      } finally {
+        isAuthActionRunning = false;
+        btn.disabled = false;
+      }
+    }
+
+    // FORGOT PASSWORD (Email Accounts)
+    async function handleForgotPassword() {
+      const email = document.getElementById('reset-email').value.trim().toLowerCase();
+      const btn = document.getElementById('btn-reset');
+
+      if (!email || !isValidEmail(email)) return showToast("Sahi registered email daalein!", true);
+
+      btn.disabled = true;
+      try {
+        await auth.sendPasswordResetEmail(email);
+        showToast("Password reset link aapke email (Inbox/Spam) par bhej diya gaya hai!", false);
+        setTimeout(() => switchSection('login-section'), 1800);
+      } catch (error) {
+        showToast("Reset link nahi bheja ja saka. Email check karein.", true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+
+</body>
+</html>
