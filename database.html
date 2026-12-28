@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
-    /* === WARM PAPER LIGHT THEME (DEFAULT — EYE-FRIENDLY, ZERO AI GLOW) === */
+    /* === WARM PAPER LIGHT THEME === */
     :root {
       --bg: #f3efe6;
       --dot: rgba(110, 98, 82, 0.22);
@@ -50,7 +50,6 @@
       --danger: #b91c1c;
       --danger-soft: #fee2e2;
 
-      /* Subtle Muted Module Icon Tints */
       --ic-notice-bg: #e7eff8;    --ic-notice-fg: #274c77;
       --ic-att-bg: #eee9f8;       --ic-att-fg: #5b3f8c;
       --ic-assign-bg: #e4f2ef;    --ic-assign-fg: #1d6b5e;
@@ -59,7 +58,7 @@
       --ic-exam-bg: #f6e9ec;      --ic-exam-fg: #96364c;
     }
 
-    /* === MATTE DARK THEME (TOGGLED VIA MOON/SUN BUTTON) === */
+    /* === MATTE DARK THEME === */
     [data-theme="dark"] {
       --bg: #121210;
       --dot: rgba(255, 255, 255, 0.075);
@@ -106,7 +105,6 @@
       transition: background-color 0.18s ease, color 0.18s ease;
     }
 
-    /* === TOP-RIGHT CORNER THEME TOGGLE === */
     .theme-toggle {
       position: fixed;
       top: 12px;
@@ -138,7 +136,6 @@
       margin: 0 auto;
     }
 
-    /* === HEADER === */
     .header {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -262,7 +259,6 @@
       border-color: var(--danger);
     }
 
-    /* === LATEST NOTICE BAR === */
     .notice-bar {
       display: flex;
       align-items: center;
@@ -320,7 +316,6 @@
       flex-shrink: 0;
     }
 
-    /* === SECTION HEADING === */
     .section-head {
       display: flex;
       justify-content: space-between;
@@ -340,7 +335,6 @@
       font-weight: 500;
     }
 
-    /* === MODULES GRID === */
     .dashboard-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -744,4 +738,151 @@
       measurementId: "G-TQKTRTKBEJ"
     };
 
-    if (!firebase.apps.
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    let studentProfile = {};
+    let unsubscribeNotice = null;
+
+    auth.onAuthStateChanged(async (user) => {
+      if (!user) {
+        clearSessionKeepingTheme();
+        window.location.replace('index.html');
+        return;
+      }
+
+      try {
+        const userDoc = await db.collection('users').doc(user.uid).get();
+        if (!userDoc.exists) {
+          await auth.signOut();
+          clearSessionKeepingTheme();
+          window.location.replace('index.html');
+          return;
+        }
+
+        const userData = userDoc.data() || {};
+        const role = String(userData.role || 'student').toLowerCase();
+
+        // Unverified students cannot enter dashboard
+        if (role !== 'admin' && role !== 'teacher' && !user.emailVerified) {
+          await auth.signOut();
+          clearSessionKeepingTheme();
+          window.location.replace('index.html');
+          return;
+        }
+
+        // Load and merge student profile from both `users/{uid}` and `students`
+        studentProfile = { ...userData, uid: user.uid, email: user.email || userData.email || '' };
+
+        const [stuByUid, stuByEmail] = await Promise.all([
+          db.collection('students').doc(user.uid).get().catch(() => null),
+          user.email ? db.collection('students').where('email', '==', user.email.toLowerCase()).limit(1).get().catch(() => null) : Promise.resolve(null)
+        ]);
+
+        if (stuByUid && stuByUid.exists) {
+          studentProfile = mergeNonEmpty(studentProfile, stuByUid.data());
+        } else if (stuByEmail && !stuByEmail.empty) {
+          studentProfile = mergeNonEmpty(studentProfile, stuByEmail.docs[0].data());
+        }
+
+        const displayName = studentProfile.username || studentProfile.fullName || studentProfile.name || 'Student';
+        const normClass = normalizeClassValue(studentProfile.studentClass || studentProfile.class || studentProfile.className || '');
+        const normSec = String(studentProfile.section || studentProfile.sec || '').toUpperCase().trim();
+        const normStream = String(studentProfile.stream || 'General').trim();
+        const roll = studentProfile.rollNo || studentProfile.roll || '';
+
+        // Sync verified profile to localStorage for sub-pages
+        localStorage.setItem('loggedInUser', displayName);
+        localStorage.setItem('user_email', String(user.email || '').toLowerCase());
+        localStorage.setItem('user_class', normClass);
+        localStorage.setItem('user_section', normSec);
+        localStorage.setItem('user_stream', normStream);
+
+        // Update UI safely using textContent
+        document.getElementById('avatarInitial').textContent = getInitials(displayName);
+        document.getElementById('userDisplayName').textContent = displayName;
+
+        let subText = 'View profile';
+        if (normClass) {
+          subText = `Class ${normClass}${normSec ? '-' + normSec : ''}${roll ? ' · Roll ' + roll : ''}`;
+        } else if (role === 'admin' || role === 'teacher') {
+          subText = 'Student Preview';
+        }
+        document.getElementById('userClassInfo').textContent = subText;
+
+        document.documentElement.style.display = 'block';
+        loadLiveNotice(normClass, normSec, normStream);
+      } catch (err) {
+        window.location.replace('index.html');
+      }
+    });
+
+    // ================= LIVE NOTICE LOADER =================
+    function loadLiveNotice(studentClass, studentSec, studentStream) {
+      if (unsubscribeNotice) unsubscribeNotice();
+
+      unsubscribeNotice = db.collection('notices').onSnapshot((snapshot) => {
+        const list = [];
+        snapshot.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
+
+        const relevant = list.filter(n => {
+          const nCls = normalizeClassValue(n.targetClass || n.class || '');
+          const nSec = String(n.targetSection || n.section || 'All').toUpperCase().trim();
+          const nStm = String(n.targetStream || n.stream || 'All').toUpperCase().trim();
+
+          const clsOk = (!nCls || nCls.toLowerCase() === 'all' || !studentClass || nCls.toLowerCase() === studentClass.toLowerCase());
+          const secOk = (!nSec || nSec === 'ALL' || !studentSec || nSec === studentSec);
+          const stmOk = (studentClass !== '11' && studentClass !== '12')
+            || !nStm || nStm === 'ALL' || nStm === 'GENERAL'
+            || nStm === String(studentStream || '').toUpperCase();
+
+          return clsOk && secOk && stmOk;
+        });
+
+        relevant.sort((a, b) => {
+          const tA = a.timestamp?.seconds || a.createdAt?.seconds || 0;
+          const tB = b.timestamp?.seconds || b.createdAt?.seconds || 0;
+          return tB - tA;
+        });
+
+        if (relevant.length > 0) {
+          const latest = relevant[0];
+          const tagEl = document.getElementById('noticeTag');
+          const textEl = document.getElementById('noticeText');
+
+          const rawType = String(latest.type || 'Notice').toUpperCase();
+          tagEl.textContent = rawType.charAt(0) + rawType.slice(1).toLowerCase();
+
+          textEl.textContent = '';
+          const titleStrong = document.createElement('strong');
+          titleStrong.textContent = latest.title || 'New Notice';
+          textEl.appendChild(titleStrong);
+
+          if (latest.description) {
+            textEl.appendChild(document.createTextNode(' — ' + latest.description));
+          }
+        }
+      }, () => {});
+    }
+
+    function clearSessionKeepingTheme() {
+      const theme = localStorage.getItem('sskl_theme');
+      localStorage.clear();
+      sessionStorage.clear();
+      if (theme) localStorage.setItem('sskl_theme', theme);
+    }
+
+    async function logoutStudent() {
+      if (!confirm('Log out from your student account?')) return;
+      try {
+        await auth.signOut();
+      } catch (e) {}
+      clearSessionKeepingTheme();
+      window.location.replace('index.html');
+    }
+  </script>
+</body>
+</html>
