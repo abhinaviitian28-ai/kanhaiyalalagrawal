@@ -41,7 +41,7 @@
   <style>
     :root {
       --bg: #f3efe6;
-      --dot: rgba(110, 98, 82, 0.22);
+      --dot: rgba(110, 98, 82, 0.36);
       --surface: #fbf9f4;
       --surface-hover: #ffffff;
       --surface-muted: #efeae0;
@@ -64,7 +64,7 @@
 
     [data-theme="dark"] {
       --bg: #121210;
-      --dot: rgba(255, 255, 255, 0.075);
+      --dot: rgba(255, 255, 255, 0.16);
       --surface: #1b1a17;
       --surface-hover: #22211d;
       --surface-muted: #262420;
@@ -95,7 +95,7 @@
 
     body {
       background-color: var(--bg);
-      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-image: radial-gradient(var(--dot) 1.25px, transparent 1.25px);
       background-size: 20px 20px;
       color: var(--text-main);
       min-height: 100dvh;
@@ -673,7 +673,7 @@
       }
     }
 
-    // SIGNUP (With Server-Side Email Verification)
+    // SIGNUP: Temporary Auth account only (Firestore remains clean until email is verified)
     async function handleSignup() {
       const username = document.getElementById('reg-username').value.trim();
       const email = document.getElementById('reg-email').value.trim().toLowerCase();
@@ -690,12 +690,7 @@
 
       try {
         const cred = await auth.createUserWithEmailAndPassword(email, pwd);
-        await db.collection("users").doc(cred.user.uid).set({
-          username: username,
-          email: email,
-          role: "student",
-          createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
+        await cred.user.updateProfile({ displayName: username });
         await cred.user.sendEmailVerification();
         await auth.signOut();
 
@@ -713,7 +708,7 @@
       }
     }
 
-    // LOGIN (Verified Email + Role Check)
+    // LOGIN: Saves to Firestore ONLY after email is verified
     async function handleLogin() {
       const email = document.getElementById('login-email').value.trim().toLowerCase();
       const pwd = document.getElementById('login-pwd').value;
@@ -730,20 +725,25 @@
         await user.reload();
 
         const doc = await db.collection("users").doc(user.uid).get();
-        if (!doc.exists) {
-          await auth.signOut();
-          showToast("Account profile not found. Please contact the school office.", true);
-          return;
-        }
-
-        const userData = doc.data() || {};
-        const role = String(userData.role || "student").toLowerCase();
+        let userData = doc.exists ? (doc.data() || {}) : null;
+        const role = userData ? String(userData.role || "student").toLowerCase() : "student";
 
         if (role !== "teacher" && role !== "admin" && !user.emailVerified) {
           await user.sendEmailVerification().catch(() => {});
           await auth.signOut();
           showToast("Email not verified. A new verification link has been sent to your inbox.", true);
           return;
+        }
+
+        // First verified sign-in creates the student record in Firestore
+        if (!doc.exists) {
+          userData = {
+            username: user.displayName || 'Student',
+            email: email,
+            role: "student",
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          };
+          await db.collection("users").doc(user.uid).set(userData);
         }
 
         localStorage.setItem('loggedInUser', userData.username || 'User');
