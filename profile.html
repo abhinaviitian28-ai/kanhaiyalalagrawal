@@ -6,6 +6,11 @@
     <meta name="robots" content="noindex, nofollow">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="no-referrer">
+
+    <!-- School Favicon & App Icon -->
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+
     <title>Student Profile — SS KanhaiyaLal Agrawal</title>
 
     <!-- Instant Theme Apply (No Flash) + Hide Until Firebase Auth Verifies + Clickjacking Block -->
@@ -458,7 +463,7 @@
             background: var(--danger-bg);
         }
 
-        /* === EDIT ACADEMIC MODAL (ZERO BLUR, CRISP) === */
+        /* === EDIT ACADEMIC MODAL === */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -535,7 +540,6 @@
             margin-top: 16px;
         }
 
-        /* === RESPONSIVE === */
         @media (max-width: 960px) {
             body { padding-top: 56px; }
         }
@@ -646,9 +650,14 @@
                     <div class="detail-value" id="displayStream">General</div>
                 </div>
 
-                <div class="detail-item full-span">
-                    <div class="detail-label">Registered Login Email</div>
-                    <div class="detail-value muted-val" id="displayEmail">Loading...</div>
+                <div class="detail-item">
+                    <div class="detail-label">Registered Mobile</div>
+                    <div class="detail-value muted-val" id="displayPhone">Not Set</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Email Address</div>
+                    <div class="detail-value muted-val" id="displayEmail">Not Provided</div>
                 </div>
             </div>
 
@@ -736,7 +745,7 @@
         </div>
     </div>
 
-    <!-- Firebase SDKs (Auth included for strict Firestore Rules) -->
+    <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
@@ -762,7 +771,7 @@
         }
         syncThemeIcon();
 
-        // ================= ANTI-INSPECT & SHORTCUT PROTECTION =================
+        // ================= ANTI-INSPECT =================
         (function enableAntiInspect() {
             document.addEventListener('contextmenu', e => e.preventDefault());
             document.addEventListener('keydown', function (e) {
@@ -862,6 +871,7 @@
 
         let currentUid = '';
         let currentEmail = '';
+        let currentPhone = '';
         let studentDocIds = new Set();
         let currentProfileData = {};
 
@@ -883,8 +893,9 @@
 
                 const userData = userDoc.data() || {};
                 const role = String(userData.role || 'student').toLowerCase();
+                const isPhoneAccount = String(user.email || '').toLowerCase().endsWith('@ssklportal.in');
 
-                if (role !== 'admin' && role !== 'teacher' && !user.emailVerified) {
+                if (role !== 'admin' && role !== 'teacher' && !user.emailVerified && !isPhoneAccount) {
                     await auth.signOut();
                     clearSessionKeepingTheme();
                     window.location.replace('index.html');
@@ -892,10 +903,13 @@
                 }
 
                 currentUid = user.uid;
-                currentEmail = String(user.email || userData.email || '').toLowerCase().trim();
+                currentPhone = String(userData.phone || (isPhoneAccount ? String(user.email || '').split('@')[0] : '')).trim();
+                currentEmail = isPhoneAccount
+                    ? String(userData.email || '').toLowerCase().trim()
+                    : String(user.email || userData.email || '').toLowerCase().trim();
                 studentDocIds = new Set([currentUid]);
 
-                let merged = { ...userData, uid: currentUid, email: currentEmail };
+                let merged = { ...userData, uid: currentUid, email: currentEmail, phone: currentPhone };
 
                 const [stuByUid, stuByEmail] = await Promise.all([
                     db.collection('students').doc(currentUid).get().catch(() => null),
@@ -930,7 +944,8 @@
             const stream = data.stream || data.subject || 'General';
 
             document.getElementById('displayUsername').textContent = name;
-            document.getElementById('displayEmail').textContent = currentEmail || '—';
+            document.getElementById('displayPhone').textContent = currentPhone || 'Not Set';
+            document.getElementById('displayEmail').textContent = currentEmail || 'Not Provided';
             document.getElementById('displayRoll').textContent = roll || 'Not Set';
             document.getElementById('displayGender').textContent = gender || 'Not Set';
             document.getElementById('displayClassSection').textContent = cls ? `Class ${cls} · Sec ${sec}` : 'Not Set';
@@ -946,6 +961,7 @@
             avatarEl.className = (String(gender).toLowerCase() === 'female') ? 'avatar female-avatar' : 'avatar';
 
             localStorage.setItem('loggedInUser', name);
+            localStorage.setItem('user_phone', currentPhone);
             localStorage.setItem('user_email', currentEmail);
             localStorage.setItem('user_class', cls);
             localStorage.setItem('user_section', sec);
@@ -1102,7 +1118,6 @@
             btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Saving...`;
 
             try {
-                // First academic update is always allowed; after that, once every 30 days
                 const hasUpdatedBefore = currentProfileData.profileUpdatedOnce === true;
                 let lastUpdateDate = null;
 
