@@ -106,7 +106,7 @@
       transition: background-color 0.18s ease, color 0.18s ease;
     }
 
-    /* === TOP-RIGHT CORNER THEME TOGGLE (SMALL, ZERO OVERLAP) === */
+    /* === TOP-RIGHT CORNER THEME TOGGLE === */
     .theme-toggle {
       position: fixed;
       top: 12px;
@@ -262,7 +262,7 @@
       border-color: var(--danger);
     }
 
-    /* === LATEST NOTICE BAR (ZERO-LAG, CLICKABLE) === */
+    /* === LATEST NOTICE BAR === */
     .notice-bar {
       display: flex;
       align-items: center;
@@ -340,7 +340,7 @@
       font-weight: 500;
     }
 
-    /* === MODULES GRID (LAPTOP: 3x2, TABLET: 2x3, PHONE: 1x6 COMPACT) === */
+    /* === MODULES GRID === */
     .dashboard-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -429,7 +429,6 @@
       color: var(--text-subtle);
     }
 
-    /* === TABLET RESPONSIVE === */
     @media (max-width: 1120px) {
       body { padding-top: 56px; }
     }
@@ -441,7 +440,6 @@
       }
     }
 
-    /* === PHONE RESPONSIVE (COMPACT, EASY ONE-HAND TAP) === */
     @media (max-width: 600px) {
       body {
         padding: 54px 12px 32px;
@@ -455,11 +453,7 @@
         gap: 12px;
       }
 
-      .school-logo-img {
-        width: 44px;
-        height: 44px;
-      }
-
+      .school-logo-img { width: 44px; height: 44px; }
       .school-text h1 { font-size: 14px; }
       .school-text p { font-size: 11.5px; }
 
@@ -653,18 +647,18 @@
     </main>
 
     <footer class="portal-footer">
-      SS KanhaiyaLal Agrawal Memorial Bal Vidhya Mandir, Jalaun · Designed by Abhinav Pandey
+      © 2026 SS KanhaiyaLal Agrawal Memorial Bal Vidhya Mandir, Jalaun
     </footer>
 
   </div>
 
-  <!-- Firebase SDKs (Auth included for strict Firestore Rules) -->
+  <!-- Firebase SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
   <script>
-    // ================= THEME TOGGLE (WARM PAPER LIGHT <-> MATTE DARK) =================
+    // ================= THEME TOGGLE =================
     function syncThemeIcon() {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       const icon = document.getElementById('themeIcon');
@@ -686,7 +680,7 @@
     }
     syncThemeIcon();
 
-    // ================= ANTI-INSPECT & SHORTCUT PROTECTION =================
+    // ================= ANTI-INSPECT =================
     (function enableAntiInspect() {
       document.addEventListener('contextmenu', e => e.preventDefault());
       document.addEventListener('keydown', function (e) {
@@ -750,151 +744,4 @@
       measurementId: "G-TQKTRTKBEJ"
     };
 
-    if (!firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig);
-    }
-    const auth = firebase.auth();
-    const db = firebase.firestore();
-
-    let studentProfile = {};
-    let unsubscribeNotice = null;
-
-    auth.onAuthStateChanged(async (user) => {
-      if (!user) {
-        clearSessionKeepingTheme();
-        window.location.replace('index.html');
-        return;
-      }
-
-      try {
-        const userDoc = await db.collection('users').doc(user.uid).get();
-        if (!userDoc.exists) {
-          await auth.signOut();
-          clearSessionKeepingTheme();
-          window.location.replace('index.html');
-          return;
-        }
-
-        const userData = userDoc.data() || {};
-        const role = String(userData.role || 'student').toLowerCase();
-
-        // Unverified students cannot enter dashboard
-        if (role !== 'admin' && role !== 'teacher' && !user.emailVerified) {
-          await auth.signOut();
-          clearSessionKeepingTheme();
-          window.location.replace('index.html');
-          return;
-        }
-
-        // Load and merge student profile from both `users/{uid}` and `students`
-        studentProfile = { ...userData, uid: user.uid, email: user.email || userData.email || '' };
-
-        const [stuByUid, stuByEmail] = await Promise.all([
-          db.collection('students').doc(user.uid).get().catch(() => null),
-          user.email ? db.collection('students').where('email', '==', user.email.toLowerCase()).limit(1).get().catch(() => null) : Promise.resolve(null)
-        ]);
-
-        if (stuByUid && stuByUid.exists) {
-          studentProfile = mergeNonEmpty(studentProfile, stuByUid.data());
-        } else if (stuByEmail && !stuByEmail.empty) {
-          studentProfile = mergeNonEmpty(studentProfile, stuByEmail.docs[0].data());
-        }
-
-        const displayName = studentProfile.username || studentProfile.fullName || studentProfile.name || 'Student';
-        const normClass = normalizeClassValue(studentProfile.studentClass || studentProfile.class || studentProfile.className || '');
-        const normSec = String(studentProfile.section || studentProfile.sec || '').toUpperCase().trim();
-        const normStream = String(studentProfile.stream || 'General').trim();
-        const roll = studentProfile.rollNo || studentProfile.roll || '';
-
-        // Sync verified profile to localStorage for sub-pages
-        localStorage.setItem('loggedInUser', displayName);
-        localStorage.setItem('user_email', String(user.email || '').toLowerCase());
-        localStorage.setItem('user_class', normClass);
-        localStorage.setItem('user_section', normSec);
-        localStorage.setItem('user_stream', normStream);
-
-        // Update UI safely using textContent (XSS-safe)
-        document.getElementById('avatarInitial').textContent = getInitials(displayName);
-        document.getElementById('userDisplayName').textContent = displayName;
-
-        let subText = 'View profile';
-        if (normClass) {
-          subText = `Class ${normClass}${normSec ? '-' + normSec : ''}${roll ? ' · Roll ' + roll : ''}`;
-        } else if (role === 'admin' || role === 'teacher') {
-          subText = 'Student Preview';
-        }
-        document.getElementById('userClassInfo').textContent = subText;
-
-        document.documentElement.style.display = 'block';
-        loadLiveNotice(normClass, normSec, normStream);
-      } catch (err) {
-        window.location.replace('index.html');
-      }
-    });
-
-    // ================= FIXED LIVE NOTICE LOADER =================
-    function loadLiveNotice(studentClass, studentSec, studentStream) {
-      if (unsubscribeNotice) unsubscribeNotice();
-
-      unsubscribeNotice = db.collection('notices').onSnapshot((snapshot) => {
-        const list = [];
-        snapshot.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
-
-        const relevant = list.filter(n => {
-          const nCls = normalizeClassValue(n.targetClass || n.class || '');
-          const nSec = String(n.targetSection || n.section || 'All').toUpperCase().trim();
-          const nStm = String(n.targetStream || n.stream || 'All').toUpperCase().trim();
-
-          const clsOk = (!nCls || nCls.toLowerCase() === 'all' || !studentClass || nCls.toLowerCase() === studentClass.toLowerCase());
-          const secOk = (!nSec || nSec === 'ALL' || !studentSec || nSec === studentSec);
-          const stmOk = (studentClass !== '11' && studentClass !== '12')
-            || !nStm || nStm === 'ALL' || nStm === 'GENERAL'
-            || nStm === String(studentStream || '').toUpperCase();
-
-          return clsOk && secOk && stmOk;
-        });
-
-        relevant.sort((a, b) => {
-          const tA = a.timestamp?.seconds || a.createdAt?.seconds || 0;
-          const tB = b.timestamp?.seconds || b.createdAt?.seconds || 0;
-          return tB - tA;
-        });
-
-        if (relevant.length > 0) {
-          const latest = relevant[0];
-          const tagEl = document.getElementById('noticeTag');
-          const textEl = document.getElementById('noticeText');
-
-          const rawType = String(latest.type || 'Notice').toUpperCase();
-          tagEl.textContent = rawType.charAt(0) + rawType.slice(1).toLowerCase();
-
-          textEl.textContent = '';
-          const titleStrong = document.createElement('strong');
-          titleStrong.textContent = latest.title || 'New Notice';
-          textEl.appendChild(titleStrong);
-
-          if (latest.description) {
-            textEl.appendChild(document.createTextNode(' — ' + latest.description));
-          }
-        }
-      }, () => {});
-    }
-
-    function clearSessionKeepingTheme() {
-      const theme = localStorage.getItem('sskl_theme');
-      localStorage.clear();
-      sessionStorage.clear();
-      if (theme) localStorage.setItem('sskl_theme', theme);
-    }
-
-    async function logoutStudent() {
-      if (!confirm('Log out from your student account?')) return;
-      try {
-        await auth.signOut();
-      } catch (e) {}
-      clearSessionKeepingTheme();
-      window.location.replace('index.html');
-    }
-  </script>
-</body>
-</html>
+    if (!firebase.apps.
